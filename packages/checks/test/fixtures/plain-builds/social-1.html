@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steepwise launch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px; height: 1080px; overflow: hidden; position: relative;
+    background: #f3ead8; color: #1f3a2d;
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+  }
+  .abs { position: absolute; white-space: nowrap; }
+  svg { display: block; }
+  .art { position: absolute; left: 0; top: 0; }
+
+  .brand { left: 72px; top: 58px; display: flex; align-items: center; gap: 14px;
+    font: 600 46px/1 "Fraunces", Georgia, serif; }
+  .tag { right: 72px; top: 62px; padding: 0 26px; height: 52px; line-height: 50px;
+    border: 2px solid #1f3a2d; border-radius: 30px;
+    font-size: 21px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+  h1 { left: 68px; top: 164px; font: 600 134px/.98 "Fraunces", Georgia, serif; letter-spacing: -.025em; }
+  h1 em { display: block; font-weight: 400; color: #a9481f; }
+  .sub { left: 74px; top: 456px; font-size: 35px; line-height: 1.2; }
+
+  .band { left: 0; top: 838px; width: 1080px; height: 242px; background: #1f3a2d; }
+  .price { left: 72px; top: 884px; color: #f3ead8; }
+  .price small { display: block; font-size: 32px; line-height: 1; }
+  .price b { display: flex; align-items: baseline; gap: 16px; margin-top: 4px;
+    font: 600 116px/1 "Fraunces", Georgia, serif; }
+  .price b span { font: 400 32px "DM Sans", "Segoe UI", sans-serif; }
+
+  .offer { right: 72px; top: 871px; width: 530px; height: 176px; padding-top: 24px;
+    background: #f2b64a; border-radius: 18px; text-align: center; }
+  .offer p { font-size: 33px; font-weight: 700; line-height: 1.1; }
+  .code { display: inline-block; margin-top: 16px; padding: 0 26px; height: 76px; line-height: 70px;
+    border: 3px dashed #1f3a2d; border-radius: 12px; background: #fbf6ea;
+    font-size: 46px; font-weight: 700; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+
+<svg class="art" width="1080" height="1080" viewBox="0 0 1080 1080" aria-hidden="true">
+  <defs>
+    <path id="leaf" d="M0 -30 C18 -16 18 14 0 30 C-18 14 -18 -16 0 -30Z"/>
+    <!-- a cup seen from above; liquor colour comes from the parent's fill -->
+    <g id="cup">
+      <circle cx="8" cy="14" r="136" fill="#1f3a2d" opacity=".12"/>
+      <circle r="136" fill="#fbf6ea"/>
+      <circle r="114" fill="none" stroke="#1f3a2d" stroke-opacity=".14" stroke-width="3"/>
+      <rect x="70" y="-22" width="92" height="44" rx="22" fill="#fffdf7" transform="rotate(38)"/>
+      <circle r="96" fill="#fffdf7" stroke="#1f3a2d" stroke-opacity=".16" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <g transform="translate(212 672)">
+    <use href="#cup"/>
+    <circle r="78" fill="#b9b94a"/>
+    <use href="#leaf" fill="#56702c" transform="translate(-12 8) rotate(52) scale(.9)"/>
+    <use href="#leaf" fill="#6d8736" transform="translate(24 -18) rotate(-28) scale(.65)"/>
+  </g>
+  <g transform="translate(540 672)">
+    <use href="#cup"/>
+    <circle r="78" fill="#d98a2b"/>
+    <use href="#leaf" fill="#7c4a1c" transform="translate(14 14) rotate(-58) scale(.9)"/>
+    <use href="#leaf" fill="#94601f" transform="translate(-26 -16) rotate(20) scale(.6)"/>
+  </g>
+  <g transform="translate(868 672)">
+    <use href="#cup"/>
+    <circle r="78" fill="#96381f"/>
+    <use href="#leaf" fill="#451a10" transform="translate(-6 -10) rotate(-40) scale(.85)"/>
+    <use href="#leaf" fill="#5a2415" transform="translate(22 28) rotate(70) scale(.6)"/>
+  </g>
+
+  <!-- highlights on the tea -->
+  <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round">
+    <path d="M152 652 A64 64 0 0 1 192 612"/>
+    <path d="M480 652 A64 64 0 0 1 520 612"/>
+    <path d="M808 652 A64 64 0 0 1 848 612"/>
+  </g>
+
+  <!-- loose leaves drifting from the top right -->
+  <g fill="#56702c">
+    <use href="#leaf" transform="translate(905 196) rotate(42) scale(1.5)"/>
+    <use href="#leaf" transform="translate(990 300) rotate(-24) scale(1.05)" fill="#7d9440"/>
+    <use href="#leaf" transform="translate(882 376) rotate(74) scale(.8)" fill="#1f3a2d"/>
+    <use href="#leaf" transform="translate(1012 452) rotate(28) scale(.6)"/>
+  </g>
+</svg>
+
+<div class="abs brand">
+  <svg width="46" height="46" viewBox="-23 -23 46 46" aria-hidden="true">
+    <circle r="23" fill="#1f3a2d"/>
+    <path d="M0 -15 C11 -7 11 7 0 15 C-11 7 -11 -7 0 -15Z" fill="#f2b64a" transform="rotate(40)"/>
+  </svg>
+  Steepwise
+</div>
+<div class="abs tag">Now launching</div>
+
+<h1 class="abs">Three teas,<em>every month.</em></h1>
+<p class="abs sub">A loose-leaf tea subscription from small growers.</p>
+
+<div class="abs band"></div>
+<div class="abs price">
+  <small>From</small>
+  <b>14<span>a month</span></b>
+</div>
+<div class="abs offer">
+  <p>First box half price</p>
+  <div class="code">FIRSTSTEEP</div>
+</div>
+
+</body>
+</html>

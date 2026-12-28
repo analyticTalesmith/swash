@@ -1,0 +1,25 @@
+sources:
+  - id: grafana-logs-integration
+    url: https://grafana.com/docs/grafana/latest/visualizations/explore/logs-integration/
+    title: Logs in Explore
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'log level colours, live tail and pausing, and links from log lines to traces'
+  - id: grafana-logs
+    url: https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/visualizations/logs/
+    title: Logs
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'deduplication strategies (exact, numbers, signature) and showing repeat counts'
+  - id: grafana-trace-integration
+    url: https://grafana.com/docs/grafana/latest/visualizations/explore/trace-integration/
+    title: Traces in Explore
+    licence: facts-only
+    read: 2026-12-11
+    informed: the trace waterfall view and links from spans to logs
+  - id: otel-traces
+    url: https://opentelemetry.io/docs/concepts/signals/traces/
+    title: Traces
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'spans, trace and span IDs and correlating logs with traces'

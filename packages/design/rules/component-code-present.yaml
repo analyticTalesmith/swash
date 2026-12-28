@@ -1,0 +1,9 @@
+id: component-code-present
+tier: guard
+statement: Component entries point to existing code and exports.
+guidance: Keep code and the design in agreement.
+why: Shared names make the system reliable as it changes.
+params: {}
+detectors:
+  - { id: component-code, kind: static, formats: [component-entry] }
+exceptions: with-reason

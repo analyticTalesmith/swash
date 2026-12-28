@@ -1,0 +1,13 @@
+sources:
+  - id: nng-inverted-pyramid
+    url: https://www.nngroup.com/articles/inverted-pyramid/
+    title: 'Inverted Pyramid: Writing for Comprehension'
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'putting the conclusion first so a reader who stops anywhere still has the point'
+  - id: nng-how-users-read-on-the-web
+    url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+    title: How Users Read on the Web
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'most readers scan; descriptive headings and one idea to a paragraph'

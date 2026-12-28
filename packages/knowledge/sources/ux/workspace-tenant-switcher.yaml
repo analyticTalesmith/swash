@@ -1,0 +1,13 @@
+sources:
+  - id: saasui-saas-workspace-organization-switcher-ux-patterns
+    url: https://www.saasui.design/blog/saas-workspace-organization-switcher-ux-patterns
+    title: 'SaaS Workspace & Org Switcher UX Patterns'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'persistent switcher placement, search at scale and guarding against acting in the wrong tenant'
+  - id: slack-switch-between-workspaces
+    url: https://slack.com/help/articles/1500002200741-Switch-between-workspaces
+    title: 'Switch between workspaces'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'switching between and adding workspaces from the sidebar'

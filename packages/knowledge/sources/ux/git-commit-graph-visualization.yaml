@@ -1,0 +1,25 @@
+sources:
+  - id: gitscm-commit-graph
+    url: https://git-scm.com/docs/commit-graph
+    title: Git - commit-graph Documentation
+    licence: facts-only
+    read: 2026-12-11
+    informed: generation numbers and topological ordering of commits
+  - id: pvigier-commit-graph-drawing-algorithms
+    url: https://pvigier.github.io/2019/05/06/commit-graph-drawing-algorithms.html
+    title: Commit Graph Drawing Algorithms
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'lane assignment, reusing columns and reducing edge crossings in a commit graph'
+  - id: wikipedia-layered-graph-drawing
+    url: https://en.wikipedia.org/wiki/Layered_graph_drawing
+    title: Layered graph drawing
+    licence: quote
+    read: 2026-12-11
+    informed: crossing minimisation as NP-hard and solved with heuristics
+  - id: wikipedia-color-blindness
+    url: https://en.wikipedia.org/wiki/Color_blindness
+    title: Color blindness
+    licence: quote
+    read: 2026-12-11
+    informed: why lane colours must stay distinguishable for colour-blind viewers

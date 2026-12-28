@@ -1,0 +1,31 @@
+sources:
+  - id: webdev-responsive-web-design-basics
+    url: https://web.dev/articles/responsive-web-design-basics?hl=en
+    title: Responsive web design basics
+    licence: quote
+    read: 2026-12-11
+    informed: 'one page at every width, content-led breakpoints and no horizontal scrolling'
+  - id: mdn-responsive-design
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
+    title: Responsive web design
+    licence: quote
+    read: 2026-12-11
+    informed: "single-column first layouts that reflow, and text that follows the reader's settings"
+  - id: nng-mobile-first-not-mobile-only
+    url: https://www.nngroup.com/articles/mobile-first-not-mobile-only/
+    title: Mobile First Is NOT Mobile Only
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'designing the phone first and adapting rather than only reflowing for desktop'
+  - id: nng-how-users-read-on-the-web
+    url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+    title: How Users Read on the Web
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'people scan before they read, and visible headings for scanning'
+  - id: nng-page-fold-manifesto
+    url: https://www.nngroup.com/articles/page-fold-manifesto/
+    title: 'The Fold Manifesto: Why the Page Fold Still Matters'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the first screen deciding whether people stay'

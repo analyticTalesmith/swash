@@ -1,0 +1,46 @@
+# Dependencies and builds
+node_modules/
+dist/
+# The local server's build is committed: the plugin runs it and installs nothing (ADR 0015).
+!plugin/dist/
+coverage/
+.tmp/
+
+# Local environment and secrets: never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Terraform: state, plans and real variable values stay out of the repository
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+
+# Access data: the approved-user list lives in Firestore, never here
+allowlist*.json
+
+# Working material kept on the owner's machine
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+backend.hcl
+.planning/
+
+# Generated Codex mirror of the Claude setup: not part of this repo
+AGENTS.md
+.agents/
+.codex/
+
+# Cached copies of library sources (ADR 0012): never committed
+.cache/

@@ -1,0 +1,9 @@
+id: off-system-colour
+tier: guard
+statement: Colours use the design tokens.
+guidance: Use the matching token where one exists.
+why: Shared tokens keep the design consistent and easier to change.
+params: {}
+detectors:
+  - { id: literal-colour, kind: static, formats: [css, html, jsx] }
+exceptions: with-reason

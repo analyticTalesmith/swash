@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-principles-of-grouping
+    url: https://en.wikipedia.org/wiki/Principles_of_grouping
+    title: Principles of grouping
+    licence: quote
+    read: 2026-12-11
+    informed: Gestalt proximity and common region as the basis of grouping
+  - id: nng-gestalt-proximity
+    url: https://www.nngroup.com/articles/gestalt-proximity/
+    title: Proximity Principle in Visual Design
+    licence: facts-only
+    read: 2026-12-11
+    informed: spacing related items close and unrelated items apart
+  - id: carbon-spacing
+    url: https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview
+    title: 'Spacing overview'
+    licence: facts-only
+    read: 2026-12-11
+    informed: a spacing scale with smaller steps within components and larger steps between sections

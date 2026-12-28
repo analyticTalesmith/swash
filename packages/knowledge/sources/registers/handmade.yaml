@@ -1,0 +1,25 @@
+sources:
+  - id: nng-handmade-designs
+    url: https://www.nngroup.com/articles/handmade-designs/
+    title: 'Handmade Designs: The New Trust Signal'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'hand-drawn and textured elements signalling authenticity, and where they hurt usability'
+  - id: wikipedia-handicraft
+    url: https://en.wikipedia.org/wiki/Handicraft
+    title: Handicraft
+    licence: quote
+    read: 2026-12-11
+    informed: 'work made by hand from real materials, valued for the maker and small scale'
+  - id: wikipedia-arts-and-crafts-movement
+    url: https://en.wikipedia.org/wiki/Arts_and_Crafts_movement
+    title: Arts and Crafts movement
+    licence: quote
+    read: 2026-12-11
+    informed: 'craft and visible making set against machine-made sameness'
+  - id: wikipedia-lettering
+    url: https://en.wikipedia.org/wiki/Lettering
+    title: Lettering
+    licence: quote
+    read: 2026-12-11
+    informed: 'hand lettering for display, as distinct from type'

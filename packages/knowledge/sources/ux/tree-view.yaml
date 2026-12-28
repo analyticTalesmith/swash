@@ -1,0 +1,25 @@
+sources:
+  - id: apg-treeview
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
+    title: 'Tree View Pattern'
+    licence: quote
+    read: 2026-12-11
+    informed: 'single tab stop, arrow-key open/close and descent, and type-ahead'
+  - id: mslearn-tree-view
+    url: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/tree-view
+    title: 'Tree view'
+    licence: quote
+    read: 2026-12-11
+    informed: 'expand/collapse behaviour and multi-select with partly selected parents'
+  - id: carbon-tree-view
+    url: https://www.carbondesignsystem.com/building-blocks/core/components/tree-view/guidelines
+    title: 'Tree view'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'expand and collapse, nesting and keyboard interaction'
+  - id: primer-tree-view
+    url: https://primer.style/product/components/tree-view/
+    title: 'TreeView'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'roving focus and the keyboard model in a production tree'

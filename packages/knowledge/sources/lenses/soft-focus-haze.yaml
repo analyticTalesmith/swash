@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-aerial-perspective
+    url: https://en.wikipedia.org/wiki/Aerial_perspective
+    title: Aerial perspective
+    licence: quote
+    read: 2026-12-11
+    informed: distant objects losing contrast and detail through atmosphere
+  - id: wikipedia-soft-focus
+    url: https://en.wikipedia.org/wiki/Soft_focus
+    title: Soft focus
+    licence: quote
+    read: 2026-12-11
+    informed: soft-focus photography and its diffused look
+  - id: mdn-css-blur
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur
+    title: blur()
+    licence: quote
+    read: 2026-12-11
+    informed: blurring an element with the CSS blur() filter

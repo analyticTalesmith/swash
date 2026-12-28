@@ -1,0 +1,31 @@
+sources:
+  - id: wikipedia-retro-style
+    url: https://en.wikipedia.org/wiki/Retro_style
+    title: Retro style
+    licence: quote
+    read: 2026-12-11
+    informed: 'quoting the style of a recent past era on purpose, in fashion, music and products'
+  - id: wikipedia-nostalgia
+    url: https://en.wikipedia.org/wiki/Nostalgia
+    title: Nostalgia
+    licence: quote
+    read: 2026-12-11
+    informed: 'nostalgia as the memory and warmth retro designs draw on, and its use in marketing'
+  - id: wikipedia-halftone
+    url: https://en.wikipedia.org/wiki/Halftone
+    title: Halftone
+    licence: quote
+    read: 2026-12-11
+    informed: 'old print processes as a source of period texture'
+  - id: wikipedia-scan-line
+    url: https://en.wikipedia.org/wiki/Scan_line
+    title: Scan line
+    licence: quote
+    read: 2026-12-11
+    informed: 'scan lines of old screens as a period texture'
+  - id: wcag-contrast-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+    title: 'Understanding Success Criterion 1.4.3: Contrast (Minimum)'
+    licence: quote
+    read: 2026-12-11
+    informed: 'why faded period colours still have to meet text contrast'

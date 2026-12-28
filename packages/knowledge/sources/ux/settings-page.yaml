@@ -1,0 +1,25 @@
+sources:
+  - id: nng-toggle-switch-guidelines
+    url: https://www.nngroup.com/articles/toggle-switch-guidelines/
+    title: 'Toggle-Switch Guidelines'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'toggles that apply at once versus fields that need an explicit save'
+  - id: mslearn-guidelines-for-app-settings
+    url: https://learn.microsoft.com/en-us/windows/apps/design/app-settings/guidelines-for-app-settings
+    title: 'Guidelines for app settings'
+    licence: quote
+    read: 2026-12-11
+    informed: 'grouping settings, applying changes immediately and showing current values'
+  - id: smashing-how-manage-dangerous-actions-user-interfaces
+    url: https://www.smashingmagazine.com/2024/09/how-manage-dangerous-actions-user-interfaces/
+    title: 'How To Manage Dangerous Actions In User Interfaces'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'a separate danger zone and confirmation for destructive actions'
+  - id: github-deleting-a-repository
+    url: https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository
+    title: 'Deleting a repository'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "confirming a delete by typing the target's name"

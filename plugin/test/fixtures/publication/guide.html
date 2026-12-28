@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Keeping time: a guide</title>
+    <style>
+      @page {
+        size: 6in 9in;
+        margin: 0.75in 0.7in 0.8in 0.9in;
+      }
+      body {
+        font:
+          10.5pt/1.45 Georgia,
+          serif;
+        color: #222;
+      }
+      h1,
+      h2 {
+        break-after: avoid;
+      }
+      h1 {
+        break-before: page;
+      }
+      .callout {
+        break-inside: avoid;
+        border: 1pt solid #444;
+        padding: 6pt 8pt;
+      }
+      .callout.pitfall {
+        border-style: dashed;
+      }
+      .callout::before {
+        content: attr(data-kind);
+        display: block;
+        font: bold 8pt sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Crash course</h1>
+    <p>Install the tool, run it once, and see your first entry.</p>
+    <aside class="callout key-idea" data-kind="Key idea"><p>One entry, one task.</p></aside>
+    <h1>Tasks</h1>
+    <p>Each task is a page. Start with the one you need.</p>
+    <aside class="callout pitfall" data-kind="Pitfall">
+      <p>The sync flag deletes remote entries.</p>
+    </aside>
+    <h1>Reference</h1>
+    <p>Every command and option, in alphabetical order.</p>
+  </body>
+</html>

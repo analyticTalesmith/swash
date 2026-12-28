@@ -1,0 +1,8 @@
+{
+  "id": "calder-report",
+  "stage": "build",
+  "medium": "deck",
+  "canvas": "slide",
+  "aesthetic": "harbor-industrial",
+  "register": "functional"
+}

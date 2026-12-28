@@ -1,0 +1,10 @@
+id: figure-values-match-data
+tier: guard
+statement: What a figure draws and writes matches the data it was given, with every row drawn once, bars in proportion from zero and labels giving the row value.
+guidance: Size every mark from the data block at one scale and write each label from the same data; never nudge a mark by eye.
+why: A figure is trusted for its numbers; a bar or label that differs from the data misleads the reader however it looks.
+params:
+  scaleTolerance: 0.02
+detectors:
+  - { id: rendered-figure-values, kind: rendered, formats: [] }
+exceptions: with-reason

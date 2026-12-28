@@ -1,0 +1,12 @@
+id: words-hold-on-paper
+tier: guard
+statement: On a printed piece, words stay clear of every cut and fold and are no smaller than the paper can hold.
+guidance: Move words inside their panel, away from its cuts and folds, and cut words before shrinking them. Mark the flat layout data-flat with its width and height in inches, each face data-panel, and the drawn lines data-cut and data-fold, so they can be measured.
+why: A cut and a fold wander from their line by a fraction of an inch, so a word on or beside one is sliced or creased, and small type fills in with ink where a screen shows it sharp.
+params:
+  cutClearanceIn: 0.125
+  foldClearanceIn: 0.0625
+  minimumPt: 6
+detectors:
+  - { id: rendered-words-on-paper, kind: rendered, formats: [] }
+exceptions: with-reason

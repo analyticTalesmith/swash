@@ -1,0 +1,12 @@
+id: touch-target-minimum
+tier: floor
+statement: Every control a person taps or clicks is at least the minimum size, or has that much clear space around it.
+guidance: Size buttons, links and controls from the spacing scale so each is easy to hit, with space between neighbours.
+why: Small targets are missed by people with tremors, on moving phones and with large fingers, and a miss can trigger the wrong action.
+params:
+  minimumPx: 24
+stricter:
+  minimumPx: higher
+detectors:
+  - { id: computed-target-size, kind: rendered, formats: [] }
+exceptions: never

@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-acid-free-paper
+    url: https://en.wikipedia.org/wiki/Acid-free_paper
+    title: Acid-free paper
+    licence: quote
+    read: 2026-12-11
+    informed: why acidic paper yellows and becomes brittle with age
+  - id: loc-deterioration-and-preservation-of-paper
+    url: https://www.loc.gov/preservation/care/deterioratebrochure.html
+    title: 'The Deterioration and Preservation of Paper: Some Essential Facts'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'how paper discolours and deteriorates over time, worse at exposed edges'
+  - id: nara-paper-based-records
+    url: https://www.archives.gov/preservation/holdings-maintenance/paper
+    title: Paper-Based Records
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'types of paper deterioration seen in archival records, such as discolouration and brittleness'

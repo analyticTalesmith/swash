@@ -1,0 +1,10 @@
+{
+  "id": "direction-japandi",
+  "stage": "direction",
+  "medium": "web",
+  "canvas": "phone",
+  "aesthetic": "japandi",
+  "register": "calm",
+  "seed": 3,
+  "decision": "direction-japandi"
+}

@@ -1,0 +1,25 @@
+sources:
+  - id: mrc-viewable-impression-guideline
+    url: https://mediaratingcouncil.org/sites/default/files/Standards/081815%20Viewable%20Ad%20Impression%20Guideline_v2.0_Final.pdf
+    title: MRC Viewable Ad Impression Measurement Guidelines, version 2.0
+    licence: facts-only
+    read: 2026-12-24
+    informed: 'a display ad counts as seen at half its pixels in view for one continuous second'
+  - id: fhwa-cevms-driver-visual-behavior
+    url: https://rosap.ntl.bts.gov/view/dot/49030/dot_49030_DS1.pdf
+    title: Driver Visual Behavior in the Presence of Commercial Electronic Variable Message Signs
+    licence: facts-only
+    read: 2026-12-24
+    informed: 'glances at roadside advertising are mostly under a second; the US sign guideline of 30 ft of legibility per inch of letter height'
+  - id: lamar-ooh-design-tips
+    url: https://oregon.gov/odot/Get-Involved/Documents/Billboard-Design-Tips.pdf
+    title: Out of home design tips (Lamar Advertising, hosted by Oregon DOT)
+    licence: facts-only
+    read: 2026-12-24
+    informed: 'a seller rule of thumb: a few seconds of viewing and very few words on a highway billboard'
+  - id: denso-wave-qr-code-margin
+    url: https://www.qrcode.com/en/howto/code.html
+    title: DENSO WAVE, how to create a QR Code
+    licence: facts-only
+    read: 2026-12-24
+    informed: 'a four-module margin on all sides of a symbol'

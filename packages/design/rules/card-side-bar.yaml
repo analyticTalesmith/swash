@@ -1,0 +1,12 @@
+id: card-side-bar
+family: named-defaults
+tier: style
+budgetPer: page
+statement: A coloured bar down one side of a card is a common default of generated design; it needs a reason.
+guidance: "Use a side bar when the brand, the aesthetic, the sector or the brief gives a reason, and record it; otherwise mark a card's state or kind with its content, an icon or a label."
+why: A coloured stripe on one side of a card is a common default of generated design, and colour alone does not say what it means.
+params:
+  maximum: 0
+detectors:
+  - { id: rendered-card-side-bar, kind: rendered, formats: [] }
+exceptions: with-reason

@@ -1,0 +1,13 @@
+id: eyebrow-justified
+family: named-defaults
+tier: style
+budgetPer: page
+statement: An eyebrow, the short label or pill above a heading, is a common default of generated design; it needs a reason.
+guidance: Use an eyebrow where it says something the heading cannot. Each one needs a reason from the brand, the aesthetic, the sector or the brief, recorded before building.
+why: Plain builds of decks and social images put a small spaced-capitals label or pill above the headline by default, so without a reason it reads as no choice at all.
+params:
+  maximum: 0
+  maximumWords: 8
+detectors:
+  - { id: html-eyebrow, kind: static, formats: [html] }
+exceptions: with-reason

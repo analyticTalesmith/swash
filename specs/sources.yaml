@@ -1,0 +1,22 @@
+# The vision, story map, domain model, glossary and feature files. Our own, using the standard Gherkin keywords and
+# the story-map and domain-driven vocabulary, which are named, not quoted.
+extensions: ['.feature']
+sources:
+  - id: cucumber-gherkin-reference
+    url: https://cucumber.io/docs/gherkin/reference
+    title: Gherkin reference
+    licence: facts-only
+    read: 2026-12-19
+    informed: the keywords the feature files use
+  - id: wikipedia-user-story-mapping
+    url: https://en.wikipedia.org/wiki/User_story
+    title: User story
+    licence: facts-only
+    read: 2026-12-19
+    informed: story-map.md vocabulary (Patton, User Story Mapping, a book that is not fetched)
+  - id: wikipedia-domain-driven-design
+    url: https://en.wikipedia.org/wiki/Domain-driven_design
+    title: Domain-driven design
+    licence: facts-only
+    read: 2026-12-19
+    informed: domain/ vocabulary (Evans, a book that is not fetched)

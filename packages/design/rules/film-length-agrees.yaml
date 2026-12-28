@@ -1,0 +1,9 @@
+id: film-length-agrees
+tier: guard
+statement: A film's rests and moves add up to the length its plan states.
+guidance: Tell the person both lengths and settle which is meant; then change the times they choose, or the stated length.
+why: The person agrees to a length, for a slot or for a viewer's patience. A film that runs longer or shorter than the plan says is not the one they agreed to.
+params: {}
+detectors:
+  - { id: film-length-stated, kind: static, formats: [] }
+exceptions: with-reason

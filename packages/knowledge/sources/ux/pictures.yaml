@@ -1,0 +1,13 @@
+sources:
+  - id: nng-icon-usability
+    url: https://www.nngroup.com/articles/icon-usability/
+    title: Icon Usability
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'a picture is quick to read only when its meaning is familiar, and a visible label settles the rest'
+  - id: wikipedia-pictogram
+    url: https://en.wikipedia.org/wiki/Pictogram
+    title: Pictogram
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'meaning carried by resemblance to an object, and the limits of recognition across cultures'

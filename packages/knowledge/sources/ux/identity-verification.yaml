@@ -1,0 +1,19 @@
+sources:
+  - id: nist-sp800-63a
+    url: https://pages.nist.gov/800-63-3/sp800-63a.html
+    title: NIST Special Publication 800-63A
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'identity proofing steps, evidence collection and remote document and selfie checks'
+  - id: stripe-identity-verification-checks
+    url: https://docs.stripe.com/identity/verification-checks
+    title: Verification checks
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'document, selfie and ID-number checks and their outcomes in a verification flow'
+  - id: wikipedia-know-your-customer
+    url: https://en.wikipedia.org/wiki/Know_your_customer
+    title: Know your customer
+    licence: quote
+    read: 2026-12-11
+    informed: why businesses must verify identity (KYC) and the documents involved

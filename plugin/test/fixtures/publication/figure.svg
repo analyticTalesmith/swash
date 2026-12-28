@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+  <rect x="0" y="0" width="360" height="200" fill="#f4f1ea"/>
+  <rect x="24" y="40" width="140" height="120" fill="none" stroke="#1e1c19" stroke-width="2"/>
+  <rect x="196" y="40" width="140" height="56" fill="#1e1c19"/>
+  <text x="24" y="28" font-family="Georgia, serif" font-size="16" fill="#1e1c19">Reading order</text>
+  <text x="196" y="124" font-family="Georgia, serif" font-size="14" fill="#1e1c19">Second look</text>
+</svg>

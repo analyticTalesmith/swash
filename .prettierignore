@@ -1,0 +1,11 @@
+node_modules/
+dist/
+package-lock.json
+packages/engine/vendor/
+packages/knowledge/corpus/
+docs/
+experiments/
+reference/
+plugin/scripts/design-check.js
+# Pages as a model built them, read by a test byte for byte.
+packages/checks/test/fixtures/plain-builds/

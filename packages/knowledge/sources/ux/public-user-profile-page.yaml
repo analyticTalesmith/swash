@@ -1,0 +1,19 @@
+sources:
+  - id: mastodon-user-profile
+    url: https://docs.joinmastodon.org/user/profile/
+    title: 'Setting up your profile'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'avatar, header, bio, profile fields and pinned posts'
+  - id: mastodon-user-network
+    url: https://docs.joinmastodon.org/user/network/
+    title: 'Using the network features'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "following, and viewing another account's posts, replies and boosts"
+  - id: wikipedia-user-profile
+    url: https://en.wikipedia.org/wiki/User_profile
+    title: 'User profile'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the profile as a public identity page with visibility settings'

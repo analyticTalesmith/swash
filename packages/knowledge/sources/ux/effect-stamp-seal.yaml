@@ -1,0 +1,19 @@
+sources:
+  - id: mdn-css-mask-image
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image
+    title: mask-image
+    licence: quote
+    read: 2026-12-11
+    informed: 'painting the ring through an SVG mask in currentColor, and the fallback where masks are unsupported'
+  - id: mdn-css-forced-colors
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors
+    title: forced-colors
+    licence: quote
+    read: 2026-12-11
+    informed: following system colours in forced-colors mode
+  - id: wikipedia-rubber-stamp
+    url: https://en.wikipedia.org/wiki/Rubber_stamp
+    title: Rubber stamp
+    licence: quote
+    read: 2026-12-11
+    informed: what a rubber ink stamp looks like and how it is used

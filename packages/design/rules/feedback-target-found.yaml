@@ -1,0 +1,9 @@
+id: feedback-target-found
+tier: guard
+statement: Every open note points at an element that still exists.
+guidance: When a note's element or artifact is gone, ask the person what the note now means; never pick a similar element.
+why: A note acted on against the wrong element changes something the person did not ask about.
+params: {}
+detectors:
+  - { id: feedback-target, kind: static, formats: [feedback] }
+exceptions: never

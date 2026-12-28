@@ -1,0 +1,13 @@
+id: card-row-three
+family: named-defaults
+tier: style
+budgetPer: page
+statement: A row of three equal cards, more than once on a page, is a common default of generated design; it needs a reason.
+guidance: Lay out a group by what it holds. Repeat the row of three equal cards when a reason calls for it, and record it; otherwise give each section a shape of its own.
+why: The row of three equal feature cards is the most common generated layout; repeated, it makes every section look the same.
+params:
+  maximum: 1
+  rowSize: 3
+detectors:
+  - { id: rendered-card-row-three, kind: rendered, formats: [] }
+exceptions: with-reason

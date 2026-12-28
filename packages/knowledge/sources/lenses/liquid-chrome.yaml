@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-chrome-plating
+    url: https://en.wikipedia.org/wiki/Chrome_plating
+    title: Chrome plating
+    licence: quote
+    read: 2026-12-11
+    informed: the mirror-like reflective finish of chrome
+  - id: wikipedia-thin-film-interference
+    url: https://en.wikipedia.org/wiki/Thin-film_interference
+    title: Thin-film interference
+    licence: quote
+    read: 2026-12-11
+    informed: how oil slicks produce iridescent colour bands
+  - id: eyeondesign-liquid-metal-is-everywhere
+    url: https://eyeondesign.aiga.org/the-futuristic-gleam-of-liquid-metal-is-everywhere-right-now-heres-why/
+    title: 'The Futuristic Gleam of "Liquid Metal" is Everywhere Right Now: Here''s Why'
+    licence: facts-only
+    read: 2026-12-11
+    informed: liquid metal and chrome as a current graphic design trend

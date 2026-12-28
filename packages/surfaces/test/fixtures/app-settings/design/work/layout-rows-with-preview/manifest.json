@@ -1,0 +1,7 @@
+{
+  "id": "layout-rows-with-preview",
+  "stage": "layout",
+  "medium": "app",
+  "canvas": "desktop",
+  "register": "functional"
+}

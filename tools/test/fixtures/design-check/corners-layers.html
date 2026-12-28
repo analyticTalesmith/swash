@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corners</title>
+    <style>
+      body {
+        margin: 24px;
+        background: #e8ecef;
+        font: 16px/1.5 sans-serif;
+      }
+      button {
+        display: block;
+        width: 220px;
+        height: 44px;
+        border: 0;
+        background: #1f5673;
+        color: #fff;
+        font: inherit;
+        border-radius: 8px;
+      }
+      .card {
+        width: max-content;
+        background: #fff;
+      }
+      .tray {
+        width: max-content;
+        padding: 8px;
+        background: #d0e0ea;
+        border-radius: 24px;
+        margin-bottom: 24px;
+      }
+      .card {
+        padding: 8px;
+        border-radius: 16px;
+      }
+      /* A pill is a shape chosen, so its card keeps its own corner. */
+      .pill-card {
+        padding: 8px;
+        border-radius: 12px;
+      }
+      .pill-card button {
+        border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tray" id="tray">
+      <div class="card" id="card"><button type="button">Order</button></div>
+    </div>
+    <div class="card pill-card" id="pill-card">
+      <button type="button">Order</button>
+      <p>Arrives Friday</p>
+    </div>
+  </body>
+</html>

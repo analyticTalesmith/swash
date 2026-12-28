@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-reading="glance">
+  <head>
+    <meta charset="utf-8" />
+    <title>Marlow Hardware is open late on Thursdays</title>
+    <!-- medium social-image; aesthetic sign-painting; sector commerce; form announcement, at all four canvases.
+         Colour reason: an enamel sign, so a deep bottle-green ground that carries the cream letters from across a
+         street (10.0:1), an oxblood block shade under the headline to make it stand off the board (cream on oxblood
+         7.5:1), and gold only on the one line that says when (5.7:1, large type only). Gold is the single warm
+         accent, used for the time and the frame; the date and the shop's name stay in cream. The message is the
+         news and when; nothing sells here, so the sector's protected words (the hour and the date) are set
+         plainly in the sans, not in the brush. -->
+    <style>
+      :root {
+        --board: #0f3d2e;
+        --letter: #f4e8c8;
+        --shade: #8c1d18;
+        --gold: #e0a92c;
+        --brush: 'Segoe Script', 'Brush Script MT', 'Snell Roundhand', cursive;
+        --block: Impact, 'Arial Narrow Bold', 'Haettenschweiler', sans-serif;
+        --plain: 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif;
+        /* One type scale in rem (1rem = 16px): detail, line, name, headline by canvas. */
+        --step-detail: 2.25rem;
+        --step-time: 4rem;
+        --step-name: 3.5rem;
+        --step-headline-square: 17.5rem;
+        --step-headline-portrait: 20rem;
+        --step-headline-story: 21rem;
+        --step-headline-link: 10.5rem;
+        --shade-offset: 0.45rem;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--board);
+      }
+      section {
+        display: none;
+        box-sizing: border-box;
+        overflow: hidden;
+        position: relative;
+        background: var(--board);
+        color: var(--letter);
+        font-family: var(--plain);
+        text-align: center;
+      }
+      /* The frame: a hairline gold rule inside the board, as a painted window board has. */
+      section::before {
+        content: '';
+        position: absolute;
+        inset: 36px;
+        border: 3px solid var(--gold);
+        pointer-events: none;
+      }
+      section::after {
+        content: '';
+        position: absolute;
+        inset: 52px;
+        border: 1px solid var(--letter);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .name {
+        font-family: var(--brush);
+        font-size: var(--step-name);
+        line-height: 1;
+        margin: 0;
+        color: var(--letter);
+      }
+      /* Block letters with a solid drop shade down and to the right, stacked in small steps, never blurred. */
+      h1 {
+        font-family: var(--block);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 0.86;
+        margin: 0;
+        color: var(--letter);
+        text-shadow:
+          calc(var(--shade-offset) * 0.25) calc(var(--shade-offset) * 0.25) 0 var(--shade),
+          calc(var(--shade-offset) * 0.5) calc(var(--shade-offset) * 0.5) 0 var(--shade),
+          calc(var(--shade-offset) * 0.75) calc(var(--shade-offset) * 0.75) 0 var(--shade),
+          var(--shade-offset) var(--shade-offset) 0 var(--shade),
+          calc(var(--shade-offset) * 1.25) calc(var(--shade-offset) * 1.25) 0 var(--shade),
+          calc(var(--shade-offset) * 1.5) calc(var(--shade-offset) * 1.5) 0 var(--shade),
+          calc(var(--shade-offset) * 1.75) calc(var(--shade-offset) * 1.75) 0 var(--shade),
+          calc(var(--shade-offset) * 2) calc(var(--shade-offset) * 2) 0 var(--shade);
+      }
+      .time {
+        font-family: var(--block);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: var(--step-time);
+        line-height: 1;
+        margin: 0;
+        color: var(--gold);
+      }
+      .detail {
+        font-size: var(--step-detail);
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0;
+        letter-spacing: 0.02em;
+      }
+      .star {
+        color: var(--gold);
+      }
+
+      /* Square 1080 x 1080: the grid crops the sides, so all the words sit in the middle 810. */
+      [data-canvas='square'] {
+        width: 1080px;
+        height: 1080px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 36px;
+      }
+      [data-canvas='square'] h1 {
+        font-size: var(--step-headline-square);
+      }
+      /* Portrait 1080 x 1350. */
+      [data-canvas='portrait'] {
+        width: 1080px;
+        height: 1350px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 48px;
+      }
+      [data-canvas='portrait'] h1 {
+        font-size: var(--step-headline-portrait);
+      }
+      /* Story 1080 x 1920: nothing in the top 270 or bottom 340, where the platform's own controls sit. */
+      [data-canvas='story'] {
+        width: 1080px;
+        height: 1920px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 64px;
+        padding: 270px 0 340px;
+      }
+      [data-canvas='story'] h1 {
+        font-size: var(--step-headline-story);
+      }
+      /* Link preview 1200 x 630: the headline and the detail side by side. */
+      [data-canvas='link-preview'] {
+        width: 1200px;
+        height: 630px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 56px;
+        padding: 0 110px;
+        text-align: left;
+      }
+      [data-canvas='link-preview'] h1 {
+        font-size: var(--step-headline-link);
+      }
+      [data-canvas='link-preview'] .side {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        border-left: 3px solid var(--gold);
+        padding-left: 40px;
+      }
+      [data-canvas='link-preview'] .time {
+        font-size: 3.25rem;
+      }
+      [data-canvas='link-preview'] .detail {
+        font-size: 1.875rem;
+      }
+      [data-canvas='link-preview'] .name {
+        font-size: 2.75rem;
+      }
+
+      /* Each canvas shows when the window has its shape; the ranges do not overlap. */
+      @media (max-aspect-ratio: 64/100) {
+        [data-canvas='story'] {
+          display: flex;
+        }
+      }
+      @media (min-aspect-ratio: 65/100) and (max-aspect-ratio: 89/100) {
+        [data-canvas='portrait'] {
+          display: flex;
+        }
+      }
+      @media (min-aspect-ratio: 9/10) and (max-aspect-ratio: 149/100) {
+        [data-canvas='square'] {
+          display: flex;
+        }
+      }
+      @media (min-aspect-ratio: 3/2) {
+        [data-canvas='link-preview'] {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section
+      data-canvas="square"
+      data-swash-id="square"
+      role="img"
+      aria-label="Marlow Hardware is open late: Thursdays till 9, from 16 January."
+    >
+      <p class="name" data-swash-sample="name" data-swash-needs="the shop's real name">
+        Marlow Hardware
+      </p>
+      <h1 data-headline>Open<br />Late</h1>
+      <p class="time">Thursdays till 9</p>
+      <p class="detail" data-swash-sample="figure" data-swash-needs="the real start date">
+        <span class="star">&#9733;</span> From 16 January <span class="star">&#9733;</span>
+      </p>
+    </section>
+
+    <section
+      data-canvas="portrait"
+      data-swash-id="portrait"
+      role="img"
+      aria-label="Marlow Hardware is open late: Thursdays till 9, from 16 January."
+    >
+      <p class="name" data-swash-sample="name" data-swash-needs="the shop's real name">
+        Marlow Hardware
+      </p>
+      <h1 data-headline>Open<br />Late</h1>
+      <p class="time">Thursdays till 9</p>
+      <p class="detail" data-swash-sample="figure" data-swash-needs="the real start date">
+        <span class="star">&#9733;</span> From 16 January <span class="star">&#9733;</span>
+      </p>
+    </section>
+
+    <section
+      data-canvas="story"
+      data-swash-id="story"
+      role="img"
+      aria-label="Marlow Hardware is open late: Thursdays till 9, from 16 January."
+    >
+      <p class="name" data-swash-sample="name" data-swash-needs="the shop's real name">
+        Marlow Hardware
+      </p>
+      <h1 data-headline>Open<br />Late</h1>
+      <p class="time">Thursdays till 9</p>
+      <p class="detail" data-swash-sample="figure" data-swash-needs="the real start date">
+        <span class="star">&#9733;</span> From 16 January <span class="star">&#9733;</span>
+      </p>
+    </section>
+
+    <section
+      data-canvas="link-preview"
+      data-swash-id="link-preview"
+      role="img"
+      aria-label="Marlow Hardware is open late: Thursdays till 9, from 16 January."
+    >
+      <h1 data-headline>Open<br />Late</h1>
+      <div class="side">
+        <p class="name" data-swash-sample="name" data-swash-needs="the shop's real name">
+          Marlow Hardware
+        </p>
+        <p class="time">Thursdays till 9</p>
+        <p class="detail" data-swash-sample="figure" data-swash-needs="the real start date">
+          From 16 January
+        </p>
+      </div>
+    </section>
+  </body>
+</html>

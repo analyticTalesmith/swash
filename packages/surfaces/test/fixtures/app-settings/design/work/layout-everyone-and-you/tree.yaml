@@ -1,0 +1,50 @@
+id: layout-everyone-and-you
+goal: A team's admin changes how the workspace works and leaves sure what was saved, with no one on the team surprised.
+order: ordered
+children:
+  - id: nav
+    goal: Let the admin move between Tally's main places and see they are in Settings.
+    weight: frame
+  - id: orient
+    goal: Say in one line which settings change Tally for everyone and which only for the admin.
+    for: new
+  - id: changes
+    goal: Let the admin make the changes they came for, each saved in the way its reach calls for.
+    weight: lead
+    order: unordered
+    form: two panels side by side, each labelled with who sees it
+    why: the two reaches are compared like with like, so who a change affects is the first thing seen; on a phone they stack, everyone first
+    rejected: [one long list, side headings, a table of contents]
+    children:
+      - id: workspace
+        goal: Let the admin change what every member sees, and save it on purpose.
+        weight: lead
+        order: unordered
+        children:
+          - id: workspace-name
+            goal: Change the name every member and every invite shows.
+          - id: web-address
+            goal: Change the address other people use.
+          - id: save-bar
+            goal: Show that workspace changes are not yet saved, and hold Save and Cancel.
+            weight: frame
+            form: a bar inside the workspace panel, under its fields
+            why: it sits with the only fields it saves, so it cannot be read as saving the switches
+            rejected: [a bar stuck to the bottom of the screen]
+      - id: personal
+        goal: Let the admin change what only they see, saved the moment it is flipped.
+        order: unordered
+        children:
+          - id: email-digests
+            goal: Turn email digests on or off.
+          - id: compact-display
+            goal: Turn compact display on or off.
+  - id: danger
+    goal: Keep what cannot be undone apart, at the end and across the full width, so it is never pressed by mistake.
+    order: unordered
+    children:
+      - id: remove-members
+        goal: Remove every member, knowing it cannot be undone.
+      - id: delete-workspace
+        goal: Delete the workspace only after typing its name.
+        form: a confirm that opens in place under the row

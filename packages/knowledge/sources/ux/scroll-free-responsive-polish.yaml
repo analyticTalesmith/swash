@@ -1,0 +1,25 @@
+sources:
+  - id: wcag-reflow
+    url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+    title: 'Understanding Success Criterion 1.4.10: Reflow'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the 320px/256px reflow rule and the two-dimensional content exception'
+  - id: apg-carousel
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/carousel/
+    title: 'Carousel (Slide Show or Image Rotator) Pattern'
+    licence: quote
+    read: 2026-12-11
+    informed: 'carousel pause control, previous/next buttons and keyboard operation'
+  - id: nng-designing-effective-carousels
+    url: https://www.nngroup.com/articles/designing-effective-carousels/
+    title: 'Carousel Usability: Effective UI for Content Overload'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'position indicators and showing that more items exist'
+  - id: csstricks-the-priority-navigation-pattern
+    url: https://css-tricks.com/the-priority-navigation-pattern/
+    title: 'The Priority+ Navigation Pattern'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'moving overflowing tabs or nav items into a More menu'

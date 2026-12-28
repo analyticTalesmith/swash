@@ -1,0 +1,9 @@
+id: slider-does-something
+tier: guard
+statement: Every level of a page's slider looks different from the one beside it.
+guidance: Give each level a change a person can see at the size they look at it; drop a level or a slider that shows nothing, and check that the part it names is still on the page.
+why: A slider that moves and changes nothing reads as broken, and the person stops trusting the ones that work.
+params: {}
+detectors:
+  - { id: rendered-slider-does-something, kind: rendered, formats: [] }
+exceptions: with-reason

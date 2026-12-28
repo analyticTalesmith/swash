@@ -1,0 +1,9 @@
+id: feedback-inbox-empty
+tier: guard
+statement: Review notes saved from a review copy are written as feedback records.
+guidance: Turn each note in design/feedback/inbox/ into a feedback record with the revise skill, then delete the inbox file.
+why: A saved note that nobody turns into a record is feedback lost between rounds.
+params: {}
+detectors:
+  - { id: feedback-inbox, kind: static, formats: [feedback-inbox] }
+exceptions: never

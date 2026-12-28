@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. Never commit the real file.
+project_id         = "your-project-id"
+region             = "us-central1"
+billing_account    = "XXXXXX-XXXXXX-XXXXXX"
+monthly_budget_usd = 5
+github_repository  = "owner/swash"
+image              = "us-central1-docker.pkg.dev/your-project-id/swash/api@sha256:..."

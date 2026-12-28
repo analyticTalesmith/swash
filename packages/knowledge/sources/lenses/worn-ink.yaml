@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-rubber-stamp
+    url: https://en.wikipedia.org/wiki/Rubber_stamp
+    title: Rubber stamp
+    licence: quote
+    read: 2026-12-11
+    informed: 'inked stamps and their uneven, worn impressions'
+  - id: alaska-lam-condition-reporting-paper
+    url: https://lam.alaska.gov/condition-reporting/paper
+    title: Paper - Condition Reporting
+    licence: facts-only
+    read: 2026-12-11
+    informed: ink loss and abrasion from handling as recorded damage
+  - id: mdn-css-mask-image
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image
+    title: mask-image
+    licence: quote
+    read: 2026-12-11
+    informed: masking gaps into a filled shape with an image mask

@@ -1,0 +1,26 @@
+{
+  "line": {
+    "$type": "dimension",
+    "border": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "The edge of a control or panel."
+    },
+    "focus-width": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The width of the focus outline."
+    },
+    "focus-offset": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The space between a control and its focus outline."
+    }
+  }
+}

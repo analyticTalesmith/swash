@@ -1,0 +1,9 @@
+id: logo-letters-are-shapes
+tier: guard
+statement: A logo file's letters are shapes, not text that needs a font.
+guidance: Turn the text into shapes with the design-logo skill's outline script (node outline.mjs <file> --out <file>), keeping a copy with the text to edit, or draw the letters as paths.
+why: Live text is drawn in whatever font the reader's machine has, so the logo changes from one machine to the next.
+params: {}
+detectors:
+  - { id: svg-live-text, kind: static, formats: [svg] }
+exceptions: with-reason

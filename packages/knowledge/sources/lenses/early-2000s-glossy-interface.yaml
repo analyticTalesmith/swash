@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-aqua-user-interface
+    url: https://en.wikipedia.org/wiki/Aqua_(user_interface)
+    title: Aqua (user interface)
+    licence: quote
+    read: 2026-12-11
+    informed: 'glossy, translucent, gel-like interface controls of the early 2000s'
+  - id: wikipedia-frutiger-aero
+    url: https://en.wikipedia.org/wiki/Frutiger_Aero
+    title: Frutiger Aero
+    licence: quote
+    read: 2026-12-11
+    informed: 'glossy, luminous and translucent interface look of the mid-2000s'
+  - id: uwaterloo-frutiger-aero-future-2000s
+    url: https://uwaterloo.ca/computer-museum/exhibits/frutiger-aero-future-2000s
+    title: "Frutiger Aero: The Future of The 2000's"
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the 2000s glossy, glassy computing aesthetic and its era'

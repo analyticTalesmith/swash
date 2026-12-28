@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-printing-registration
+    url: https://en.wikipedia.org/wiki/Printing_registration
+    title: Printing registration
+    licence: quote
+    read: 2026-12-11
+    informed: registration of colour plates and what misregistration looks like
+  - id: wikipedia-spot-color
+    url: https://en.wikipedia.org/wiki/Spot_color
+    title: Spot color
+    licence: quote
+    read: 2026-12-11
+    informed: spot colour inks printed as separate plates
+  - id: wikipedia-trap-printing
+    url: https://en.wikipedia.org/wiki/Trap_(printing)
+    title: Trap (printing)
+    licence: quote
+    read: 2026-12-11
+    informed: overlap where two inks meet and trapping for misregistration
+  - id: mica-risograph-file-prep
+    url: https://www.mica.edu/campus-life-and-resources/places-and-spaces/maker-spaces-fabrication-studios/printmaking-studio/risograph-file-prep/
+    title: Risograph File Prep
+    licence: facts-only
+    read: 2026-12-11
+    informed: designing for layers that shift and overlap in two-colour risograph prints

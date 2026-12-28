@@ -1,0 +1,33 @@
+{
+  "text": {
+    "$type": "dimension",
+    "heading": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$description": "A group of settings' heading."
+    },
+    "body": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Labels, values and buttons."
+    },
+    "help": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$description": "Help and error text under a field."
+    },
+    "title": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      },
+      "$description": "The page title."
+    }
+  }
+}

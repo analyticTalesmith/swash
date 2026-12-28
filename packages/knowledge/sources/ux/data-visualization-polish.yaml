@@ -1,0 +1,25 @@
+sources:
+  - id: jfly-color
+    url: https://jfly.uni-koeln.de/color/
+    title: Color Universal Design (CUD) / Colorblind Barrier Free
+    licence: facts-only
+    read: 2026-12-11
+    informed: the Okabe-Ito colour universal design palette for colour vision deficiency
+  - id: datawrapper-colorblindness-part2
+    url: https://www.datawrapper.de/blog/colorblindness-part2
+    title: What to consider when visualizing data for colorblind readers
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'not relying on hue alone: labels, shapes, patterns and hover details'
+  - id: carbon-legends
+    url: https://www.carbondesignsystem.com/building-blocks/data-visualization/legends
+    title: Legends
+    licence: facts-only
+    read: 2026-12-11
+    informed: legend placement and toggling series from the legend
+  - id: wcag-use-of-color
+    url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+    title: 'Understanding Success Criterion 1.4.1: Use of Color'
+    licence: quote
+    read: 2026-12-11
+    informed: colour not the only means of distinguishing series

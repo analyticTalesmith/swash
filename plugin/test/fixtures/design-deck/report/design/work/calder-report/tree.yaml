@@ -1,0 +1,49 @@
+id: calder-report
+goal: Tell residents, councillors and shipping lines how the port did in 2026, conclusion first, for reading alone.
+order: ordered
+children:
+  - id: cover
+    goal: Name the report and give its conclusion in one line, so a reader who stops here still has it.
+    weight: frame
+    form: the title and year large, the conclusion as a sentence, the aesthetic's container stack
+    why: the cover is the one slide every reader sees
+  - id: summary
+    goal: Give the conclusion and what it means before any evidence.
+    weight: lead
+    form: three findings as labelled rows, then one line on what it means
+    why: a reader short of time reads this slide and the finding they care about
+  - id: cargo
+    goal: Show that cargo grew, and by how much against the last five years.
+    weight: support
+    form: five columns from zero, each labelled, beside a sentence saying what is measured
+    why: five years is a comparison of lengths, and the source belongs under the figure
+  - id: safety
+    goal: Show that injuries fell and say what changed.
+    weight: support
+    form: five columns from zero on the same footing as the cargo slide
+    why: the same chart form on both slides lets a reader compare them without relearning it
+  - id: shore
+    goal: Make the shore-power change concrete with one number and its comparison.
+    weight: support
+    form: one key figure very large, its unit lighter, and the earlier figure beside it
+    why: a ratio reads better as one number than as a chart of two bars
+  - id: money
+    goal: Say where the money went.
+    weight: support
+    form: a table of areas with the year's spend and the change
+    why: readers look up their own line, and a table holds exact figures a chart would round
+  - id: next
+    goal: Say what will happen next and when, so the report can be held to it.
+    weight: lead
+    form: three commitments, each with its date
+    why: a report read alone ends on what the reader can check later
+  - id: method
+    goal: Say how each figure was made, for the reader who checks.
+    weight: detail
+    form: four defined terms
+    why: the definitions are for the few who need them, so they come last and stay short
+  - id: reach
+    goal: Say where to find the data and whom to ask.
+    weight: frame
+    form: three labelled lines
+    why: a reader who wants more needs only an address

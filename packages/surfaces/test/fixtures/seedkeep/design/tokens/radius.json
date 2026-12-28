@@ -1,0 +1,20 @@
+{
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$description": "Buttons and inputs."
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      },
+      "$description": "Cards, bands and labels are square, like a printed packet."
+    }
+  }
+}

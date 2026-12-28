@@ -1,0 +1,40 @@
+{
+  "text": {
+    "$type": "dimension",
+    "display": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$description": "The hero heading."
+    },
+    "heading": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "Section headings below the hero, such as How your notes follow you."
+    },
+    "lead": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$description": "The introductory text below the hero heading."
+    },
+    "body": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Body text and button labels."
+    },
+    "fine": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$description": "Fine print below the main content."
+    }
+  }
+}

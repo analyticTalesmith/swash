@@ -1,0 +1,15 @@
+id: text-size-relative
+tier: floor
+statement: Text sizes are written in relative units and are never smaller than the minimum.
+guidance: Set every text size in rem from the type scale; never in px.
+why: Sizes in px ignore the reader's browser text size and zoom settings, which people rely on to read.
+params:
+  allowedUnits: [rem, em, '%']
+  minimumRem: 0.75
+stricter:
+  allowedUnits: fewer
+  minimumRem: higher
+detectors:
+  - { id: css-font-size-unit, kind: static, formats: [css] }
+  - { id: computed-font-size, kind: rendered, formats: [] }
+exceptions: never

@@ -1,0 +1,25 @@
+sources:
+  - id: wcag-target-size-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+    title: 'Understanding Success Criterion 2.5.8: Target Size (Minimum)'
+    licence: quote
+    read: 2026-12-11
+    informed: target size for pointer targets and the 24 by 24 CSS pixel minimum
+  - id: wcag-non-text-contrast
+    url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+    title: 'Understanding Success Criterion 1.4.11: Non-text Contrast'
+    licence: quote
+    read: 2026-12-11
+    informed: '3:1 contrast for user interface components such as a scrollbar thumb'
+  - id: mdn-scrollbar-color
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-color
+    title: scrollbar-color CSS property
+    licence: quote
+    read: 2026-12-11
+    informed: styling scrollbar thumb and track colours
+  - id: mdn-scrollbar-width
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-width
+    title: scrollbar-width CSS property
+    licence: quote
+    read: 2026-12-11
+    informed: thin scrollbars and not hiding them where scrolling is needed

@@ -1,0 +1,13 @@
+sources:
+  - id: antd-cascader
+    url: https://ant.design/components/cascader/
+    title: Cascader
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'column-reveal selection, selecting non-leaf options on change, and search across levels'
+  - id: apg-treeview
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
+    title: Tree View Pattern
+    licence: quote
+    read: 2026-12-11
+    informed: 'tree keyboard model (Right to descend, Left to ascend, Up/Down within a level) that the cascader adapts'

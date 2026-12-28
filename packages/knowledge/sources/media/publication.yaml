@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-book-design
+    url: https://en.wikipedia.org/wiki/Book_design
+    title: Book design
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'the parts of a book (front matter, body, back matter), page proportions and margins, and running heads and page numbers as aids to finding a place'
+  - id: wikipedia-imposition
+    url: https://en.wikipedia.org/wiki/Imposition
+    title: Imposition
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'imposition arranges pages on a sheet so folded sheets (signatures) fall in reading order'
+  - id: wikipedia-index-publishing
+    url: https://en.wikipedia.org/wiki/Index_(publishing)
+    title: Index (publishing)
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'an index lists the terms and topics a reader would look for, with where to find them, and is selective rather than every word'

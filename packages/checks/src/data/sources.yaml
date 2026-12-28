@@ -1,0 +1,16 @@
+# The detector data the checks read: the CSS properties, HTML elements and positions they look at. Brought in from the
+# owner's own Prism and written from the web platform's names for these things, which are facts, not wording. Read as .ts.
+extensions: ['.ts']
+sources:
+  - id: mdn-css-reference
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference
+    title: CSS reference
+    licence: facts-only
+    read: 2026-12-19
+    informed: the CSS property names the detectors look for (carried over from Prism)
+  - id: mdn-html-elements
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements
+    title: HTML elements reference
+    licence: facts-only
+    read: 2026-12-19
+    informed: the HTML element names the detectors look for (carried over from Prism)

@@ -1,0 +1,25 @@
+sources:
+  - id: henderson-cote-1998-logo-guidelines
+    url: https://api.crossref.org/works/10.1177/002224299806200202
+    title: Henderson and Cote, Guidelines for Selecting or Modifying Logos, Journal of Marketing 62(2), 1998 (abstract)
+    licence: facts-only
+    read: 2026-12-25
+    informed: '195 logos rated on design characteristics; those best recognized were natural, harmonious and moderately elaborate'
+  - id: luffarelli-2019-logo-descriptiveness
+    url: https://api.crossref.org/works/10.1177/0022243719845000
+    title: Luffarelli, Mukesh and Mahmood, Let the Logo Do the Talking, Journal of Marketing Research 56(5), 2019 (abstract)
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'six studies: descriptive logos read as more authentic and are better liked, less so for familiar brands, and worse for businesses people view negatively'
+  - id: uspto-clearance-search
+    url: https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks
+    title: USPTO, comprehensive clearance search for similar trademarks
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'why to search before using a mark: confusingly similar marks on related goods or services risk refusal and lawsuits'
+  - id: sil-ofl-faq
+    url: https://openfontlicense.org/ofl-faq/
+    title: SIL Open Font License FAQ
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'fonts under the OFL may be used in logos'

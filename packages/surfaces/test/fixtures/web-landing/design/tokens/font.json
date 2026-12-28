@@ -1,0 +1,34 @@
+{
+  "font": {
+    "body": {
+      "$type": "fontFamily",
+      "$value": ["Inter", "system-ui", "sans-serif"],
+      "$description": "Body text, labels and controls."
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": ["Source Serif 4", "Georgia", "serif"],
+      "$description": "The hero heading."
+    },
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Regular body text."
+    },
+    "strong": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$description": "Headings and emphasized text."
+    },
+    "body-line-height": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "The line height of body text."
+    },
+    "heading-line-height": {
+      "$type": "number",
+      "$value": 1.2,
+      "$description": "The line height of headings."
+    }
+  }
+}

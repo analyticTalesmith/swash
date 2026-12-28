@@ -1,0 +1,12 @@
+id: non-text-contrast-minimum
+tier: floor
+statement: Interface components and fills have at least the minimum contrast against adjacent colours.
+guidance: Make interface components and fills stand out clearly against adjacent colours.
+why: A control that blends into what surrounds it gets missed or misread, so its edge or fill must stand apart (WCAG 1.4.11).
+params:
+  minimumRatio: 3
+stricter:
+  minimumRatio: higher
+detectors:
+  - { id: computed-non-text-contrast, kind: rendered, formats: [] }
+exceptions: never

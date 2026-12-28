@@ -1,0 +1,12 @@
+{
+  "name": "swash",
+  "description": "The Swash plugin, from this repository.",
+  "owner": { "name": "Swash" },
+  "plugins": [
+    {
+      "name": "swash",
+      "source": "./plugin",
+      "description": "Swash design tools for Claude, all on your machine: skills that design in your repo, and a local server with the checks, generators and pattern library."
+    }
+  ]
+}

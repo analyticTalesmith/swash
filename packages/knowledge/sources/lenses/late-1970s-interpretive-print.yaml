@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-unigrids
+    url: https://en.wikipedia.org/wiki/Unigrids
+    title: Unigrids
+    licence: quote
+    read: 2026-12-11
+    informed: 'the late-1970s park brochure system: modular grid, folding panels, black band'
+  - id: nps-a-brief-history-of-the-unigrid
+    url: https://www.nps.gov/subjects/hfc/a-brief-history-of-the-unigrid.htm
+    title: A Brief History of the Unigrid
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'history and parts of the park brochure grid, from 1977'
+  - id: eyeondesign-how-good-design-helped-us-national-parks
+    url: https://eyeondesign.aiga.org/how-early-u-s-national-parks-designs-foreshadowed-todays-government-graphic-design-trends/
+    title: How Good Design Helped U.S. National Parks Flourish
+    licence: facts-only
+    read: 2026-12-11
+    informed: the black masthead band and editorial layout of park brochures

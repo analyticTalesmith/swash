@@ -1,0 +1,25 @@
+sources:
+  - id: mdn-aria-sort
+    url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-sort
+    title: 'ARIA: aria-sort attribute'
+    licence: quote
+    read: 2026-12-11
+    informed: aria-sort values on the sorted header cell
+  - id: apg-sortable-table
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/
+    title: Sortable Table Example
+    licence: quote
+    read: 2026-12-11
+    informed: sortable column headers as buttons with a visible sort indicator
+  - id: nng-infinite-scrolling-tips
+    url: https://www.nngroup.com/articles/infinite-scrolling-tips/
+    title: 'Infinite Scrolling: When to Use It, When to Avoid It'
+    licence: facts-only
+    read: 2026-12-11
+    informed: pagination vs. infinite scroll vs. load more
+  - id: carbon-data-table
+    url: https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines
+    title: Data table
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'row hover, selection checkboxes with select-all, batch action toolbar, zebra stripes and resizable columns'

@@ -1,0 +1,31 @@
+sources:
+  - id: android-build-adaptive-navigation
+    url: https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation?hl=en
+    title: Build adaptive navigation
+    licence: quote
+    read: 2026-12-11
+    informed: 'switching between navigation bar, rail and drawer by window size class'
+  - id: android-drawer
+    url: https://developer.android.com/develop/ui/compose/components/drawer?hl=en
+    title: Navigation drawer
+    licence: quote
+    read: 2026-12-11
+    informed: standard vs. modal navigation drawer
+  - id: android-navigation-bar
+    url: https://developer.android.com/develop/ui/compose/components/navigation-bar?hl=en
+    title: Navigation bar
+    licence: quote
+    read: 2026-12-11
+    informed: bottom navigation bar for compact windows
+  - id: mslearn-navigationview
+    url: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview
+    title: NavigationView
+    licence: quote
+    read: 2026-12-11
+    informed: 'left pane vs. top navigation, pane display modes by width, and settings placement'
+  - id: carbon-ui-shell-header
+    url: https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-header/guidelines
+    title: UI shell header
+    licence: facts-only
+    read: 2026-12-11
+    informed: top bar layout with global actions at the trailing end and labels for icon-only actions

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.png binary
+plugin/dist/swash-local.js -diff linguist-generated

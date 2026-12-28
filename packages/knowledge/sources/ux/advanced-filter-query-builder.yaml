@@ -1,0 +1,31 @@
+sources:
+  - id: linear-filters
+    url: https://linear.app/docs/filters
+    title: Filters – Linear Docs
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'conditions of field, operator and value, AND/OR matching and grouped filters'
+  - id: linear-custom-views
+    url: https://linear.app/docs/custom-views
+    title: Custom Views – Linear Docs
+    licence: facts-only
+    read: 2026-12-11
+    informed: saving a filtered view and sharing it with a team or keeping it personal
+  - id: atlassian-save-your-search-as-a-filter
+    url: https://support.atlassian.com/jira-software-cloud/docs/save-your-search-as-a-filter/
+    title: Save your search as a filter
+    licence: facts-only
+    read: 2026-12-11
+    informed: saved filters and who they are shared with
+  - id: nng-applying-filters
+    url: https://www.nngroup.com/articles/applying-filters/
+    title: User Intent Affects Filter Design
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'choosing filter fields from user intent, and when filters apply (batch vs. immediate)'
+  - id: carbon-filtering
+    url: https://www.carbondesignsystem.com/building-blocks/core/patterns/filtering
+    title: Filtering
+    licence: facts-only
+    read: 2026-12-11
+    informed: showing applied filters and filter placement

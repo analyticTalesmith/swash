@@ -1,0 +1,19 @@
+sources:
+  - id: adobe-premiere-default-keyboard-shortcuts
+    url: https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html
+    title: 'Premiere keyboard shortcuts'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'J, K and L shuttle keys, snapping and link/unlink commands'
+  - id: wikipedia-non-linear-editing
+    url: https://en.wikipedia.org/wiki/Non-linear_editing
+    title: 'Non-linear editing'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the multi-track timeline as the editing surface'
+  - id: wikipedia-l-cut
+    url: https://en.wikipedia.org/wiki/L_cut
+    title: 'L cut'
+    licence: quote
+    read: 2026-12-11
+    informed: 'audio leading or trailing video, the case for unlinking clips'

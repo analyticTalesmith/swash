@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-paper
+    url: https://en.wikipedia.org/wiki/Paper
+    title: Paper
+    licence: quote
+    read: 2026-12-11
+    informed: 'paper fibres, sizing and finish of uncoated stock'
+  - id: wikipedia-laid-paper
+    url: https://en.wikipedia.org/wiki/Laid_paper
+    title: Laid paper
+    licence: quote
+    read: 2026-12-11
+    informed: visible texture patterns in paper from how it is made
+  - id: chriswilson-what-is-tooth-in-paper-for-drawing
+    url: https://chriswilsonstudio.com/what-is-tooth-in-paper-for-drawing/
+    title: What Is Tooth in Drawing Paper? Paper Texture Explained
+    licence: facts-only
+    read: 2026-12-11
+    informed: what paper tooth is and how surface texture shows
+  - id: mdn-svg-feturbulence
+    url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence
+    title: '<feTurbulence>'
+    licence: quote
+    read: 2026-12-11
+    informed: the SVG noise filter used to generate fibre texture

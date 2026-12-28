@@ -1,0 +1,10 @@
+id: feedback-change-in-target
+tier: guard
+statement: A change made for a note, and a variation of a part, stay inside the element they are about.
+guidance: Change only the target; when the note truly needs more, make the smallest change and write why in the note's outsideTarget.
+why: A focused change leaves the rest of the page as the person last saw and approved it.
+params: {}
+detectors:
+  - { id: feedback-scope, kind: static, formats: [feedback] }
+  - { id: variation-scope, kind: static, formats: [artifact-manifest] }
+exceptions: with-reason

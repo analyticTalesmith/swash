@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-vitreous-enamel
+    url: https://en.wikipedia.org/wiki/Vitreous_enamel
+    title: Vitreous enamel
+    licence: quote
+    read: 2026-12-11
+    informed: 'vitreous enamel as a fused glassy coating on metal, and its uses'
+  - id: wikipedia-cloisonne
+    url: https://en.wikipedia.org/wiki/Cloisonn%C3%A9
+    title: Cloisonné
+    licence: quote
+    read: 2026-12-11
+    informed: 'enamel held in metal-walled cells, the rim around each colour'
+  - id: wikipedia-enamel-sign
+    url: https://en.wikipedia.org/wiki/Enamel_sign
+    title: Enamel sign
+    licence: quote
+    read: 2026-12-11
+    informed: enamelled signs and their hard glossy coated colour
+  - id: vam-arts-and-crafts-enamels
+    url: https://www.vam.ac.uk/articles/arts-and-crafts-enamels
+    title: Arts and Crafts enamels
+    licence: facts-only
+    read: 2026-12-11
+    informed: enamelling techniques and enamel badges

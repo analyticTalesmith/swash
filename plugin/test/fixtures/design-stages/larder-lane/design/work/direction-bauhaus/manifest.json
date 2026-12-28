@@ -1,0 +1,9 @@
+{
+  "id": "direction-bauhaus",
+  "stage": "direction",
+  "medium": "web-app",
+  "canvas": "phone",
+  "register": "functional",
+  "aesthetic": "bauhaus",
+  "seed": 12
+}

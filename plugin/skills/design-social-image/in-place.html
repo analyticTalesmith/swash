@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-swash-preview>
+  <!-- Shows a site's icon among ten other tabs and its link picture in a chat, both at real size, on light and dark.
+       Copy it beside the exported files, set the values below, and export it as a shot (site-identity.md says how). -->
+  <head>
+    <meta charset="utf-8" />
+    <title>In place</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          12px/1.3 system-ui,
+          sans-serif;
+      }
+      section {
+        padding: 16px;
+        background: #e9ebee;
+        color: #1f2328;
+      }
+      section.dark {
+        background: #17181b;
+        color: #e6e6e6;
+      }
+      .tabs {
+        display: flex;
+        gap: 2px;
+        margin-bottom: 20px;
+      }
+      .tab {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 88px;
+        padding: 7px 6px;
+        border-radius: 7px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .tab:nth-child(2) {
+        background: #fff;
+      }
+      .dark .tab:nth-child(2) {
+        background: #34363b;
+      }
+      .tab img,
+      .tab svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+      }
+      .row {
+        display: flex;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      .bubble {
+        width: 300px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .dark .bubble {
+        background: #2a2c31;
+      }
+      .bubble img {
+        display: block;
+        width: 300px;
+        aspect-ratio: 1.91;
+        object-fit: cover;
+      }
+      .bubble p {
+        margin: 0;
+        padding: 0 12px;
+      }
+      .bubble p:first-of-type {
+        padding-top: 9px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .bubble p:last-of-type {
+        padding-bottom: 10px;
+        opacity: 0.65;
+      }
+      .square {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .phone {
+        display: flex;
+        gap: 14px;
+        padding: 16px;
+        border-radius: 14px;
+        background: linear-gradient(140deg, #7d9bb5, #c9a58d);
+      }
+      .dark .phone {
+        background: linear-gradient(140deg, #1c2b3a, #46323a);
+      }
+      .phone img {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+      }
+      /* Android may keep only the centered circle 80% as wide as the icon, so it is shown cut to that. */
+      .phone .circle {
+        clip-path: circle(40%);
+        transform: scale(1.25);
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const site = {
+        icons: 'icons/', // the folder the icon files were written to
+        picture: 'link-preview.png',
+        name: 'The site',
+        address: 'example.com',
+        title: 'The page’s og:title',
+        words: 'The page’s og:description, in the one or two lines a chat app gives it.',
+      };
+      // Ten made-up neighbors, in the shapes and colors real tabs crowd into.
+      const others = [
+        [
+          'Mail',
+          '<path fill="#d93f34" d="M1 3h14v10H1z"/><path stroke="#fff" stroke-width="1.6" fill="none" d="m1 4 7 5 7-5"/>',
+        ],
+        [
+          'Calendar',
+          '<rect width="16" height="16" rx="3" fill="#2f6fed"/><path fill="#fff" d="M4 6h8v6H4z"/>',
+        ],
+        [
+          'Code',
+          '<circle cx="8" cy="8" r="8" fill="#6e7681"/><path fill="#fff" d="M5 5h2v6H5zM9 5h2v6H9z"/>',
+        ],
+        ['Notes', '<rect x="2" width="12" height="16" rx="2" fill="#f2b21b"/>'],
+        [
+          'Video',
+          '<rect y="1" width="16" height="14" rx="2" fill="#5b3fa8"/><path fill="#fff" d="M4 4h8v8H4zM1 4h1.5v2H1zM1 10h1.5v2H1zM13.5 4H15v2h-1.5zM13.5 10H15v2h-1.5z"/>',
+        ],
+        [
+          'Shop',
+          '<rect width="16" height="16" rx="4" fill="#0c8a5b"/><path fill="#fff" d="M4 5h8l-1 7H5z"/>',
+        ],
+        [
+          'News',
+          '<rect width="16" height="16" fill="#77797d"/><path fill="#fff" d="M4 3h2l4 6V3h2v10h-2L6 7v6H4z"/>',
+        ],
+        [
+          'Chat',
+          '<circle cx="8" cy="8" r="7" fill="#8250df"/><circle cx="8" cy="8" r="2.5" fill="#fff"/>',
+        ],
+        [
+          'Maps',
+          '<path fill="#2da44e" d="M8 0a6 6 0 0 1 6 6c0 4-6 10-6 10S2 10 2 6a6 6 0 0 1 6-6"/><circle cx="8" cy="6" r="2" fill="#fff"/>',
+        ],
+        [
+          'Bank',
+          '<rect width="16" height="16" rx="8" fill="#1261a0"/><path fill="#fff" d="M3 7h10v2H3z"/>',
+        ],
+      ];
+      const tab = (name, icon) => `<div class="tab">${icon}<span>${name}</span></div>`;
+      const mine = tab(site.name, `<img src="${site.icons}favicon.svg" alt="">`);
+      const tabs = others.map(([name, d]) => tab(name, `<svg viewBox="0 0 16 16">${d}</svg>`));
+      tabs.splice(6, 0, mine);
+      document.body.innerHTML = ['light', 'dark']
+        .map(
+          (mode) => `<section class="${mode}">
+            <div class="tabs">${tabs.join('')}</div>
+            <div class="row">
+              <div class="bubble"><img src="${site.picture}" alt=""><p>${site.title}</p><p>${site.words}</p><p>${site.address}</p></div>
+              <img class="square" src="${site.picture}" alt="">
+              <div class="phone">
+                <img src="${site.icons}apple-touch-icon.png" alt=""><img class="circle" src="${site.icons}icon-192.png" alt="">
+              </div>
+            </div>
+          </section>`,
+        )
+        .join('');
+    </script>
+  </body>
+</html>

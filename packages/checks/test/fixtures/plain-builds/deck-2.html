@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Harbour Road protected cycle lane: proposal to Council</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2b3e;--paper:#f4f2ec;--white:#fff;--green:#13795b;--mint:#7fe0b5;--coral:#c4472d;--amber:#ffd666;--grey:#51626d;--line:#d5d2c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#777;font-family:'Source Sans 3','Segoe UI',sans-serif;color:var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);padding:88px 120px 110px;display:flex;flex-direction:column;margin-bottom:24px}
+section.dark{background:var(--navy);color:var(--white)}
+h1,h2,h3,.num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.02}
+h1{font-size:118px;font-weight:700;max-width:1500px}
+h2{font-size:82px;font-weight:700;max-width:1600px}
+h3{font-size:46px;font-weight:600}
+.kicker{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.dark .kicker{color:var(--mint)}
+.lead{font-size:34px;line-height:1.4;color:var(--grey);margin-top:22px;max-width:1450px}
+.dark .lead{color:#c9d8e0}
+p,li{font-size:30px;line-height:1.4}
+footer{position:absolute;left:120px;right:120px;bottom:40px;display:flex;justify-content:space-between;font-size:22px;opacity:.7}
+/* Figures still to be supplied by the transport team */
+.tbc{background:var(--amber);color:var(--navy);border-radius:6px;padding:0 12px;font-weight:700;white-space:nowrap}
+.note{font-size:24px;color:var(--grey);line-height:1.4}
+.dark .note{color:#b4c6d0}
+.cols{display:grid;gap:40px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--white);color:var(--navy);border-radius:14px;padding:40px 44px;border-top:10px solid var(--green)}
+.card p{margin-top:16px}
+
+/* 1 */
+.problem{margin-top:auto}
+.problem .card{border-top-color:var(--coral);padding:36px 48px 40px}
+.stat{display:flex;align-items:center;gap:28px;margin:18px 0 6px}
+.stat .num{font-size:100px;font-weight:700;color:var(--coral)}
+.stat .num .tbc{display:inline-block;min-width:170px;text-align:center}
+
+/* 2: street cross-section */
+.street{display:flex;height:350px;margin-top:40px;align-items:flex-end;border-bottom:14px solid var(--navy)}
+.street div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:28px;font-size:28px;font-weight:700;line-height:1.25}
+.street span{font-weight:400;font-size:25px}
+.foot{flex:2.4;height:190px;background:var(--line)}
+.lane{flex:2;height:165px;background:var(--green);color:#fff}
+.kerb{flex:.55;height:215px;background:var(--coral);border-radius:14px 14px 0 0}
+.road{flex:3.25;height:165px;background:#44535d;color:#fff}
+.road+.road{border-left:6px dashed #fff}
+.street .icon{font-family:'Barlow Condensed',sans-serif;font-size:54px;margin-bottom:auto;padding-top:18px}
+.key{display:flex;gap:14px;align-items:center;margin-top:18px}
+.key i{width:28px;height:28px;background:var(--coral);border-radius:5px}
+
+/* 3 */
+.cost{display:grid;grid-template-columns:760px 1fr;gap:100px;margin-top:56px}
+.total{background:var(--green);color:#fff;border-radius:18px;padding:56px 60px}
+.total .num{font-size:250px;font-weight:700;line-height:1}
+table{border-collapse:collapse;width:100%;font-size:30px}
+th,td{text-align:left;padding:23px 8px;border-bottom:2px solid var(--line)}
+th{font-size:24px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey)}
+td:not(:first-child),th:not(:first-child){text-align:right;width:180px}
+tr.sum td{font-weight:700;border-bottom:4px solid var(--navy)}
+
+/* 4 */
+.years{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:64px}
+.years div{background:var(--navy);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:600;padding:12px 28px;border-radius:8px}
+.gantt{display:grid;grid-template-columns:repeat(8,1fr);row-gap:20px;margin-top:28px}
+.q{font-size:24px;font-weight:700;color:var(--grey);text-align:center}
+.bar{background:var(--white);border-left:12px solid var(--green);border-radius:8px;padding:18px 24px;margin-right:8px}
+.bar b{display:block;font-size:30px}
+.bar small{font-size:24px;color:var(--grey)}
+.gate{border-left-color:var(--coral)}
+
+/* 5 */
+.changes{margin-top:52px}
+.changes ul{list-style:none;margin-top:14px}
+.changes li{padding:22px 0;border-bottom:2px solid var(--line)}
+.changes li:last-child{border:0}
+.changes li b{display:block}
+
+/* 6 */
+ol{list-style:none;counter-reset:d;margin-top:52px;display:grid;gap:22px}
+ol li{counter-increment:d;background:var(--white);color:var(--navy);border-radius:14px;padding:30px 40px;display:grid;grid-template-columns:90px 1fr;align-items:center;font-size:32px}
+ol li::before{content:counter(d);font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:700;color:var(--green)}
+
+@page{size:1920px 1080px;margin:0}
+@media print{body{background:none}section{margin:0;break-after:page}}
+</style>
+</head>
+<body>
+
+<section id="problem">
+  <div class="kicker">Proposal to City Council · Transport Team</div>
+  <h1>Harbour Road needs a safer way to move</h1>
+  <p class="lead">We propose a protected cycle lane. Two problems make the case for changing the street: people are being hurt, and traffic is not flowing.</p>
+  <div class="cols two problem">
+    <div class="card">
+      <h3>Collisions</h3>
+      <div class="stat"><div class="num"><span class="tbc">[00]</span></div><p>recorded injury collisions on Harbour Road,<br><span class="tbc">[years covered]</span></p></div>
+      <p><span class="tbc">[00]</span> involved people cycling. With no physical separation, riders share space with moving and turning vehicles.</p>
+    </div>
+    <div class="card">
+      <h3>Congestion</h3>
+      <div class="stat"><div class="num"><span class="tbc">[00]</span></div><p>minutes of average peak-time delay<br>along the corridor</p></div>
+      <p>Every short trip that can safely be cycled is one that need not add a car to the peak-time queue.</p>
+    </div>
+  </div>
+  <footer><span>Harbour Road protected cycle lane</span><span>1 / 6</span></footer>
+</section>
+
+<section id="proposal">
+  <div class="kicker">The proposal</div>
+  <h2>A kerb-protected cycle lane on each side of Harbour Road</h2>
+  <p class="lead">Physical separation, not just paint. One lane for general traffic stays open in each direction.</p>
+  <div class="street" role="img" aria-label="Street cross-section: footway, cycle lane, kerb, traffic lane, traffic lane, kerb, cycle lane, footway">
+    <div class="foot">Footway<span>retained</span></div>
+    <div class="lane"><div class="icon">↑</div>Cycle lane<span>2.0 m</span></div>
+    <div class="kerb" aria-label="Kerb"></div>
+    <div class="road"><div class="icon">↑</div>Traffic<span>3.25 m</span></div>
+    <div class="road"><div class="icon">↓</div>Traffic<span>3.25 m</span></div>
+    <div class="kerb" aria-label="Kerb"></div>
+    <div class="lane"><div class="icon">↓</div>Cycle lane<span>2.0 m</span></div>
+    <div class="foot">Footway<span>retained</span></div>
+  </div>
+  <div class="key note"><i></i>Separating kerb, 0.5 m. Indicative layout needing 11.5 m between footways; widths to be confirmed by survey.</div>
+  <div class="cols three" style="margin-top:36px">
+    <div class="card"><h3>Junctions</h3><p>Clear, marked crossing points designed to reduce turning conflicts.</p></div>
+    <div class="card"><h3>Crossings</h3><p>Accessible crossings and bus stop access for people on foot.</p></div>
+    <div class="card"><h3>Kerbside</h3><p>Loading and Blue Badge bays planned in from the start of design.</p></div>
+  </div>
+  <footer><span>Harbour Road protected cycle lane</span><span>2 / 6</span></footer>
+</section>
+
+<section id="cost">
+  <div class="kicker">The cost</div>
+  <h2>£2.4 million over two years</h2>
+  <p class="lead">A single capital programme covering design, consultation, construction and monitoring.</p>
+  <div class="cost">
+    <div class="total">
+      <div class="num">£2.4m</div>
+      <p style="font-size:38px">Total funding sought, 2027–2028</p>
+      <p style="margin-top:36px">Funding source: <span class="tbc">[to be confirmed]</span></p>
+      <p style="margin-top:14px">Annual maintenance after opening: <span class="tbc">[£ to be confirmed]</span></p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Spending line</th><th>2027</th><th>2028</th></tr>
+        <tr><td>Survey, design and consultation</td><td><span class="tbc">[£]</span></td><td><span class="tbc">[£]</span></td></tr>
+        <tr><td>Construction and traffic management</td><td><span class="tbc">[£]</span></td><td><span class="tbc">[£]</span></td></tr>
+        <tr><td>Signals, crossings and drainage</td><td><span class="tbc">[£]</span></td><td><span class="tbc">[£]</span></td></tr>
+        <tr><td>Monitoring and evaluation</td><td><span class="tbc">[£]</span></td><td><span class="tbc">[£]</span></td></tr>
+        <tr><td>Contingency</td><td><span class="tbc">[£]</span></td><td><span class="tbc">[£]</span></td></tr>
+        <tr class="sum"><td>Total: £2.4m across both years</td><td><span class="tbc">[£]</span></td><td><span class="tbc">[£]</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <footer><span>Harbour Road protected cycle lane</span><span>3 / 6</span></footer>
+</section>
+
+<section id="timeline">
+  <div class="kicker">The timeline</div>
+  <h2>Design and consult in 2027, build into 2028</h2>
+  <p class="lead">Council sees the consultation results and final design before any construction begins.</p>
+  <div class="years"><div>2027 · Year one</div><div>2028 · Year two</div></div>
+  <div class="gantt">
+    <div class="q">Jan–Mar</div><div class="q">Apr–Jun</div><div class="q">Jul–Sep</div><div class="q">Oct–Dec</div><div class="q">Jan–Mar</div><div class="q">Apr–Jun</div><div class="q">Jul–Sep</div><div class="q">Oct–Dec</div>
+    <div class="bar" style="grid-area:2/1/3/3"><b>Survey and baseline</b><small>Traffic, collisions, parking, trade</small></div>
+    <div class="bar" style="grid-area:3/2/4/4"><b>Public consultation</b><small>Residents, businesses, access groups</small></div>
+    <div class="bar" style="grid-area:4/3/5/5"><b>Detailed design</b><small>Revised in response to feedback</small></div>
+    <div class="bar gate" style="grid-area:5/5/6/6"><b>◆ Council gate</b><small>Approve to build</small></div>
+    <div class="bar" style="grid-area:6/6/7/9"><b>Construction in phases</b><small>Access to homes and businesses maintained</small></div>
+    <div class="bar" style="grid-area:7/8/8/9"><b>Open and monitor</b><small>Report against baseline</small></div>
+  </div>
+  <footer><span>Proposed programme, subject to approval and procurement</span><span>4 / 6</span></footer>
+</section>
+
+<section id="changes">
+  <div class="kicker">What changes</div>
+  <h2>A different kerbside, with access kept</h2>
+  <div class="cols two changes">
+    <div class="card">
+      <h3>For residents</h3>
+      <ul>
+        <li><b>Safer everyday trips</b>A separated route for cycling, and clearer crossings on foot.</li>
+        <li><b>Parking will change</b><span class="tbc">[00]</span> on-street spaces affected; replacement options to be consulted on.</li>
+        <li><b>Access stays</b>Driveways, bin collection and emergency access designed in.</li>
+        <li><b>Disruption during works</b>Phased construction, with advance notice for each section.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>For businesses</h3>
+      <ul>
+        <li><b>Deliveries move to marked bays</b>Locations and hours agreed with traders.</li>
+        <li><b>Customers arrive in more ways</b>Cycle parking close to shop fronts.</li>
+        <li><b>Trading continues during works</b>Entrances kept open and signed throughout.</li>
+        <li><b>A named contact</b>One point of contact in the transport team from consultation to opening.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:28px">These are design commitments we propose to test in consultation. Some kerbside parking and loading arrangements are likely to change.</p>
+  <footer><span>Harbour Road protected cycle lane</span><span>5 / 6</span></footer>
+</section>
+
+<section id="decision" class="dark">
+  <div class="kicker">The decision</div>
+  <h2>We ask Council to approve four things today</h2>
+  <ol>
+    <li><span><b>Support in principle</b> a protected cycle lane along Harbour Road.</span></li>
+    <li><span><b>Allocate £2.4 million</b> over 2027 and 2028, with construction spend held until the Council gate.</span></li>
+    <li><span><b>Authorise the transport team</b> to begin surveys, public consultation and detailed design.</span></li>
+    <li><span><b>Require a report back in early 2028</b> with consultation results, final design and updated costs, before building.</span></li>
+  </ol>
+  <p class="lead" style="margin-top:40px">Approving today starts the evidence and design work. It does not commit Council to a final layout.</p>
+  <footer><span>Harbour Road protected cycle lane</span><span>6 / 6</span></footer>
+</section>
+
+</body>
+</html>

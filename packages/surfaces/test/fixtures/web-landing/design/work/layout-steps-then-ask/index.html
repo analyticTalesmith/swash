@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-images="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen layout A: steps, then the ask</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #1f1f1f;
+        background: #ffffff;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ol {
+        margin: 0;
+      }
+      .wrap {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      header {
+        border-bottom: 1px solid #d6d6d6;
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        min-height: 3.5rem;
+      }
+      .wordmark {
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+      section {
+        padding: 2.5rem 0;
+      }
+      section + section {
+        border-top: 1px solid #d6d6d6;
+      }
+      .hero {
+        padding-top: 2rem;
+      }
+      .hero .wrap {
+        display: grid;
+        gap: 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+        line-height: 1.15;
+        max-width: 18ch;
+      }
+      .lead {
+        font-size: 1.25rem;
+        max-width: 34ch;
+        margin-top: 1rem;
+        color: #3a3a3a;
+      }
+      h2 {
+        font-size: 1.5rem;
+        line-height: 1.25;
+      }
+      .intro {
+        margin-top: 0.5rem;
+        max-width: 40ch;
+        color: #3a3a3a;
+      }
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin-top: 1.5rem;
+        display: grid;
+        gap: 1.25rem;
+        counter-reset: step;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 2.5rem 1fr;
+        gap: 0.75rem;
+        align-items: start;
+        align-content: start;
+        max-width: 32rem;
+      }
+      .steps li::before {
+        counter-increment: step;
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 2px solid #5c5c5c;
+        border-radius: 50%;
+        font-weight: 700;
+      }
+      .steps p {
+        padding-top: 0.4rem;
+      }
+      .devices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-top: 1.25rem;
+        padding: 0;
+        list-style: none;
+      }
+      .devices li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.125rem;
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        border: 1px dashed #6b6b6b;
+        background: #ededed;
+        font-size: 0.75rem;
+        color: #3a3a3a;
+      }
+      .ask {
+        background: #f0f0f0;
+      }
+      .ask .wrap {
+        display: grid;
+        gap: 1rem;
+        justify-items: start;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0 1.5rem;
+        border-radius: 0.375rem;
+        background: #2b2b2b;
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .act {
+        display: grid;
+        gap: 0.75rem;
+        justify-items: start;
+      }
+      .fine-print {
+        font-size: 0.875rem;
+        color: #4a4a4a;
+      }
+      .ph {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        width: 100%;
+        aspect-ratio: var(--ratio);
+        border: 1px solid #b5b5b5;
+        background-color: #e2e2e2;
+        background-image:
+          linear-gradient(
+            to top right,
+            transparent calc(50% - 1px),
+            #b5b5b5 50%,
+            transparent calc(50% + 1px)
+          ),
+          linear-gradient(
+            to bottom right,
+            transparent calc(50% - 1px),
+            #b5b5b5 50%,
+            transparent calc(50% + 1px)
+          );
+      }
+      .ph span {
+        margin: 0.5rem;
+        padding: 0.25rem 0.5rem;
+        background: #f7f7f7;
+        font-size: 0.875rem;
+        color: #2b2b2b;
+      }
+      .ph span {
+        max-width: 60ch;
+      }
+      [data-images='off'] .ph {
+        display: none;
+      }
+      @media (min-width: 48rem) {
+        .wrap {
+          padding: 0 2rem;
+        }
+        .hero h1 {
+          font-size: 3rem;
+        }
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+        }
+        .steps li {
+          grid-template-columns: 1fr;
+        }
+        .steps p {
+          padding-top: 0;
+        }
+        .hero .ph {
+          max-width: 34rem;
+        }
+      }
+      @media (min-width: 64rem) {
+        .hero {
+          padding: 4rem 0;
+        }
+        .hero .wrap {
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: 4rem;
+        }
+        section {
+          padding: 4rem 0;
+        }
+        .hero .ph {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header data-swash-id="header">
+      <div class="wrap"><span class="wordmark">Lumen</span></div>
+    </header>
+    <main>
+      <section class="hero" data-swash-id="hero">
+        <div class="wrap">
+          <div>
+            <h1 data-swash-id="problem">The note you need is always on the other device.</h1>
+            <p class="lead" data-swash-id="promise">
+              Write once, find it anywhere, share it when you are ready.
+            </p>
+          </div>
+          <div
+            class="ph"
+            style="--ratio: 4 / 3"
+            data-swash-id="hero-picture"
+            data-swash-placeholder="illustration"
+            aria-label="Illustration: one note open on a phone and on a computer at once, the same words on both, 4:3"
+            role="img"
+          >
+            <span
+              >Illustration: one note open on a phone and a computer at once, same words on both,
+              4:3</span
+            >
+          </div>
+        </div>
+      </section>
+      <section data-swash-id="how-it-works">
+        <div class="wrap">
+          <h2>How your notes follow you</h2>
+          <ol class="steps">
+            <li data-swash-id="step-write">
+              <p>Write a note on whichever device is in your hand.</p>
+            </li>
+            <li data-swash-id="step-open"><p>Open Lumen on another device.</p></li>
+            <li data-swash-id="step-there"><p>The note is there, as you left it.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section data-swash-id="devices">
+        <div class="wrap">
+          <h2>On every device you use</h2>
+          <ul class="devices">
+            <li data-swash-id="device-phone">
+              <span class="icon" data-swash-placeholder="icon" role="img" aria-label="Icon: a phone"
+                >icon</span
+              >Phone
+            </li>
+            <li data-swash-id="device-tablet">
+              <span
+                class="icon"
+                data-swash-placeholder="icon"
+                role="img"
+                aria-label="Icon: a tablet"
+                >icon</span
+              >Tablet
+            </li>
+            <li data-swash-id="device-computer">
+              <span
+                class="icon"
+                data-swash-placeholder="icon"
+                role="img"
+                aria-label="Icon: a computer"
+                >icon</span
+              >Computer
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="ask" data-swash-id="ask">
+        <div class="wrap">
+          <h2 data-swash-id="ask-promise">Notes that keep up with you</h2>
+          <div class="act">
+            <a class="button" href="#start" data-swash-id="start" data-swash-component="button"
+              >Start using Lumen</a
+            >
+            <p class="fine-print" data-swash-id="fine-print">Free for personal use.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

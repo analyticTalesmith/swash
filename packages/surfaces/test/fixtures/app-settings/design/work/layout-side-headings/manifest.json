@@ -1,0 +1,7 @@
+{
+  "id": "layout-side-headings",
+  "stage": "layout",
+  "medium": "app",
+  "canvas": "desktop",
+  "register": "functional"
+}

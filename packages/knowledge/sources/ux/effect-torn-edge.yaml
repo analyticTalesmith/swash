@@ -1,0 +1,19 @@
+sources:
+  - id: mdn-css-clip-path
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path
+    title: clip-path
+    licence: quote
+    read: 2026-12-11
+    informed: clip-path polygon() for the irregular bottom edge
+  - id: csstricks-clip-path
+    url: https://css-tricks.com/almanac/properties/c/clip-path/
+    title: clip-path
+    licence: facts-only
+    read: 2026-12-11
+    informed: the clip-path polygon technique and how it clips shadows
+  - id: wikipedia-deckle-edge
+    url: https://en.wikipedia.org/wiki/Deckle_edge
+    title: Deckle edge
+    licence: quote
+    read: 2026-12-11
+    informed: what a rough paper edge looks like

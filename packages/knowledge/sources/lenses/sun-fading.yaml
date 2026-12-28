@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-lightfastness
+    url: https://en.wikipedia.org/wiki/Lightfastness
+    title: Lightfastness
+    licence: quote
+    read: 2026-12-11
+    informed: how pigments and dyes fade on exposure to light
+  - id: wikipedia-photodegradation
+    url: https://en.wikipedia.org/wiki/Photodegradation
+    title: Photodegradation
+    licence: quote
+    read: 2026-12-11
+    informed: light breaking down colourants and materials
+  - id: loc-limiting-light-damage
+    url: https://www.loc.gov/preservation/care/light.html
+    title: Limiting Light Damage
+    licence: facts-only
+    read: 2026-12-11
+    informed: light damage to paper collections is cumulative and irreversible
+  - id: wamuseum-conservation-light
+    url: https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/preventive-conservation-agents-decay/light/index.html
+    title: Light (Conservation and care of collections)
+    licence: facts-only
+    read: 2026-12-11
+    informed: fading from light exposure in collections and covered areas staying unfaded

@@ -1,0 +1,25 @@
+sources:
+  - id: govuk-file-upload
+    url: https://design-system.service.gov.uk/components/file-upload/
+    title: File upload
+    licence: quote
+    read: 2026-12-11
+    informed: 'a keyboard-operable choose-file control alongside drag and drop, and per-file errors'
+  - id: carbon-file-uploader
+    url: https://www.carbondesignsystem.com/building-blocks/core/components/file-uploader/guidelines
+    title: File uploader
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'per-file upload states (uploading, complete, error) and removing failed files'
+  - id: mdn-file-drag-and-drop
+    url: https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop
+    title: File drag and drop
+    licence: quote
+    read: 2026-12-11
+    informed: 'dragenter, dragover, dragleave and drop events and reading dropped files'
+  - id: github-react-dropzone
+    url: https://github.com/react-dropzone/react-dropzone
+    title: 'react-dropzone: Simple HTML5 drag-drop zone with React.js'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'accepted and rejected file lists, drag-active and drag-reject states'

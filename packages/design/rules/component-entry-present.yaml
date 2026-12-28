@@ -1,0 +1,9 @@
+id: component-entry-present
+tier: guard
+statement: Every exported component in a project that documents its components has an entry in design/components/.
+guidance: Before building with a component, find its entry; if it has none, document it or run sync to propose one.
+why: A component with no entry is invisible to the next person or agent, who then builds a second one instead of reusing it.
+params: {}
+detectors:
+  - { id: component-no-entry, kind: static, formats: [jsx] }
+exceptions: with-reason

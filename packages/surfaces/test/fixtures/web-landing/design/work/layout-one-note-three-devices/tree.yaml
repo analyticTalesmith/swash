@@ -1,0 +1,43 @@
+id: layout-one-note-three-devices
+goal: Someone who has lost notes across devices starts using Lumen free, trusting their notes will follow them.
+order: ordered
+children:
+  - id: header
+    goal: Tell the reader whose page this is.
+    weight: frame
+  - id: intro
+    goal: Name the reader's problem and Lumen's promise, so they recognise themselves and read on.
+    order: ordered
+    children:
+      - id: problem
+        goal: Name the problem the reader arrived with, as a question they answer yes to.
+      - id: promise
+        goal: Say what Lumen is for, in the page's existing headline.
+        weight: lead
+      - id: lead
+        goal: Expand the promise, in the page's existing lead line.
+  - id: journey
+    goal: Show one note travelling across the phone, tablet and computer, so how it syncs and which devices it covers are one story seen at a glance.
+    weight: lead
+    order: ordered
+    form: a sequence of device screenshots growing in size, each with a numbered caption
+    why: the devices and the steps are the same story; merging them shows both without a second section, and the growing sizes carry the move from small to large screen
+    rejected: [separate steps and devices sections, cards, a carousel]
+    children:
+      - id: on-phone
+        goal: Start with writing on the phone, where most readers are.
+      - id: on-tablet
+        goal: Show the same note on the tablet.
+      - id: on-computer
+        goal: Land the payoff, the note on the computer as it was left.
+  - id: ask
+    goal: Ask the reader to start, right after the story has shown the proof.
+    order: ordered
+    children:
+      - id: start
+        goal: Let the reader start using Lumen with one action.
+        weight: lead
+      - id: fine-print
+        goal: Say it is free for personal use, so starting feels risk-free.
+        aside: true
+        weight: detail

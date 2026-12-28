@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-halftone
+    url: https://en.wikipedia.org/wiki/Halftone
+    title: Halftone
+    licence: quote
+    read: 2026-12-11
+    informed: 'halftone screens, dot size and screen frequency to represent tone'
+  - id: wikipedia-ben-day-dots
+    url: https://en.wikipedia.org/wiki/Ben-Day_dots
+    title: Ben-Day dots
+    licence: quote
+    read: 2026-12-11
+    informed: dot patterns in comic and newspaper printing
+  - id: sciam-dots-spots-and-pixels
+    url: https://www.scientificamerican.com/blog/symbiartic/dots-spots-and-pixels-whats-in-a-name/
+    title: "Dots, Spots, and Pixels: What's In A Name?"
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'halftone dots versus spots and pixels, and how dot size makes tone'

@@ -1,0 +1,13 @@
+sources:
+  - id: nng-faqs-deliver-value
+    url: https://www.nngroup.com/articles/faqs-deliver-value/
+    title: FAQs Still Deliver Great Value
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'grouping FAQ questions by topic for scanning, short answers, and FAQs as a supplement to in-context help'
+  - id: wikipedia-faq
+    url: https://en.wikipedia.org/wiki/FAQ
+    title: FAQ
+    licence: quote
+    read: 2026-12-11
+    informed: what an FAQ page is and how its questions are typically organised

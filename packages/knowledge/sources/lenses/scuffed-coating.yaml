@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-abrasion-mechanical
+    url: https://en.wikipedia.org/wiki/Abrasion_(mechanical)
+    title: Abrasion (mechanical)
+    licence: quote
+    read: 2026-12-11
+    informed: 'abrasion: how rubbing wears a surface'
+  - id: wikipedia-gloss-optics
+    url: https://en.wikipedia.org/wiki/Gloss_(optics)
+    title: Gloss (optics)
+    licence: quote
+    read: 2026-12-11
+    informed: gloss and how surface damage changes reflection
+  - id: alaska-lam-condition-reporting-paper
+    url: https://lam.alaska.gov/condition-reporting/paper
+    title: Paper - Condition Reporting
+    licence: facts-only
+    read: 2026-12-11
+    informed: abrasion and edge losses as recorded damage on coated labels

@@ -1,0 +1,9 @@
+id: pages-share-well
+tier: guard
+statement: Every page of a shared site carries its own title, words, address and picture for shared links.
+guidance: Give each page og:title, og:description, og:url and og:image in the HTML the server sends, with full https:// addresses. A page is judged once it has a sharing tag; ask for this rule by name to judge every page.
+why: A chat app builds a link's preview from the page's own HTML without running its scripts, so a missing or relative address shows no picture, and tags copied from the home page make every link look like the home page.
+params: {}
+detectors:
+  - { id: html-share-tags, kind: static, formats: [] }
+exceptions: with-reason

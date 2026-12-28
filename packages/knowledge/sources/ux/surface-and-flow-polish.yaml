@@ -1,0 +1,25 @@
+sources:
+  - id: mdn-view-transition-api
+    url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
+    title: 'View Transition API'
+    licence: quote
+    read: 2026-12-11
+    informed: 'startViewTransition and the default cross-fade between old and new states'
+  - id: csstricks-flash-of-inaccurate-color-theme-fart
+    url: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
+    title: 'Flash of inAccurate coloR Theme (FART)'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'preventing the flash of the wrong theme on load'
+  - id: nng-bottom-sheet
+    url: https://www.nngroup.com/articles/bottom-sheet/
+    title: 'Bottom Sheets: Definition and UX Guidelines'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'bottom sheets versus modals on mobile'
+  - id: mdn-css-overscroll-behavior
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior
+    title: 'overscroll-behavior CSS property'
+    licence: quote
+    read: 2026-12-11
+    informed: 'containing scroll chaining and bounce in nested scroll areas'

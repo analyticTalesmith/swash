@@ -1,0 +1,25 @@
+sources:
+  - id: wcag-timing-adjustable
+    url: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
+    title: 'Understanding Success Criterion 2.2.1: Timing Adjustable'
+    licence: quote
+    read: 2026-12-11
+    informed: giving people enough time to read and act on timed content such as auto-dismissing toasts
+  - id: carbon-notification
+    url: https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines
+    title: Notification
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'toast behaviour, placement, stacking and actionable notifications such as undo'
+  - id: nng-progress-indicators
+    url: https://www.nngroup.com/articles/progress-indicators/
+    title: Progress Indicators Make a Slow System Less Insufferable
+    licence: facts-only
+    read: 2026-12-11
+    informed: determinate versus indeterminate progress and showing step and time on long work
+  - id: nng-response-times-3-important-limits
+    url: https://www.nngroup.com/articles/response-times-3-important-limits/
+    title: Response Time Limits
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the 0.1, 1 and 10 second limits behind the wait-timing ladder'

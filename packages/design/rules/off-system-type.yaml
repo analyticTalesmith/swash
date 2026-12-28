@@ -1,0 +1,11 @@
+id: off-system-type
+tier: guard
+statement: Type values use the design tokens.
+guidance: Use the matching token where one exists.
+why: Shared tokens keep the design consistent and easier to change.
+params:
+  sizeGroups: [text, font-size]
+  lineHeightGroups: [leading, line-height]
+detectors:
+  - { id: literal-type, kind: static, formats: [css, html, jsx] }
+exceptions: with-reason

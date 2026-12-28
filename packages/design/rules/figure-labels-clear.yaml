@@ -1,0 +1,11 @@
+id: figure-labels-clear
+tier: guard
+statement: Labels in a figure stay inside it, clear of each other and of the marks they do not name.
+guidance: Give each label its own space beside its mark, shorten it or set it smaller; tag a label with data-label-for to let it sit on its own mark.
+why: A label that collides with another, runs off the edge or lies on a different mark cannot be read, or is read as naming the wrong thing.
+params:
+  overlapPx: 2
+  paddingPx: 6
+detectors:
+  - { id: rendered-figure-labels, kind: rendered, formats: [] }
+exceptions: with-reason

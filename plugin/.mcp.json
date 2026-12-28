@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "swash-local": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/swash-local.js"]
+    }
+  }
+}

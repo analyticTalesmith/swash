@@ -1,0 +1,26 @@
+id: layout-a
+goal: The host answers "can I seat them, and who is coming?" at a glance and acts in a tap.
+order: ordered
+children:
+  - id: frame
+    goal: Keep the restaurant's name, tonight's date and the add action in one place on every screen.
+    weight: frame
+  - id: capacity
+    goal: Show how full each half hour is against the 40 seats, so a walk-in gets a yes or no in seconds.
+    weight: lead
+    form: a bar chart with a seat line, led by one sentence
+    why: the question is a comparison across half hours, which length shows best; the sentence says which are over
+    rejected: [a table of numbers, a row of key figures]
+  - id: next
+    goal: Name who is due in the next 45 minutes, with their allergies, and let the host mark them arrived.
+    form: a short list with one action per row
+  - id: bookings
+    goal: Hold the whole night in time order, with table, status and every note, for checking and planning.
+    weight: support
+    form: a table, stacked rows on a phone
+    why: people compare times, sizes and tables down a column
+    rejected: [cards]
+  - id: add-panel
+    goal: Take a walk-in or a phoned booking without leaving the list.
+    aside: true
+    form: a panel over the list

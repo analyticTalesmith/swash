@@ -1,0 +1,25 @@
+sources:
+  - id: apg-combobox
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+    title: Combobox Pattern
+    licence: quote
+    read: 2026-12-11
+    informed: 'combobox with a listbox popup, focus kept on the input and aria-activedescendant for the highlighted option'
+  - id: superhuman-how-to-build-a-remarkable-command-palette
+    url: https://blog.superhuman.com/how-to-build-a-remarkable-command-palette/
+    title: How to build a remarkable command palette
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'shortcut hints in results, recent commands and keyboard-first use'
+  - id: retool-designing-the-command-palette
+    url: https://retool.com/blog/designing-the-command-palette
+    title: "Designing Retool's Command Palette"
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'grouping results, empty and no-match states, and nested actions'
+  - id: maggieappleton-command-bar
+    url: https://maggieappleton.com/command-bar
+    title: Command K Bars
+    licence: facts-only
+    read: 2026-12-11
+    informed: the Cmd+K pattern and its spread across products

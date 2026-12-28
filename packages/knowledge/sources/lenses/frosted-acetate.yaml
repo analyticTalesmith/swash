@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-cellulose-acetate
+    url: https://en.wikipedia.org/wiki/Cellulose_acetate
+    title: Cellulose acetate
+    licence: quote
+    read: 2026-12-11
+    informed: acetate sheet as a material
+  - id: wikipedia-frosted-glass
+    url: https://en.wikipedia.org/wiki/Frosted_glass
+    title: Frosted glass
+    licence: quote
+    read: 2026-12-11
+    informed: how a frosted surface diffuses light and blurs what is behind it
+  - id: mdn-css-backdrop-filter
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
+    title: backdrop-filter
+    licence: quote
+    read: 2026-12-11
+    informed: blurring the content behind a panel with backdrop-filter
+  - id: csstricks-backdrop-filter
+    url: https://css-tricks.com/almanac/properties/b/backdrop-filter/
+    title: backdrop-filter
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'backdrop-filter for frosted panels, and fallbacks'

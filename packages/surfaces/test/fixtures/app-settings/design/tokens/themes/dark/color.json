@@ -1,0 +1,82 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.19, 0.012, 250]
+      },
+      "$description": "Dark theme: a deep slate, not black; foreground on it at 15.96:1."
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.235, 0.014, 250]
+      },
+      "$description": "Dark theme: settings group panels one step lighter; foreground on it at 14.40:1."
+    },
+    "foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.95, 0.006, 250]
+      },
+      "$description": "Dark theme: body text and labels, 15.96:1 on the background and 14.40:1 on surface."
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.76, 0.016, 250]
+      },
+      "$description": "Dark theme: help text at 8.61:1 on the background and 7.77:1 on surface; not for labels."
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.62, 0.02, 250]
+      },
+      "$description": "Dark theme: edges of fields, switches and the save bar at 5.08:1 on the background and 4.58:1 on surface."
+    },
+    "divider": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.34, 0.016, 250]
+      },
+      "$description": "Dark theme: lines between groups; not for the edge of a control."
+    },
+    "action": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.74, 0.14, 155]
+      },
+      "$description": "Dark theme: a lighter green so action text reads at 8.48:1 on the background; its label turns dark."
+    },
+    "on-action": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.19, 0.012, 250]
+      },
+      "$description": "Dark theme: the Save label, dark on the light green action at 8.48:1."
+    },
+    "danger": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.71, 0.15, 25]
+      },
+      "$description": "Dark theme: a lighter red, 6.72:1 on the background; its label turns dark."
+    },
+    "on-danger": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.19, 0.012, 250]
+      },
+      "$description": "Dark theme: the delete label, dark on the light red at 6.72:1."
+    },
+    "link": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.79, 0.085, 250]
+      },
+      "$description": "Dark theme: links at 9.60:1 on the background and 8.66:1 on surface; the focus outline follows it."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "swash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hosted, approval-only design tools for people designing with Claude: generators, checks and design knowledge on the web and over MCP.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup": "npm install --no-fund --no-audit && git config core.hooksPath .githooks",
+    "dev": "npm run dev -w @swash/api",
+    "build": "npm run build -w @swash/api",
+    "build:local": "node apps/local/scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "secrets": "secretlint \"**/*\"",
+    "scan": "node tools/private-scan.mjs --all",
+    "pinned": "node tools/check-pinned-actions.mjs",
+    "lint:workflows": "node tools/lint-workflows.mjs",
+    "scan:history": "node tools/history-scan.mjs",
+    "check": "npm run pinned && npm run lint:workflows && npm run typecheck && npm run format:check && npm run secrets && npm run scan && npm run plugin:check && npm run local:check && npm run library:check && npm run test",
+    "plugin:check": "node tools/plugin-check.mjs",
+    "local:check": "node apps/local/scripts/build.mjs --check",
+    "library:check": "node tools/originality-check.mjs --changed"
+  },
+  "devDependencies": {
+    "@amiceli/vitest-cucumber": "8.0.1",
+    "@google/design.md": "0.5.0",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
+    "@types/culori": "4.0.1",
+    "@types/node": "24.19.2",
+    "esbuild": "0.28.2",
+    "jszip": "3.10.1",
+    "playwright-core": "1.65.2",
+    "pptxgenjs": "4.0.1",
+    "prettier": "3.10.1",
+    "secretlint": "14.0.1",
+    "tailwindcss": "4.3.5",
+    "tailwindcss-v3": "npm:tailwindcss@3.4.19",
+    "tsx": "4.21.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

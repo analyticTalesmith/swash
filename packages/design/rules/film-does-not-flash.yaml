@@ -1,0 +1,18 @@
+id: film-does-not-flash
+tier: floor
+statement: Nothing in a film flashes more than three times in a second.
+guidance: Slow the change down, make it smaller or make it gentler, so light and dark change places at most three times in any second. Scroll a light screen slowly, or dim it while it travels.
+why: Fast flashing over a large part of the picture can cause seizures in people with photosensitive epilepsy, and they can't stop it before it happens.
+params:
+  flashesPerSecond: 3
+  luminanceChange: 0.1
+  darkerBelow: 0.8
+  areaShare: 0.028
+stricter:
+  flashesPerSecond: lower
+  luminanceChange: lower
+  darkerBelow: higher
+  areaShare: lower
+detectors:
+  - { id: rendered-film-flash, kind: rendered, formats: [] }
+exceptions: never

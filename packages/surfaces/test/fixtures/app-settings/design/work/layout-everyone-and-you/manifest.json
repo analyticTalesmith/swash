@@ -1,0 +1,8 @@
+{
+  "id": "layout-everyone-and-you",
+  "stage": "layout",
+  "medium": "app",
+  "canvas": "desktop",
+  "register": "functional",
+  "decision": "layout-everyone-and-you"
+}

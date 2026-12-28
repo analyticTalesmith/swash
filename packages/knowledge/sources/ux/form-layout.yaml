@@ -1,0 +1,25 @@
+sources:
+  - id: nng-web-form-design
+    url: https://www.nngroup.com/articles/web-form-design/
+    title: 'Website Forms Usability: Top 10 Recommendations'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'single-column layout, grouping related fields and label placement'
+  - id: baymard-avoid-multi-column-forms
+    url: https://baymard.com/research-articles/avoid-multi-column-forms
+    title: Avoid Extensive Multicolumn Layouts
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'why multi-column forms cause skipped fields, and when related fields can share a row'
+  - id: govuk-question-pages
+    url: https://design-system.service.gov.uk/patterns/question-pages/
+    title: Question pages
+    licence: quote
+    read: 2026-12-11
+    informed: one question per page for setup flows and clear section structure
+  - id: govuk-confirmation-pages
+    url: https://design-system.service.gov.uk/patterns/confirmation-pages/
+    title: Confirmation pages
+    licence: quote
+    read: 2026-12-11
+    informed: telling people what happens next after they submit

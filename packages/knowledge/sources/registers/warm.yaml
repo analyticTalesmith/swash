@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-color-psychology
+    url: https://en.wikipedia.org/wiki/Color_psychology
+    title: Color psychology
+    licence: quote
+    read: 2026-12-11
+    informed: 'warm hues read as friendly and welcoming, cold blues and greys as distant'
+  - id: wikipedia-sans-serif
+    url: https://en.wikipedia.org/wiki/Sans-serif
+    title: Sans-serif
+    licence: quote
+    read: 2026-12-11
+    informed: 'humanist sans-serifs with open, friendly shapes'
+  - id: nng-tone-voice-users
+    url: https://www.nngroup.com/articles/tone-voice-users/
+    title: "The Impact of Tone of Voice on Users' Brand Perception"
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'a friendly, casual voice making a brand feel more human and trustworthy'
+  - id: atlassian-voice-tone
+    url: https://atlassian.design/foundations/content/voice-tone
+    title: Voice tone
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'speaking directly to the reader in a kind, everyday voice'

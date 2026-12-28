@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-dither
+    url: https://en.wikipedia.org/wiki/Dither
+    title: Dither
+    licence: quote
+    read: 2026-12-11
+    informed: dithering to approximate tones with a limited palette
+  - id: wikipedia-ordered-dithering
+    url: https://en.wikipedia.org/wiki/Ordered_dithering
+    title: Ordered dithering
+    licence: quote
+    read: 2026-12-11
+    informed: ordered dithering and its regular threshold-matrix pattern
+  - id: surma-ditherpunk
+    url: https://surma.dev/things/ditherpunk/
+    title: 'Ditherpunk: The article I wish I had about monochrome image dithering'
+    licence: facts-only
+    read: 2026-12-11
+    informed: monochrome dithering algorithms and the look each pattern gives

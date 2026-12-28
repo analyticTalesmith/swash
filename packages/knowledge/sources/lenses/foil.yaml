@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-hot-stamping
+    url: https://en.wikipedia.org/wiki/Hot_stamping
+    title: Hot stamping
+    licence: quote
+    read: 2026-12-11
+    informed: 'hot foil stamping, metallic foils and how they are applied'
+  - id: billerud-foil-stamping-next-level-your-impression
+    url: https://www.billerud.com/trends-and-cases/all/print-techniques/foil-stamping-next-level-your-impression
+    title: 'Foil stamping: Next-level your impression.'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'foil stamping as a print finish, glossy and metallic foils, design use'
+  - id: htwk-hot-foil-stamping
+    url: https://veredelungslexikon.htwk-leipzig.de/micrositeen/mainnavigation/finishing-by-joining/film-transfer/hot-foil-stamping
+    title: 'Hot foil stamping (Veredelungslexikon, HTWK Leipzig)'
+    licence: facts-only
+    read: 2026-12-11
+    informed: the hot foil stamping process and its limits

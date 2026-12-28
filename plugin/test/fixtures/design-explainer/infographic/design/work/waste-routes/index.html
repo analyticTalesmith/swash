@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Where the town’s household waste went</title>
+    <!-- medium explainer-image; aesthetic spot-ink-print; sector public-services. Colour reason: two inks on a cream stock, as the aesthetic is. Blue (4.1:1 on the paper) for the routes that keep material in use, the dark overprint of blue and pink (12.8:1) for the routes that do not; the bars differ by solid or halftone fill as well as ink. Pink only as the band behind the number, never as a mark or text, because it holds 2.7:1 on this paper. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+      }
+      svg {
+        display: none;
+      }
+      @media (min-aspect-ratio: 3/2) {
+        svg[data-canvas='landscape'] {
+          display: block;
+        }
+      }
+      @media (max-aspect-ratio: 3/4) {
+        svg[data-canvas='tall'] {
+          display: block;
+        }
+      }
+      @media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 3/2) {
+        svg[data-canvas='square'] {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      data-figure="waste-landscape"
+      data-canvas="landscape"
+      data-swash-sample="figure"
+      data-swash-needs="the town’s real tonnages by route, and where they were published"
+      width="1600"
+      height="900"
+      viewBox="0 0 1600 900"
+      style="background: #f6efdf; color: #23205c"
+    >
+      <title>60% of household waste was recycled or composted</title>
+      <desc>
+        A column chart of where a town’s household waste went, in percent of tonnes: recycled 42,
+        composted 18, burned for energy 27, landfill 13. Sixty percent was recycled or composted.
+        The figures are illustrative.
+      </desc>
+      <style>
+        text {
+          fill: currentColor;
+        }
+        .h {
+          font-family: 'Archivo Black', 'Arial Black', 'Impact', sans-serif;
+          font-size: 58px;
+        }
+        .b {
+          font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+          font-size: 26px;
+        }
+        .n {
+          font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+          font-size: 28px;
+          font-weight: 700;
+        }
+        .v {
+          font-family: 'Archivo Black', 'Arial Black', 'Impact', sans-serif;
+          font-size: 40px;
+        }
+        .m {
+          font-family: Consolas, 'Courier New', monospace;
+          font-size: 24px;
+        }
+      </style>
+      <defs>
+        <pattern id="dots-blue-landscape" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#f6efdf" />
+          <circle cx="6" cy="6" r="3.4" fill="#0078bf" />
+        </pattern>
+        <pattern id="dots-ink-landscape" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#f6efdf" />
+          <circle cx="6" cy="6" r="3.4" fill="#23205c" />
+        </pattern>
+        <filter id="grain-landscape" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" />
+          <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .55 -.18" />
+        </filter>
+      </defs>
+      <rect width="1600" height="900" filter="url(#grain-landscape)" opacity=".5" />
+      <path
+        d="M30 52 V30 H52 M1570 52 V30 H1548 M30 848 V870 H52 M1570 848 V870 H1548"
+        fill="none"
+        stroke="#23205c"
+        stroke-width="3"
+      />
+      <metadata data-figure-data="">
+        {"rows":[{"id":"recycled","value":42},{"id":"composted","value":18},{"id":"burned","value":27},{"id":"landfill","value":13}],"encodes":"height"}
+      </metadata>
+      <rect x="60" y="36" width="372" height="172" fill="#ff48b0" />
+      <text class="h" style="font-size: 140px" x="80" y="172">60%</text>
+      <text class="h" x="470" y="112">of household waste</text>
+      <text class="h" x="470" y="176">was recycled or composted</text>
+      <text class="b" x="80" y="252">
+        Share of the town’s household waste by where it went, in percent of tonnes. Blue routes keep
+        the material in use.
+      </text>
+      <rect
+        data-datum="recycled"
+        x="135"
+        y="352"
+        width="210"
+        height="378"
+        fill="#0078bf"
+        stroke="#0078bf"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="recycled" x="240" y="336" text-anchor="middle">42%</text>
+      <text class="n" data-label-for="recycled" x="240" y="774" text-anchor="middle">Recycled</text>
+      <rect
+        data-datum="composted"
+        x="475"
+        y="568"
+        width="210"
+        height="162"
+        fill="url(#dots-blue-landscape)"
+        stroke="#0078bf"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="composted" x="580" y="552" text-anchor="middle">18%</text>
+      <text class="n" data-label-for="composted" x="580" y="774" text-anchor="middle">
+        Composted
+      </text>
+      <rect
+        data-datum="burned"
+        x="815"
+        y="487"
+        width="210"
+        height="243"
+        fill="url(#dots-ink-landscape)"
+        stroke="#23205c"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="burned" x="920" y="471" text-anchor="middle">27%</text>
+      <text class="n" data-label-for="burned" x="920" y="774" text-anchor="middle">
+        Burned for energy
+      </text>
+      <rect
+        data-datum="landfill"
+        x="1155"
+        y="613"
+        width="210"
+        height="117"
+        fill="#23205c"
+        stroke="#23205c"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="landfill" x="1260" y="597" text-anchor="middle">13%</text>
+      <text class="n" data-label-for="landfill" x="1260" y="774" text-anchor="middle">
+        Landfill
+      </text>
+      <path d="M80 730 H1520" stroke="#23205c" stroke-width="4" fill="none" />
+      <text class="m" x="80" y="850">
+        Illustrative data, not a real town’s figures. One year, all household collections.
+      </text>
+    </svg>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      data-figure="waste-square"
+      data-canvas="square"
+      data-swash-sample="figure"
+      data-swash-needs="the town’s real tonnages by route, and where they were published"
+      width="1200"
+      height="1200"
+      viewBox="0 0 1200 1200"
+      style="background: #f6efdf; color: #23205c"
+    >
+      <title>60% of household waste was recycled or composted</title>
+      <desc>
+        A column chart of where a town’s household waste went, in percent of tonnes: recycled 42,
+        composted 18, burned for energy 27, landfill 13. Sixty percent was recycled or composted.
+        The figures are illustrative.
+      </desc>
+      <style>
+        text {
+          fill: currentColor;
+        }
+        .h {
+          font-family: 'Archivo Black', 'Arial Black', 'Impact', sans-serif;
+          font-size: 48px;
+        }
+        .b {
+          font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+          font-size: 26px;
+        }
+        .n {
+          font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+          font-size: 28px;
+          font-weight: 700;
+        }
+        .v {
+          font-family: 'Archivo Black', 'Arial Black', 'Impact', sans-serif;
+          font-size: 40px;
+        }
+        .m {
+          font-family: Consolas, 'Courier New', monospace;
+          font-size: 24px;
+        }
+      </style>
+      <defs>
+        <pattern id="dots-blue-square" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#f6efdf" />
+          <circle cx="6" cy="6" r="3.4" fill="#0078bf" />
+        </pattern>
+        <pattern id="dots-ink-square" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#f6efdf" />
+          <circle cx="6" cy="6" r="3.4" fill="#23205c" />
+        </pattern>
+        <filter id="grain-square" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" />
+          <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .55 -.18" />
+        </filter>
+      </defs>
+      <rect width="1200" height="1200" filter="url(#grain-square)" opacity=".5" />
+      <path
+        d="M30 52 V30 H52 M1170 52 V30 H1148 M30 1148 V1170 H52 M1170 1148 V1170 H1148"
+        fill="none"
+        stroke="#23205c"
+        stroke-width="3"
+      />
+      <metadata data-figure-data="">
+        {"rows":[{"id":"recycled","value":42},{"id":"composted","value":18},{"id":"burned","value":27},{"id":"landfill","value":13}],"encodes":"width"}
+      </metadata>
+      <rect x="60" y="50" width="420" height="196" fill="#ff48b0" />
+      <text class="h" style="font-size: 160px" x="80" y="196">60%</text>
+      <text class="h" x="510" y="120">of household waste</text>
+      <text class="h" x="510" y="176">was recycled</text>
+      <text class="h" x="510" y="232">or composted</text>
+      <text class="b" x="80" y="306">Share of the town’s household waste by where it went,</text>
+      <text class="b" x="80" y="340">
+        in percent of tonnes. Blue routes keep the material in use.
+      </text>
+      <rect
+        data-datum="recycled"
+        x="360"
+        y="400"
+        width="420"
+        height="100"
+        fill="#0078bf"
+        stroke="#0078bf"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="recycled" x="800" y="470">42%</text>
+      <text class="n" data-label-for="recycled" x="336" y="462" text-anchor="end">Recycled</text>
+      <rect
+        data-datum="composted"
+        x="360"
+        y="560"
+        width="180"
+        height="100"
+        fill="url(#dots-blue-square)"
+        stroke="#0078bf"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="composted" x="560" y="630">18%</text>
+      <text class="n" data-label-for="composted" x="336" y="622" text-anchor="end">Composted</text>
+      <rect
+        data-datum="burned"
+        x="360"
+        y="720"
+        width="270"
+        height="100"
+        fill="url(#dots-ink-square)"
+        stroke="#23205c"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="burned" x="650" y="790">27%</text>
+      <text class="n" data-label-for="burned" x="336" y="782" text-anchor="end">
+        Burned for energy
+      </text>
+      <rect
+        data-datum="landfill"
+        x="360"
+        y="880"
+        width="130"
+        height="100"
+        fill="#23205c"
+        stroke="#23205c"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="landfill" x="510" y="950">13%</text>
+      <text class="n" data-label-for="landfill" x="336" y="942" text-anchor="end">Landfill</text>
+      <path d="M360 380 V1040" stroke="#23205c" stroke-width="4" fill="none" />
+      <text class="m" x="80" y="1140">
+        Illustrative data, not a real town’s figures. One year, all household collections.
+      </text>
+    </svg>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      data-figure="waste-tall"
+      data-canvas="tall"
+      data-swash-sample="figure"
+      data-swash-needs="the town’s real tonnages by route, and where they were published"
+      width="720"
+      height="1280"
+      viewBox="0 0 720 1280"
+      style="background: #f6efdf; color: #23205c"
+    >
+      <title>60% of household waste was recycled or composted</title>
+      <desc>
+        A column chart of where a town’s household waste went, in percent of tonnes: recycled 42,
+        composted 18, burned for energy 27, landfill 13. Sixty percent was recycled or composted.
+        The figures are illustrative.
+      </desc>
+      <style>
+        text {
+          fill: currentColor;
+        }
+        .h {
+          font-family: 'Archivo Black', 'Arial Black', 'Impact', sans-serif;
+          font-size: 44px;
+        }
+        .b {
+          font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+          font-size: 26px;
+        }
+        .n {
+          font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+          font-size: 28px;
+          font-weight: 700;
+        }
+        .v {
+          font-family: 'Archivo Black', 'Arial Black', 'Impact', sans-serif;
+          font-size: 40px;
+        }
+        .m {
+          font-family: Consolas, 'Courier New', monospace;
+          font-size: 24px;
+        }
+      </style>
+      <defs>
+        <pattern id="dots-blue-tall" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#f6efdf" />
+          <circle cx="6" cy="6" r="3.4" fill="#0078bf" />
+        </pattern>
+        <pattern id="dots-ink-tall" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#f6efdf" />
+          <circle cx="6" cy="6" r="3.4" fill="#23205c" />
+        </pattern>
+        <filter id="grain-tall" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" />
+          <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .55 -.18" />
+        </filter>
+      </defs>
+      <rect width="720" height="1280" filter="url(#grain-tall)" opacity=".5" />
+      <path
+        d="M30 52 V30 H52 M690 52 V30 H668 M30 1228 V1250 H52 M690 1228 V1250 H668"
+        fill="none"
+        stroke="#23205c"
+        stroke-width="3"
+      />
+      <metadata data-figure-data="">
+        {"rows":[{"id":"recycled","value":42},{"id":"composted","value":18},{"id":"burned","value":27},{"id":"landfill","value":13}],"encodes":"width"}
+      </metadata>
+      <rect x="34" y="48" width="372" height="164" fill="#ff48b0" />
+      <text class="h" style="font-size: 140px" x="50" y="176">60%</text>
+      <text class="h" x="50" y="252">of household waste was</text>
+      <text class="h" x="50" y="306">recycled or composted</text>
+      <text class="b" x="50" y="380">Share of the town’s household waste</text>
+      <text class="b" x="50" y="414">by where it went, in percent of tonnes.</text>
+      <text class="b" x="50" y="448">Blue routes keep the material in use.</text>
+      <text class="n" data-label-for="recycled" x="66" y="560">Recycled</text>
+      <rect
+        data-datum="recycled"
+        x="50"
+        y="580"
+        width="336"
+        height="90"
+        fill="#0078bf"
+        stroke="#0078bf"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="recycled" x="406" y="646">42%</text>
+      <text class="n" data-label-for="composted" x="66" y="720">Composted</text>
+      <rect
+        data-datum="composted"
+        x="50"
+        y="740"
+        width="144"
+        height="90"
+        fill="url(#dots-blue-tall)"
+        stroke="#0078bf"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="composted" x="214" y="806">18%</text>
+      <text class="n" data-label-for="burned" x="66" y="880">Burned for energy</text>
+      <rect
+        data-datum="burned"
+        x="50"
+        y="900"
+        width="216"
+        height="90"
+        fill="url(#dots-ink-tall)"
+        stroke="#23205c"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="burned" x="286" y="966">27%</text>
+      <text class="n" data-label-for="landfill" x="66" y="1040">Landfill</text>
+      <rect
+        data-datum="landfill"
+        x="50"
+        y="1060"
+        width="104"
+        height="90"
+        fill="#23205c"
+        stroke="#23205c"
+        stroke-width="4"
+      />
+      <text class="v" data-label-for="landfill" x="174" y="1126">13%</text>
+      <path d="M50 590 V1160" stroke="#23205c" stroke-width="4" fill="none" />
+      <text class="m" x="72" y="1214">Illustrative data, not a real town’s figures.</text>
+      <text class="m" x="72" y="1246">One year, all household collections.</text>
+    </svg>
+  </body>
+</html>

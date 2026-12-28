@@ -1,0 +1,9 @@
+id: expression-value-in-set
+tier: guard
+statement: Where a project declares expression sets, every rotation and corner shape it governs takes a member of its set or a value inside its range.
+guidance: Take rotations and corner shapes from the expression sets in design/tokens/expression.json, by their variables; to vary more, add to the set first.
+why: Deliberate variety stays a choice of the brand only while it is drawn from a declared set; values outside it drift into noise.
+params: {}
+detectors:
+  - { id: expression-value-outside, kind: static, formats: [css, html] }
+exceptions: with-reason

@@ -1,0 +1,28 @@
+{
+  "line": {
+    "rule": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      },
+      "$description": "The thick teal rule between bands."
+    },
+    "frame": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.1875,
+        "unit": "rem"
+      },
+      "$description": "The frame around a seed card."
+    },
+    "focus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.1875,
+        "unit": "rem"
+      },
+      "$description": "Focus ring width."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corners</title>
+    <style>
+      body {
+        margin: 24px;
+        background: #e8ecef;
+        font: 16px/1.5 sans-serif;
+      }
+      button {
+        display: block;
+        width: 220px;
+        height: 44px;
+        border: 0;
+        background: #1f5673;
+        color: #fff;
+        font: inherit;
+        border-radius: 8px;
+      }
+      .card {
+        width: max-content;
+        background: #fff;
+      }
+      :root {
+        --radius-card: 18px;
+        --shadow-blur-radius: 4px;
+        --radius-full: 999px;
+      }
+      .card {
+        padding: 15px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="card"><button type="button">Order</button></div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+id: layout-steps-then-ask
+goal: Someone who has lost notes across devices starts using Lumen free, trusting their notes will follow them.
+order: ordered
+children:
+  - id: header
+    goal: Tell the reader whose page this is.
+    weight: frame
+  - id: hero
+    goal: Name the reader's problem and Lumen's promise in the first screen, so they recognise themselves and read on.
+    weight: lead
+    order: ordered
+    children:
+      - id: problem
+        goal: Name the problem the reader arrived with, in their words.
+        weight: lead
+      - id: promise
+        goal: Say what Lumen does about it, in the page's existing lead line.
+      - id: hero-picture
+        goal: Show the same note on two devices, so the promise is seen as well as read.
+        weight: detail
+  - id: how-it-works
+    goal: Show how notes follow the reader between devices, so the promise is believable before anything is asked.
+    order: ordered
+    form: numbered steps
+    why: syncing is a sequence the reader lives through; three short steps tell it without technical claims
+    rejected: [cards, a diagram]
+    children:
+      - id: step-write
+        goal: Start where the reader is, writing on whatever device is at hand.
+      - id: step-open
+        goal: Move to another device.
+      - id: step-there
+        goal: Land the payoff, the note is there.
+  - id: devices
+    goal: Show which devices it covers, so the reader knows it fits the ones they own.
+    order: unordered
+    form: a row of three labelled icons
+    why: the devices are peers of the same kind, recognised at a glance; nothing about them needs comparing
+    rejected: [cards, a table]
+    children:
+      - id: device-phone
+        goal: Name the phone.
+      - id: device-tablet
+        goal: Name the tablet.
+      - id: device-computer
+        goal: Name the computer.
+  - id: ask
+    goal: Ask the reader to start, once the problem, the promise, how it works and the devices are all shown.
+    order: ordered
+    form: a closing band with the promise, the one button and the fine print
+    why: the person asked for the proof before the ask, so the single button sits at the end of the story
+    rejected: [a button in the first screen, a repeated button]
+    children:
+      - id: ask-promise
+        goal: Restate the promise in the page's existing headline as the reason to act.
+      - id: start
+        goal: Let the reader start using Lumen with one action.
+        weight: lead
+      - id: fine-print
+        goal: Say it is free for personal use, so starting feels risk-free.
+        aside: true
+        weight: detail

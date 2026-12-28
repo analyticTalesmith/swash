@@ -1,0 +1,10 @@
+id: figure-connectors-clear
+tier: guard
+statement: A connector in a diagram joins its two boxes and passes through no other box.
+guidance: Route the connector around the box at right angles, or move the box; name both ends with data-from and data-to.
+why: A line through a box reads as joining that box too, so the diagram says something it does not mean.
+params:
+  insetPx: 2
+detectors:
+  - { id: rendered-figure-connectors, kind: rendered, formats: [] }
+exceptions: with-reason

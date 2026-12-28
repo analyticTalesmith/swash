@@ -1,0 +1,25 @@
+sources:
+  - id: guykawasaki-the-102030-rule
+    url: https://guykawasaki.com/the_102030_rule/
+    title: 'The 10/20/30 Rule of PowerPoint'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the ten slides, twenty minutes, thirty-point font budget'
+  - id: lumen-wm-publicspeaking-design-principles
+    url: https://courses.lumenlearning.com/wm-publicspeaking/chapter/design-principles/
+    title: 'Design Principles'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "Duarte's glance test and slide arrangement principles such as contrast and flow"
+  - id: psu-cut-clutter-designing-slides-everyone-can-follow
+    url: https://www.ems.psu.edu/accessibility/cut-clutter-designing-slides-everyone-can-follow
+    title: 'Cut the Clutter: Designing Slides Everyone Can Follow'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'one main idea per slide and keeping text minimal'
+  - id: wikipedia-death-by-powerpoint
+    url: https://en.wikipedia.org/wiki/Death_by_PowerPoint
+    title: 'Death by PowerPoint'
+    licence: quote
+    read: 2026-12-11
+    informed: 'why text-heavy, bullet-dense slides fail an audience'

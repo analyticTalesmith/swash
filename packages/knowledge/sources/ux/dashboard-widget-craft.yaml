@@ -1,0 +1,19 @@
+sources:
+  - id: mslearn-widgets-design-fundamentals
+    url: https://learn.microsoft.com/en-us/windows/apps/design/widgets/widgets-design-fundamentals
+    title: Widget design fundamentals
+    licence: quote
+    read: 2026-12-11
+    informed: a small set of fixed widget sizes and short titles that fit the smallest size
+  - id: carbon-dashboards
+    url: https://www.carbondesignsystem.com/building-blocks/data-visualization/dashboards
+    title: Dashboards
+    licence: facts-only
+    read: 2026-12-11
+    informed: dashboard card grid and widget content
+  - id: nng-dashboards-preattentive
+    url: https://www.nngroup.com/articles/dashboards-preattentive/
+    title: 'Dashboards: Making Charts and Graphs Easier to Understand'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "making a widget's key number and chart quick to read"

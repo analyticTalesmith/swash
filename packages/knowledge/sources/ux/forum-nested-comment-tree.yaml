@@ -1,0 +1,25 @@
+sources:
+  - id: codinghorror-web-discussions-flat-by-design
+    url: https://blog.codinghorror.com/web-discussions-flat-by-design/
+    title: 'Web Discussions: Flat by Design'
+    licence: facts-only
+    read: 2026-12-11
+    informed: the flat versus threaded trade-off and the costs of deep nesting
+  - id: wikipedia-conversation-threading
+    url: https://en.wikipedia.org/wiki/Conversation_threading
+    title: Thread (online communication)
+    licence: quote
+    read: 2026-12-11
+    informed: 'threaded discussion structure, depth and flat versus nested models'
+  - id: evanmiller-how-not-to-sort-by-average-rating
+    url: https://www.evanmiller.org/how-not-to-sort-by-average-rating.html
+    title: How Not To Sort By Average Rating
+    licence: facts-only
+    read: 2026-12-11
+    informed: ranking by the lower bound of the Wilson score confidence interval
+  - id: apg-disclosure
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
+    title: Disclosure (Show/Hide) Pattern
+    licence: quote
+    read: 2026-12-11
+    informed: show/hide disclosure semantics with aria-expanded for collapsing a reply branch

@@ -1,0 +1,8 @@
+{
+  "id": "layout-ask-with-proof",
+  "stage": "layout",
+  "medium": "web",
+  "canvas": "phone",
+  "register": "functional",
+  "decision": "layout-ask-with-proof"
+}

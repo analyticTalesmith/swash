@@ -1,0 +1,7 @@
+{
+  "id": "layout-c",
+  "stage": "layout",
+  "medium": "web-app",
+  "canvas": "phone",
+  "register": "functional"
+}

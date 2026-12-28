@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-xerography
+    url: https://en.wikipedia.org/wiki/Xerography
+    title: Xerography
+    licence: quote
+    read: 2026-12-11
+    informed: how toner is fused in photocopying
+  - id: wikipedia-photocopier
+    url: https://en.wikipedia.org/wiki/Photocopier
+    title: Photocopier
+    licence: quote
+    read: 2026-12-11
+    informed: photocopier reproduction and its effect on image quality
+  - id: mitpressreader-copy-machine-downtown-arts-scene
+    url: https://thereader.mitpress.mit.edu/how-the-copy-machine-gave-rise-to-new-yorks-downtown-arts-scene/
+    title: "How the Copy Machine Gave Rise to New York's Downtown Arts Scene"
+    licence: facts-only
+    read: 2026-12-11
+    informed: the photocopied look used in art and flyers
+  - id: gallery98-photocopy-machines-xerox-flyers-zines
+    url: https://gallery98.org/news/photocopy-machines-xerox-flyers-zines-and-other-art-ephemera/
+    title: 'Photocopy Machines: Xerox Flyers, Zines, and Other Art Ephemera'
+    licence: facts-only
+    read: 2026-12-11
+    informed: xerox flyers and zines and their reproduction qualities

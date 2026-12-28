@@ -1,0 +1,54 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.215, 0.009, 70]
+      },
+      "$description": "Dark theme: a warm charcoal like sumi ink, not black; foreground on it at 14.04:1."
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.255, 0.011, 70]
+      },
+      "$description": "Dark theme: panels one step lighter than the background; foreground on it at 12.65:1."
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.4, 0.014, 70]
+      },
+      "$description": "Dark theme: thin warm rules; decoration only, never the only edge of a control."
+    },
+    "foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.925, 0.02, 82]
+      },
+      "$description": "Dark theme: warm sand-white text, softer than white; 14.04:1 on the background, 12.65:1 on surface."
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.77, 0.022, 76]
+      },
+      "$description": "Dark theme: secondary text at 8.44:1 on the background and 7.60:1 on surface."
+    },
+    "detail": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.76, 0.055, 66]
+      },
+      "$description": "Dark theme: pale timber for device icons and step numerals, 8.09:1 on the background."
+    },
+    "link": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.79, 0.085, 250]
+      },
+      "$description": "Dark theme: links at 9.12:1 on the background and 8.21:1 on surface; the focus outline follows it."
+    }
+  }
+}

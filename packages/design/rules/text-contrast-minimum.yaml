@@ -1,0 +1,18 @@
+id: text-contrast-minimum
+tier: floor
+statement: Text keeps at least the minimum contrast with its background, and large text at least the lower large-text minimum.
+guidance: Pair every text colour with a background it clearly stands out from, in every state and theme.
+why: Low contrast makes text unreadable for people with low vision, on dim screens and in sunlight.
+params:
+  normalRatio: 4.5
+  largeRatio: 3
+  largeTextPx: 24
+  largeBoldTextPx: 18.66
+stricter:
+  normalRatio: higher
+  largeRatio: higher
+  largeTextPx: higher
+  largeBoldTextPx: higher
+detectors:
+  - { id: computed-text-contrast, kind: rendered, formats: [] }
+exceptions: never

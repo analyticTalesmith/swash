@@ -1,0 +1,31 @@
+sources:
+  - id: smartinterface-badges-chips-tags-pills
+    url: https://smart-interface-design-patterns.com/articles/badges-chips-tags-pills/
+    title: Badges vs. Pills vs. Chips vs. Tags
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the distinction between static badges and interactive chips, tags and pills'
+  - id: setproduct-chip-ui-design
+    url: https://www.setproduct.com/blog/chip-ui-design
+    title: 'Chip UI design, anatomy, five states and seven real use cases'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'chip anatomy, states, removable and filter chips, and overflow'
+  - id: govuk-tag
+    url: https://design-system.service.gov.uk/components/tag/
+    title: Tag
+    licence: quote
+    read: 2026-12-11
+    informed: 'status tags as non-interactive labels carrying text, not colour alone'
+  - id: mdn-aria-pressed
+    url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed
+    title: 'ARIA: aria-pressed attribute'
+    licence: quote
+    read: 2026-12-11
+    informed: exposing a toggled filter chip state with aria-pressed
+  - id: wcag-status-messages
+    url: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+    title: 'Understanding Success Criterion 4.1.3: Status Messages'
+    licence: quote
+    read: 2026-12-11
+    informed: announcing badge count changes through a live region

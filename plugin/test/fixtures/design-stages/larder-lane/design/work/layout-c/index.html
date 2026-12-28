@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Larder &amp; Lane, layout C: next arrivals lead</title>
+    <style>
+      :root {
+        --ground: #f2f2f2;
+        --panel: #ffffff;
+        --line: #c8c8c8;
+        --line-strong: #767676;
+        --ink: #1a1a1a;
+        --muted: #545454;
+        --fill: #dcdcdc;
+        --fill-strong: #6b6b6b;
+        --s1: 0.25rem;
+        --s2: 0.5rem;
+        --s3: 0.75rem;
+        --s4: 1rem;
+        --s6: 1.5rem;
+        --s8: 2rem;
+        --t-sm: 0.875rem;
+        --t-base: 1rem;
+        --t-lg: 1.125rem;
+        --t-xl: 1.375rem;
+        --t-2xl: 1.75rem;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+        font-size: var(--t-base);
+        line-height: 1.5;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: var(--t-2xl);
+      }
+      h2 {
+        font-size: var(--t-lg);
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s3) var(--s4);
+        padding: var(--s3) var(--s4);
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+      .wordmark {
+        font-weight: 700;
+        padding: var(--s1) var(--s2);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--s1);
+      }
+      .view-title {
+        flex: 1 1 12rem;
+        min-width: 0;
+      }
+      .view-title p {
+        margin: 0;
+        color: var(--muted);
+        font-size: var(--t-sm);
+      }
+      button {
+        font: inherit;
+        min-height: 2.75rem;
+        min-width: 2.75rem;
+        padding: 0 var(--s4);
+        border-radius: var(--s1);
+        border: 1px solid var(--line-strong);
+        background: var(--panel);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--ink);
+        color: var(--panel);
+        border-color: var(--ink);
+        font-weight: 600;
+      }
+      .icon {
+        display: inline-grid;
+        place-items: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        border: 1px solid var(--line-strong);
+        font-size: 0.75rem;
+        line-height: 1;
+        vertical-align: middle;
+        margin-right: var(--s1);
+      }
+      main {
+        padding: var(--s4);
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--s2);
+        padding: var(--s4);
+        min-width: 0;
+      }
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--s2);
+        align-items: baseline;
+        margin-bottom: var(--s3);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: var(--t-sm);
+      }
+      .guest {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .time {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .note {
+        display: block;
+        font-size: var(--t-sm);
+        font-weight: 600;
+        border-left: 2px solid var(--ink);
+        padding-left: var(--s2);
+        margin-top: var(--s1);
+      }
+      .status {
+        font-size: var(--t-sm);
+      }
+      .ph {
+        position: relative;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: var(--s4);
+        background-color: var(--fill);
+        color: var(--ink);
+        font-size: var(--t-sm);
+        border: 1px solid var(--line-strong);
+        background-image:
+          linear-gradient(
+            to top right,
+            transparent calc(50% - 1px),
+            var(--line-strong) 50%,
+            transparent calc(50% + 1px)
+          ),
+          linear-gradient(
+            to bottom right,
+            transparent calc(50% - 1px),
+            var(--line-strong) 50%,
+            transparent calc(50% + 1px)
+          );
+      }
+      .ph span {
+        background: var(--panel);
+        padding: var(--s1) var(--s2);
+        max-width: 30rem;
+      }
+      .meter {
+        position: relative;
+        height: 0.75rem;
+        background: var(--fill);
+        border: 1px solid var(--line-strong);
+      }
+      .meter i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--fill-strong);
+      }
+      .meter b {
+        position: absolute;
+        top: -0.25rem;
+        bottom: -0.25rem;
+        width: 2px;
+        background: var(--ink);
+      }
+      .over-word {
+        font-weight: 700;
+        text-decoration: underline;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--t-sm);
+      }
+      th,
+      td {
+        text-align: left;
+        padding: var(--s2);
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        font-weight: 600;
+        color: var(--muted);
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .row-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .row-list li {
+        display: grid;
+        grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+        gap: var(--s2) var(--s3);
+        padding: var(--s3) 0;
+        border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      .row-list li:last-child {
+        border-bottom: 0;
+      }
+      .state-msg {
+        padding: var(--s6) var(--s4);
+        text-align: center;
+      }
+      .state-msg p {
+        margin: 0 0 var(--s3);
+      }
+      .loading-row {
+        height: 2.75rem;
+        background: var(--fill);
+        margin-bottom: var(--s2);
+      }
+      .sheet {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(26rem, 100%);
+        background: var(--panel);
+        border-left: 1px solid var(--line-strong);
+        padding: var(--s4);
+        overflow: auto;
+      }
+      .sheet form {
+        display: grid;
+        gap: var(--s3);
+      }
+      .sheet label {
+        display: block;
+        font-weight: 600;
+        font-size: var(--t-sm);
+        margin-bottom: var(--s1);
+      }
+      .sheet input,
+      .sheet textarea {
+        font: inherit;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: var(--s2);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--s1);
+        background: var(--panel);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s3);
+      }
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgb(0 0 0 / 0.35);
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      .c-split {
+        display: grid;
+        gap: var(--s4);
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (min-width: 50rem) {
+        .c-split {
+          grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+          align-items: start;
+        }
+      }
+      .next-card {
+        padding: var(--s4) 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .next-card:last-child {
+        border-bottom: 0;
+      }
+      .big {
+        font-size: var(--t-2xl);
+      }
+      .next-card .guest {
+        font-size: var(--t-xl);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s2);
+        margin-top: var(--s3);
+      }
+      .g-row {
+        display: grid;
+        grid-template-columns: 3.5rem minmax(6rem, 10rem) minmax(0, 1fr);
+        gap: var(--s3);
+        padding: var(--s2) 0;
+        border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      .who {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s1) var(--s2);
+      }
+      .chip {
+        border: 1px solid var(--line-strong);
+        padding: 0 var(--s2);
+        border-radius: var(--s1);
+      }
+      @media (max-width: 40rem) {
+        .g-row {
+          grid-template-columns: 3.5rem minmax(0, 1fr);
+        }
+        .g-row .who {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar" data-swash-id="frame">
+      <span class="wordmark" data-swash-id="wordmark">Larder &amp; Lane</span>
+      <div class="view-title" data-swash-id="view-title">
+        <h1>Tonight</h1>
+        <p>Friday 12 December · dinner, 17:00 to 22:30 · 40 seats</p>
+      </div>
+      <button class="primary" type="button" data-swash-id="add-booking">
+        <span class="icon" aria-hidden="true">+</span>Add booking
+      </button>
+    </header>
+
+    <main class="c-split">
+      <section data-swash-id="next">
+        <div class="section-head">
+          <h2>Next to arrive</h2>
+          <span class="small muted">From 19:10, the next 45 minutes</span>
+        </div>
+        <div id="next-body">
+          <article class="next-card" data-swash-id="next-okafor">
+            <div class="big time">19:15</div>
+            <div>
+              <span
+                class="guest"
+                data-swash-sample="name"
+                data-swash-needs="the guest's name from the restaurant's booking book"
+                >Okafor</span
+              >
+            </div>
+            <div class="small">Party of 4 · Table 6</div>
+            <span class="note"
+              >Allergy: severe peanut and tree-nut, carries an adrenaline pen; no sesame</span
+            >
+            <div class="actions">
+              <button type="button" class="primary">Arrived</button
+              ><button type="button">Seat</button>
+            </div>
+          </article>
+          <article class="next-card" data-swash-id="next-anna">
+            <div class="big time">19:15</div>
+            <div>
+              <span
+                class="guest"
+                data-swash-sample="name"
+                data-swash-needs="the guest's name from the restaurant's booking book"
+                >Anna-Katharina Weißenberger-Oyelaran</span
+              >
+            </div>
+            <div class="small">Party of 6 · Table 10+11</div>
+            <div class="actions">
+              <button type="button" class="primary">Arrived</button
+              ><button type="button">Seat</button>
+            </div>
+          </article>
+          <article class="next-card" data-swash-id="next-patel">
+            <div class="big time">19:30</div>
+            <div>
+              <span
+                class="guest"
+                data-swash-sample="name"
+                data-swash-needs="the guest's name from the restaurant's booking book"
+                >Patel</span
+              >
+            </div>
+            <div class="small">Party of 2 · Table 1</div>
+            <div class="actions">
+              <button type="button" class="primary">Arrived</button
+              ><button type="button">Seat</button>
+            </div>
+          </article>
+          <article class="next-card" data-swash-id="next-dubois">
+            <div class="big time">19:30</div>
+            <div>
+              <span
+                class="guest"
+                data-swash-sample="name"
+                data-swash-needs="the guest's name from the restaurant's booking book"
+                >Dubois</span
+              >
+            </div>
+            <div class="small">Party of 3 · Table 5</div>
+            <span class="note">Allergy: gluten (coeliac)</span>
+            <div class="actions">
+              <button type="button" class="primary">Arrived</button
+              ><button type="button">Seat</button>
+            </div>
+          </article>
+          <article class="next-card" data-swash-id="next-bianchi">
+            <div class="big time">19:30</div>
+            <div>
+              <span
+                class="guest"
+                data-swash-sample="name"
+                data-swash-needs="the guest's name from the restaurant's booking book"
+                >Bianchi</span
+              >
+            </div>
+            <div class="small">Party of 6 · No table yet</div>
+            <div class="actions">
+              <button type="button" class="primary">Arrived</button
+              ><button type="button">Seat</button>
+            </div>
+          </article>
+          <article class="next-card" data-swash-id="next-garcía">
+            <div class="big time">19:45</div>
+            <div>
+              <span
+                class="guest"
+                data-swash-sample="name"
+                data-swash-needs="the guest's name from the restaurant's booking book"
+                >García</span
+              >
+            </div>
+            <div class="small">Party of 2 · No table yet</div>
+            <div class="actions">
+              <button type="button" class="primary">Arrived</button
+              ><button type="button">Seat</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section data-swash-id="night">
+        <div class="section-head">
+          <h2>The night by half hour</h2>
+          <span class="small muted">Covers against 40 seats, and who arrives</span>
+        </div>
+        <div id="list-body">
+          <div class="g-row" data-swash-id="row-1700">
+            <span class="time">17:00</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 12.5%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >6</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Haddad</span
+                >
+                2</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Brennan</span
+                >
+                4</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-1730">
+            <span class="time">17:30</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 22.916666666666664%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >11</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Nakamura</span
+                >
+                2</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Osei</span
+                >
+                3</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-1800">
+            <span class="time">18:00</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 43.75%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >21</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Fitzgerald</span
+                >
+                6</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Walk-in</span
+                >
+                2</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Kowalczyk</span
+                >
+                2 · allergy</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-1830">
+            <span class="time">18:30</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 62.5%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >30</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Lindqvist</span
+                >
+                4</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Moreau</span
+                >
+                2</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Adeyemi</span
+                >
+                5</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-1900">
+            <span class="time">19:00</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 77.08333333333334%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >37</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Rossi</span
+                >
+                2</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Chen</span
+                >
+                4</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Okafor</span
+                >
+                4 · allergy</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Anna-Katharina Weißenberger-Oyelaran</span
+                >
+                6</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-1930">
+            <span class="time">19:30</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 87.5%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >42</span
+                >
+                of 40 · <span class="over-word">Over</span>
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Patel</span
+                >
+                2</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Dubois</span
+                >
+                3 · allergy</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Bianchi</span
+                >
+                6</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >García</span
+                >
+                2</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-2000">
+            <span class="time">20:00</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 91.66666666666666%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >44</span
+                >
+                of 40 · <span class="over-word">Over</span>
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Murphy</span
+                >
+                8</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Søndergaard</span
+                >
+                2</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-2030">
+            <span class="time">20:30</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 81.25%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >39</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Ivanova</span
+                >
+                4</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Li</span
+                >
+                2 · allergy</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-2100">
+            <span class="time">21:00</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 47.91666666666667%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >23</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Thompson</span
+                >
+                3</span
+              ><span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Nguyen</span
+                >
+                2</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-2130">
+            <span class="time">21:30</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 31.25%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >15</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small">
+              <span class="chip"
+                ><span
+                  class="guest"
+                  data-swash-sample="name"
+                  data-swash-needs="the guest's name from the restaurant's booking book"
+                  >Al-Sayed</span
+                >
+                4</span
+              >
+            </div>
+          </div>
+          <div class="g-row" data-swash-id="row-2200">
+            <span class="time">22:00</span>
+            <div>
+              <div class="meter" aria-hidden="true">
+                <i style="width: 18.75%"></i><b style="left: 83.33333333333334%"></b>
+              </div>
+              <div class="small">
+                <span
+                  data-swash-sample="figure"
+                  data-swash-needs="covers from tonight's real bookings"
+                  >9</span
+                >
+                of 40
+              </div>
+            </div>
+            <div class="who small"><span class="muted">No new arrivals</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <template id="list-body-empty"
+      ><div class="state-msg">
+        <p><strong>No bookings for tonight yet.</strong></p>
+        <p class="muted">Each half hour fills in as bookings are made.</p>
+        <button class="primary" type="button">Add booking</button>
+      </div></template
+    ><template id="list-body-loading"
+      ><div aria-busy="true">
+        <p class="small muted">Loading tonight's bookings…</p>
+        <div class="loading-row"></div>
+        <div class="loading-row"></div>
+        <div class="loading-row"></div></div></template
+    ><template id="list-body-error"
+      ><div class="state-msg" role="alert">
+        <p><strong>Tonight's bookings could not load.</strong></p>
+        <p class="muted">Check the connection at the host stand, then try again.</p>
+        <button type="button">Try again</button>
+      </div></template
+    >
+    <template id="next-body-empty"
+      ><p class="muted">No one is due in the next 45 minutes.</p></template
+    ><template id="next-body-loading"
+      ><div aria-busy="true">
+        <p class="small muted">Loading tonight's bookings…</p>
+        <div class="loading-row"></div>
+        <div class="loading-row"></div>
+        <div class="loading-row"></div></div></template
+    ><template id="next-body-error"><p class="muted">Shown when the bookings load.</p></template>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <aside
+      class="sheet"
+      id="add-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-title"
+      data-swash-id="add-panel"
+      hidden
+    >
+      <div class="section-head">
+        <h2 id="add-title">Add booking</h2>
+        <button type="button" aria-label="Close">Close</button>
+      </div>
+      <form>
+        <div><label for="f-name">Name</label><input id="f-name" autocomplete="off" value="" /></div>
+        <div class="pair">
+          <div>
+            <label for="f-size">Party size</label
+            ><input id="f-size" inputmode="numeric" value="2" />
+          </div>
+          <div><label for="f-time">Time</label><input id="f-time" value="19:30" /></div>
+        </div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" inputmode="tel" /></div>
+        <div>
+          <label for="f-note">Allergy or note</label><textarea id="f-note" rows="2"></textarea>
+        </div>
+        <button class="primary" type="button" data-swash-id="add-save">Save booking</button>
+        <p class="small muted" data-swash-id="add-next" style="margin: 0">
+          It appears on tonight's list at once.
+        </p>
+      </form>
+    </aside>
+
+    <script>
+      const q = new URLSearchParams(location.search);
+      const state = q.get('state');
+      if (state)
+        for (const id of ['list-body', 'next-body']) {
+          const host = document.getElementById(id);
+          const t = document.getElementById(id + '-' + state);
+          if (host && t) host.replaceChildren(t.content.cloneNode(true));
+        }
+      if (q.get('add')) {
+        document.getElementById('add-panel').hidden = false;
+        document.getElementById('scrim').hidden = false;
+      }
+    </script>
+  </body>
+</html>

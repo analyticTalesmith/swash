@@ -1,0 +1,25 @@
+sources:
+  - id: mui-react-transfer-list
+    url: https://mui.com/material-ui/react-transfer-list/
+    title: 'React Transfer List composition example'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'move buttons versus select-all with a selected/total counter, and the desktop-only limitation'
+  - id: wikipedia-list-builder
+    url: https://en.wikipedia.org/wiki/List_builder
+    title: 'List builder'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the dual-list control and its other names'
+  - id: patternfly-dual-list-selector-design-guidelines
+    url: https://www.patternfly.org/components/dual-list-selector/design-guidelines/
+    title: 'Dual list selector'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'paired available and chosen lists and their move controls'
+  - id: apg-listbox
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
+    title: 'Listbox Pattern'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the keyboard model borrowed for each list'

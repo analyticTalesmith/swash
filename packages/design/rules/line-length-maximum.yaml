@@ -1,0 +1,12 @@
+id: line-length-maximum
+tier: floor
+statement: Lines of running text are no longer than the maximum number of characters.
+guidance: Limit the width of running text with a measure in ch from the system, not the width of the screen.
+why: Long lines make it hard to find the start of the next line, which tires readers and loses people with reading difficulties.
+params:
+  maximumCharacters: 80
+stricter:
+  maximumCharacters: lower
+detectors:
+  - { id: rendered-line-length, kind: rendered, formats: [] }
+exceptions: never

@@ -1,0 +1,12 @@
+id: card-in-card
+family: named-defaults
+tier: style
+budgetPer: page
+statement: A card inside another card is a common default of generated design; it needs a reason.
+guidance: Use a card inside a card when the brand, the aesthetic, the sector or the brief gives a reason, and record it; otherwise group content inside a card with space, a divider or a heading.
+why: Cards nested in cards add frames without adding meaning and crowd the content. Generated design falls into them, so they read as no choice at all unless a reason chose them.
+params:
+  maximum: 0
+detectors:
+  - { id: rendered-card-in-card, kind: rendered, formats: [] }
+exceptions: with-reason

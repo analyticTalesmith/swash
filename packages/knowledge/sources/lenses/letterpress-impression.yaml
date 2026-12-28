@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-letterpress-printing
+    url: https://en.wikipedia.org/wiki/Letterpress_printing
+    title: Letterpress printing
+    licence: quote
+    read: 2026-12-11
+    informed: letterpress printing and the pressed impression in paper
+  - id: mymodernmet-letterpress-printing
+    url: https://mymodernmet.com/letterpress-printing/
+    title: 'Learn About Letterpress Printing, From Its Beginnings to Today'
+    licence: facts-only
+    read: 2026-12-11
+    informed: letterpress history and the debossed bite of modern letterpress
+  - id: irishtimes-letterpress-printing-art-form
+    url: https://www.irishtimes.com/culture/books/letterpress-printing-as-an-art-form-in-itself-1.2146010
+    title: Letterpress printing as an art form in itself
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the tactile, uneven character of letterpress printing'

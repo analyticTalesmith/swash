@@ -1,0 +1,19 @@
+sources:
+  - id: nng-about-us-information-on-websites
+    url: https://www.nngroup.com/articles/about-us-information-on-websites/
+    title: "'About Us' Information on Corporate Websites"
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'what visitors look for on an About page: who the company is, what it does, real people and history'
+  - id: nng-trustworthy-design
+    url: https://www.nngroup.com/articles/trustworthy-design/
+    title: 'Trustworthiness in Web Design: 4 Credibility Factors'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'credibility signals: specific, verifiable content and not asking for commitment too early'
+  - id: ramotion-about-us-examples
+    url: https://www.ramotion.com/blog/about-us-examples/
+    title: '"About Us" Webpages: Elements, Tips and Examples'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'common About page elements: team, story, contact details and calls to action'

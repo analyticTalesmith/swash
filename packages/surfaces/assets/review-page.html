@@ -1,0 +1,2816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --back: #f4f4f5;
+        --surface: #fff;
+        --ink: #18181b;
+        --muted: #5f5f6b;
+        --line: #e4e4e7;
+        --hover: #ececef;
+        --strong: #18181b;
+        --strong-ink: #fff;
+        --mark: #1d4ed8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --back: #0f0f11;
+          --surface: #18181b;
+          --ink: #f4f4f5;
+          --muted: #a1a1aa;
+          --line: #2e2e33;
+          --hover: #27272a;
+          --strong: #f4f4f5;
+          --strong-ink: #18181b;
+          --mark: #8ab4ff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        grid-template: auto minmax(0, 1fr) / 208px minmax(0, 1fr);
+        background: var(--back);
+        color: var(--ink);
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        min-height: 36px;
+        padding: 0 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--hover);
+      }
+      button:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--mark);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+        background: none;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+        padding: 8px 12px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      #title {
+        min-width: 0;
+        margin: 0 4px;
+      }
+      #name {
+        display: block;
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      #where {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .space {
+        flex: 1;
+      }
+      .outlined {
+        border-color: var(--line);
+      }
+      #widths {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 2px;
+      }
+      #widths button {
+        min-height: 30px;
+      }
+      #widths [aria-pressed='true'] {
+        background: var(--hover);
+        font-weight: 600;
+      }
+      #go[aria-pressed='true'] {
+        border-color: var(--mark);
+        color: var(--mark);
+        font-weight: 600;
+      }
+      .primary,
+      .primary:hover {
+        background: var(--strong);
+        color: var(--strong-ink);
+        font-weight: 600;
+      }
+      .primary:disabled {
+        background: var(--strong);
+      }
+      #menu {
+        display: none;
+      }
+      nav {
+        overflow: auto;
+        padding: 4px 8px 16px;
+        border-right: 1px solid var(--line);
+        background: var(--surface);
+      }
+      nav h2 {
+        margin: 16px 4px 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      nav button {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        column-gap: 8px;
+        align-content: center;
+        width: 100%;
+        min-height: 48px;
+        margin: 0 0 2px;
+        padding: 5px 4px;
+        text-align: left;
+      }
+      nav button[aria-current] {
+        background: var(--hover);
+        box-shadow: inset 3px 0 0 var(--strong);
+      }
+      nav button[aria-current] .label {
+        font-weight: 600;
+      }
+      nav .thumb {
+        grid-row: 1 / span 3;
+        align-self: center;
+        width: 40px;
+        height: 32px;
+        border-radius: 5px;
+      }
+      nav .label,
+      nav .meta {
+        grid-column: 2;
+        line-height: 1.3;
+      }
+      nav .meta:empty {
+        display: none;
+      }
+      nav .meta span {
+        white-space: nowrap;
+      }
+      .thumb {
+        display: block;
+        position: relative;
+        height: 100px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+      }
+      .thumb iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 800px;
+        border: 0;
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+      .label {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      .meta {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .meta b {
+        color: var(--mark);
+        font-weight: 600;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+      }
+      #ways {
+        display: flex;
+        align-items: center;
+        gap: 6px 12px;
+        padding: 5px 12px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      body.looking #ways {
+        display: none;
+      }
+      #about-ways {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+        max-width: 13em;
+        font-size: 13px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      #ways-count {
+        color: var(--muted);
+      }
+      #parts {
+        max-width: 100%;
+        min-height: 28px;
+        font: inherit;
+        font-weight: 600;
+        color: inherit;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      #tabs {
+        display: flex;
+        flex: 1;
+        gap: 4px;
+        min-width: 0;
+        /* Room round a tab for its focus ring, which a scrolling box would cut off. */
+        padding: 4px;
+        overflow-x: auto;
+        --fade: 48px;
+        scroll-padding-inline: var(--fade);
+        scrollbar-width: thin;
+      }
+      #tabs button {
+        flex: none;
+        white-space: nowrap;
+      }
+      #tabs b {
+        margin-left: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mark);
+      }
+      #tabs [aria-selected='true'] {
+        background: var(--strong);
+        color: var(--strong-ink);
+        font-weight: 600;
+      }
+      #tabs [aria-selected='true'] b {
+        color: inherit;
+      }
+      /* Faded where the row goes on. */
+      #tabs.more-after {
+        mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
+      }
+      #tabs.more-before {
+        mask-image: linear-gradient(270deg, #000 calc(100% - var(--fade)), transparent);
+      }
+      #tabs.more-before.more-after {
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 var(--fade),
+          #000 calc(100% - var(--fade)),
+          transparent
+        );
+      }
+      #hint,
+      #status {
+        margin: 0;
+        padding: 8px 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #under {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        padding: 8px 12px;
+      }
+      #under #hint {
+        flex: 1 1 16em;
+        padding: 0;
+      }
+      #hint a {
+        color: var(--mark);
+      }
+      #hint button {
+        min-height: 32px;
+        border-color: var(--line);
+      }
+      #mode {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 2px;
+        background: var(--surface);
+      }
+      #mode button {
+        min-height: 32px;
+        min-width: 64px;
+      }
+      #mode [aria-pressed='true'] {
+        background: var(--strong);
+        color: var(--strong-ink);
+        font-weight: 600;
+      }
+      #live-tools,
+      #deck-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      #slow[aria-pressed='true'] {
+        border-color: var(--mark);
+        color: var(--mark);
+        font-weight: 600;
+      }
+      #position {
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      #calm {
+        flex-basis: 100%;
+        margin: 0;
+        font-size: 13px;
+      }
+      #status {
+        color: var(--ink);
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      #status:empty {
+        display: none;
+      }
+      /* Connected, the line is always there and as tall, so nothing below it moves when Claude says something. */
+      .connected #strip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 52px;
+        padding: 0 12px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .connected #status {
+        flex: 1;
+        min-width: 0;
+        max-height: 40px;
+        padding: 0 4px;
+        border: 0;
+        overflow: hidden;
+      }
+      .connected #strip button {
+        flex: none;
+      }
+      .connected #strip #fresh {
+        max-width: 40%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #unsent {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 1 auto;
+        max-width: 55%;
+        padding-left: 12px;
+        border-left: 1px solid var(--line);
+      }
+      .entry {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      #unsent .entry {
+        max-height: 38px;
+        overflow: hidden;
+      }
+      .entry b {
+        font-weight: 600;
+      }
+      #stage {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        outline: 0;
+      }
+      #stage > iframe {
+        position: absolute;
+        top: 0;
+        border: 1px solid var(--line);
+        background: #fff;
+        transform-origin: 0 0;
+      }
+      #unread {
+        max-width: 34em;
+        margin: 48px auto;
+        padding: 0 16px;
+        text-align: center;
+      }
+      #desk {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+      }
+      #sliders {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        width: 280px;
+        min-height: 0;
+        border-left: 1px solid var(--line);
+        background: var(--surface);
+      }
+      #slider-list,
+      #sliders-kept {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #slider-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 12px 16px;
+      }
+      #slider-list li {
+        margin-bottom: 12px;
+      }
+      #ask-more {
+        width: 100%;
+      }
+      #slider-list .says {
+        display: block;
+        font-weight: 600;
+      }
+      #slider-list input {
+        display: block;
+        width: 100%;
+        height: 28px;
+        margin: 2px 0 0;
+        accent-color: var(--ink);
+        cursor: pointer;
+      }
+      #slider-list input:focus-visible {
+        outline: 2px solid var(--mark);
+        outline-offset: 2px;
+      }
+      .ends {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .ends .now {
+        color: var(--ink);
+        font-weight: 600;
+        text-align: center;
+      }
+      .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .choices button[aria-pressed='true'] {
+        border-color: var(--strong);
+        background: var(--hover);
+        font-weight: 600;
+      }
+      #slider-moves {
+        display: flex;
+        gap: 6px;
+        padding: 10px 16px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      #surprise {
+        flex: 1;
+      }
+      #slider-moves button {
+        padding: 0 8px;
+      }
+      #slider-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 12px 16px;
+        border-top: 1px solid var(--line);
+      }
+      #slider-actions .wide {
+        grid-column: 1 / -1;
+      }
+      #slider-actions button {
+        padding: 0 8px;
+      }
+      #asked-real,
+      #sliders-kept li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #sliders-kept li {
+        margin-bottom: 6px;
+      }
+      /* As tall with its button as without, so nothing moves when a version is asked for. */
+      #asked-real {
+        min-height: 36px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #gone {
+        grid-column: 1 / -1;
+        margin: 0;
+      }
+      #asked-real span,
+      #sliders-kept span {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #compare,
+      #spread {
+        position: absolute;
+        inset: 0;
+        overflow: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        align-content: start;
+        gap: 16px;
+        padding: 16px;
+        background: var(--back);
+        z-index: 1;
+      }
+      #compare figure,
+      #spread figure {
+        margin: 0;
+      }
+      #compare .thumb,
+      #spread .thumb {
+        height: 420px;
+        width: 100%;
+        padding: 0;
+        cursor: pointer;
+      }
+      #spread .thumb {
+        cursor: default;
+      }
+      #spread .meta {
+        flex: 1;
+      }
+      #compare figcaption,
+      #spread figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      #compare figcaption strong,
+      #spread figcaption strong {
+        flex: 1 0 100%;
+      }
+      #compare button[aria-pressed='true'] {
+        border-color: var(--mark);
+        color: var(--mark);
+        font-weight: 600;
+      }
+      dialog {
+        width: min(440px, calc(100vw - 32px));
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: rgb(0 0 0 / 0.35);
+      }
+      dialog label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      dialog textarea {
+        width: 100%;
+        padding: 8px 10px;
+        font:
+          16px/1.4 system-ui,
+          sans-serif;
+        color: inherit;
+        background: var(--back);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      dialog h2 {
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+      #seen-kept,
+      #send-list,
+      #ask-kept {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #seen-kept li,
+      #send-list li,
+      #ask-kept li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      #seen-kept span,
+      #send-list span,
+      #ask-kept span {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      /* The list scrolls by itself, so how much is going and both buttons are always in view. */
+      #send-list {
+        max-height: 50vh;
+        overflow: auto;
+      }
+      #send-title:focus {
+        outline: 0;
+      }
+      #ask-kinds {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #ask-kinds button {
+        width: 100%;
+        margin-bottom: 8px;
+        text-align: left;
+        border-color: var(--line);
+        min-height: 44px;
+      }
+      #ask-which {
+        margin: 0 0 12px;
+        padding: 0;
+        border: 0;
+      }
+      #ask-which legend {
+        font-weight: 600;
+        padding: 0 0 4px;
+      }
+      #ask-which label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+        margin: 0;
+        font-weight: 400;
+      }
+      #compare.parts {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      }
+      #compare .thumb.part {
+        height: 200px;
+      }
+      dialog .count {
+        align-items: center;
+        justify-content: flex-start;
+      }
+      dialog .count span {
+        flex: 1;
+      }
+      dialog .count button {
+        width: 36px;
+        padding: 0;
+        border-color: var(--line);
+      }
+      dialog .count output {
+        min-width: 20px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      #sliders-why {
+        margin: 10px 0 0;
+      }
+      #sliders-why:empty {
+        display: none;
+      }
+      dialog div {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      #earlier {
+        margin-left: auto;
+      }
+      #history {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      body.looking #under,
+      body.looking #desk {
+        display: none;
+      }
+      #history-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      #history-bar h2 {
+        flex: 1;
+        min-width: 10em;
+        margin: 0;
+        font-size: 15px;
+      }
+      #versions {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        margin: 0;
+        padding: 0 16px 16px;
+        list-style: none;
+      }
+      #versions > li {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        max-width: 820px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .round-picture {
+        flex: none;
+        width: 280px;
+        height: 180px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        pointer-events: none;
+      }
+      .round-picture.phone {
+        width: 130px;
+        height: 240px;
+      }
+      p.round-picture {
+        margin: 0;
+        padding: 12px;
+        color: #52525b;
+        font-size: 12px;
+      }
+      .round-about {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .round-about h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .round-about p {
+        margin: 8px 0 0;
+      }
+      .round-about .meta {
+        margin: 0;
+      }
+      .said {
+        margin: 4px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .said li {
+        margin-bottom: 4px;
+        padding-left: 10px;
+        border-left: 2px solid var(--line);
+        white-space: pre-line;
+      }
+      .said span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .round-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        margin-top: 8px;
+      }
+      .round-actions label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+      }
+      .round-actions [aria-pressed='true'] {
+        border-color: var(--mark);
+        color: var(--mark);
+        font-weight: 600;
+      }
+      #pair {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* One row for both sets of notes, so both pictures start level below the longer one. */
+        grid-template-rows: auto minmax(0, 1fr);
+        column-gap: 12px;
+        padding: 12px 16px;
+      }
+      #pair figure {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+        row-gap: 0;
+        min-height: 0;
+        margin: 0;
+      }
+      #pair figcaption {
+        max-height: 30vh;
+        overflow: auto;
+        padding-bottom: 8px;
+      }
+      #pair .round-picture {
+        align-self: stretch;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        pointer-events: auto;
+      }
+      #pair.phone {
+        grid-template-columns: repeat(2, minmax(0, 390px));
+        justify-content: center;
+      }
+      .hidden-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      /* A video: its outline beside the frame that is open, with play and the length held at the top. */
+      #film {
+        display: flex;
+        flex-direction: column;
+        width: 360px;
+        flex: none;
+        min-height: 0;
+        background: var(--surface);
+        border-left: 1px solid var(--line);
+      }
+      #film-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      #film-length {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      #film-scroll {
+        overflow: auto;
+        flex: 1;
+        padding: 0 12px 16px;
+        overflow-wrap: anywhere;
+      }
+      #film-story p,
+      #film-outline p {
+        margin: 4px 0;
+      }
+      #film-story {
+        padding: 8px 0;
+      }
+      #film-outline {
+        list-style: none;
+        margin: 0 0 12px;
+        padding: 0;
+      }
+      #film-outline .beat {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        margin-top: 8px;
+      }
+      .beat h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .beat p,
+      .move,
+      .why {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .move {
+        padding-left: 8px;
+      }
+      .frame-name {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        width: 100%;
+        padding: 6px 8px;
+        text-align: left;
+      }
+      .frame-name b {
+        flex: 1;
+        min-width: 0;
+      }
+      .frame-name span {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      li.open > .frame-name {
+        background: var(--hover);
+      }
+      li.out .frame-name b {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .frame-more {
+        padding: 2px 8px 8px;
+      }
+      .frame-controls,
+      .kept-note {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+      }
+      .kept-note span {
+        flex: 1;
+        min-width: 60%;
+      }
+      @media (max-width: 699px) {
+        #film {
+          width: auto;
+          height: 60%;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        #film-bar {
+          padding: 4px 8px;
+        }
+        #versions > li {
+          gap: 10px;
+        }
+        .round-picture {
+          width: 110px;
+          height: 80px;
+        }
+        .round-picture.phone {
+          width: 96px;
+          height: 180px;
+        }
+        #pair {
+          column-gap: 8px;
+          padding: 8px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #pair figcaption {
+          font-size: 13px;
+        }
+        body {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        header {
+          padding: 6px 8px;
+          gap: 4px;
+        }
+        button {
+          min-height: 44px;
+          padding: 0 8px;
+        }
+        #menu {
+          display: inline-block;
+          max-width: 100%;
+          text-align: left;
+          border-color: var(--line);
+          font-weight: 600;
+          overflow-wrap: anywhere;
+        }
+        #menu::after {
+          margin-left: 6px;
+          color: var(--muted);
+          content: '\25BE';
+          content: '\25BE' / '';
+        }
+        body.listing #menu::after {
+          content: '\25B4';
+          content: '\25B4' / '';
+        }
+        /* A long name with its marks needs nearly all of the row. */
+        #tabs {
+          --fade: 20px;
+        }
+        #title {
+          flex: 1;
+          margin: 0;
+        }
+        /* The name is the button that opens the list; the heading stays for a screen reader. */
+        #name {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+        }
+        nav button {
+          min-height: 56px;
+        }
+        /* The part shares the tabs' line, so the page keeps most of the screen. */
+        #ways {
+          gap: 6px;
+          padding: 0 4px 0 8px;
+        }
+        #about-ways {
+          max-width: 40%;
+        }
+        #parts {
+          min-height: 44px;
+        }
+        #parts:not([hidden]) ~ #ways-count {
+          display: none;
+        }
+        #ways:not([hidden]) ~ #under #hint.plain {
+          display: none;
+        }
+        #ways:not([hidden]) ~ #under #mode button {
+          min-height: 44px;
+        }
+        /* Save stays beside the name; the choosing controls take a second row. */
+        .space {
+          order: 1;
+          flex-basis: 100%;
+          height: 0;
+        }
+        #all,
+        #whole,
+        #else,
+        #go {
+          order: 2;
+          flex: 1;
+          padding: 0 2px;
+          font-size: 12px;
+          line-height: 1.2;
+        }
+        #widths {
+          display: none;
+        }
+        /* The pages here are the phone's own width; History's pictures are not. */
+        body.looking #widths {
+          display: flex;
+          order: 3;
+          margin: 0 auto;
+        }
+        nav {
+          display: none;
+          grid-column: 1;
+          grid-row: 2;
+          z-index: 2;
+        }
+        body.listing nav {
+          display: block;
+        }
+        body.listing main {
+          display: none;
+        }
+        #status {
+          padding: 6px 10px;
+        }
+        .connected #strip {
+          flex-wrap: wrap;
+          gap: 0 8px;
+          height: auto;
+          min-height: 64px;
+          padding: 0 8px;
+        }
+        .connected #status {
+          min-width: 50%;
+          max-height: 58px;
+        }
+        /* What is waiting for the person comes before what is only new, and the strip keeps its height. */
+        .connected #strip:has(#unsent:not([hidden])) #status {
+          height: 38px;
+          margin-top: 4px;
+        }
+        #strip:has(#unsent:not([hidden])) #fresh,
+        #answer:not([hidden]) ~ #fresh {
+          display: none;
+        }
+        #unsent {
+          flex: 1 0 100%;
+          max-width: none;
+          padding: 4px;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        #unsent .entry {
+          flex: 1;
+          max-height: 74px;
+        }
+        #desk {
+          flex-direction: column;
+        }
+        /* The page stays in view above them; the sliders scroll by themselves, under Surprise me and Undo. */
+        #sliders {
+          display: block;
+          overflow: auto;
+          width: auto;
+          height: 46%;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        #slider-moves {
+          position: sticky;
+          top: 0;
+          z-index: 1;
+          padding: 6px 12px;
+        }
+        #slider-scroll {
+          padding: 10px 12px 0;
+        }
+        #slider-list input {
+          height: 44px;
+          margin: 0;
+        }
+        #under {
+          padding: 6px 8px;
+          gap: 6px;
+        }
+        #mode button {
+          min-height: 40px;
+        }
+        #live-tools {
+          order: 1;
+          flex-basis: 100%;
+        }
+        #deck-tools {
+          flex-basis: 100%;
+        }
+        #live-tools button {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="title">
+        <button id="menu" class="outlined" aria-expanded="false"></button>
+        <h1 id="name"></h1>
+        <span id="where"></span>
+      </div>
+      <span class="space"></span>
+      <button id="all" class="outlined" aria-pressed="false">Compare all</button>
+      <button id="whole" class="outlined">Note on all of it</button>
+      <button id="else" class="outlined">Something else</button>
+      <button id="go" class="outlined" aria-pressed="false">Go with this one</button>
+      <div id="widths" role="group" aria-label="Width">
+        <button data-width="1280" aria-pressed="true">Laptop</button>
+        <button data-width="390" aria-pressed="false">Phone</button>
+      </div>
+      <button id="save" class="primary" disabled>Save notes</button>
+    </header>
+    <nav id="list" aria-label="Everything to review"></nav>
+    <main>
+      <div id="ways" hidden>
+        <div id="about-ways">
+          <select id="parts" aria-label="Part"></select>
+          <b id="part-name"></b>
+          <span id="ways-count"></span>
+        </div>
+        <div id="tabs" role="tablist"></div>
+      </div>
+      <div id="strip">
+        <p id="status" role="status"></p>
+        <button id="answer" class="outlined" hidden>Answer</button>
+        <button id="fresh" class="outlined" hidden></button>
+        <div id="unsent" hidden></div>
+      </div>
+      <div id="under">
+        <div id="mode" role="group" aria-label="Still or live">
+          <button data-mode="still" aria-pressed="true">Still</button>
+          <button data-mode="live" aria-pressed="false">Live</button>
+        </div>
+        <p id="hint"></p>
+        <div id="live-tools" hidden>
+          <span id="deck-tools">
+            <button id="back" class="outlined" aria-label="Back a slide">&#8249; Back</button>
+            <span id="position"></span>
+            <button id="forward" class="outlined" aria-label="Next slide">Next &#8250;</button>
+          </span>
+          <button id="replay" class="outlined">Replay</button>
+          <button id="slow" class="outlined" aria-pressed="false">Slow</button>
+          <button id="moment" class="outlined">Note this moment</button>
+        </div>
+        <button id="seen" class="outlined" hidden></button>
+        <p id="calm" hidden>
+          Your device asks for less motion, so this is shown that way.
+          <button id="anyway" class="outlined">Show motion anyway</button>
+        </p>
+        <button id="play" class="outlined" hidden></button>
+        <button id="earlier" class="outlined" hidden>History</button>
+      </div>
+      <div id="desk">
+        <div id="stage" tabindex="-1">
+          <p id="unread" hidden></p>
+          <div id="compare" hidden></div>
+          <div id="spread" hidden></div>
+        </div>
+        <aside id="film" aria-label="Video" hidden>
+          <div id="film-bar">
+            <button id="film-play" class="primary">Play</button>
+            <span id="film-length"></span>
+          </div>
+          <div id="film-scroll">
+            <div id="film-story"></div>
+            <ol id="film-outline"></ol>
+            <button id="film-note" class="outlined">Note on the story</button>
+          </div>
+        </aside>
+        <aside id="sliders" aria-label="Sliders" hidden>
+          <div id="slider-moves">
+            <button id="surprise" class="outlined">Surprise me</button>
+            <button id="undo" class="outlined">Undo</button>
+            <button id="redo" class="outlined">Redo</button>
+          </div>
+          <div id="slider-scroll">
+            <ul id="slider-list"></ul>
+            <button id="ask-more">Ask for more sliders</button>
+          </div>
+          <div id="slider-actions">
+            <button id="left-as" class="outlined wide">Back to how Claude left it</button>
+            <button id="keep-copy" class="outlined">Keep a copy</button>
+            <button id="together" class="outlined">Side by side</button>
+            <button id="make-real" class="outlined wide">Ask Claude to make this real</button>
+            <div id="asked-real" class="wide" role="status">
+              <span></span>
+              <button class="outlined">Take back</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <section id="history" aria-labelledby="history-title" hidden>
+        <div id="history-bar">
+          <h2 id="history-title">How this page changed</h2>
+          <button id="side-by-side" class="outlined"></button>
+          <button id="close-history" class="outlined">Close</button>
+        </div>
+        <ol id="versions"></ol>
+        <div id="pair"></div>
+      </section>
+    </main>
+    <dialog id="whole-box">
+      <form method="dialog">
+        <label for="whole-text">What do you like about it, or want changed?</label>
+        <textarea id="whole-text" rows="4"></textarea>
+        <div>
+          <button value="cancel" class="outlined">Cancel</button
+          ><button value="keep" class="primary">Keep note</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="sliders-box" aria-labelledby="sliders-title">
+      <form method="dialog">
+        <h2 id="sliders-title"></h2>
+        <ul id="sliders-kept"></ul>
+        <label for="sliders-text">What would you like to slide? One on each line.</label>
+        <textarea
+          id="sliders-text"
+          rows="3"
+          placeholder="Calm to loud&#10;How big the headline is"
+        ></textarea>
+        <div class="count">
+          <span id="ideas-label">Ideas from Claude</span>
+          <button type="button" id="fewer-ideas" aria-label="Fewer ideas">&#8722;</button
+          ><output id="ideas" aria-labelledby="ideas-label"></output
+          ><button type="button" id="more-ideas" aria-label="More ideas">+</button>
+        </div>
+        <div class="count">
+          <span id="levels-label">Levels in each</span>
+          <button type="button" id="fewer-levels" aria-label="Fewer levels">&#8722;</button
+          ><output id="levels" aria-labelledby="levels-label"></output
+          ><button type="button" id="more-levels" aria-label="More levels">+</button>
+        </div>
+        <p id="sliders-why" role="status"></p>
+        <div>
+          <button value="cancel" class="outlined">Cancel</button
+          ><button value="keep" class="primary" id="sliders-keep"></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="seen-box" aria-labelledby="seen-title">
+      <form method="dialog">
+        <h2 id="seen-title">Notes from Live, not yet saved</h2>
+        <ul id="seen-kept"></ul>
+        <div><button class="primary">Done</button></div>
+      </form>
+    </dialog>
+    <dialog id="send-box" aria-labelledby="send-title">
+      <form method="dialog">
+        <h2 id="send-title" tabindex="-1">Going to Claude</h2>
+        <ul id="send-list"></ul>
+        <div>
+          <button value="cancel" class="outlined">Not yet</button
+          ><button value="send" class="primary" id="send-now">Send to Claude</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="answer-box" aria-labelledby="answer-title">
+      <form method="dialog">
+        <h2 id="answer-title">Claude asks</h2>
+        <label for="answer-text" id="answer-question"></label>
+        <textarea id="answer-text" rows="4"></textarea>
+        <div>
+          <button value="cancel" class="outlined">Cancel</button
+          ><button value="send" class="primary">Send answer</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="ask-box" aria-labelledby="ask-title">
+      <form method="dialog">
+        <h2 id="ask-title"></h2>
+        <ul id="ask-kept"></ul>
+        <ul id="ask-kinds">
+          <li><button type="button" data-ask="together">Put these together</button></li>
+          <li><button type="button" data-ask="more-like">More like this one</button></li>
+          <li><button type="button" data-ask="change">Change one thing</button></li>
+          <li><button type="button" data-ask="start-over">Start over</button></li>
+        </ul>
+        <fieldset id="ask-which">
+          <legend>Which ones?</legend>
+        </fieldset>
+        <label for="ask-text" id="ask-label"></label>
+        <textarea id="ask-text" rows="4"></textarea>
+        <div>
+          <button value="cancel" class="outlined">Cancel</button
+          ><button value="keep" class="primary" id="ask-keep">Keep</button>
+        </div>
+      </form>
+    </dialog>
+    <p id="announce" class="hidden-text" aria-live="polite"></p>
+    <script type="application/json" id="review-data">
+      __SWASH_DATA__
+    </script>
+    <script>
+      (() => {
+        /*__SWASH_SAVE__*/
+        const $ = (id) => document.getElementById(id);
+        const items = JSON.parse($('review-data').textContent).items;
+        // Connected (ADR 0025): the page is served on this computer, so it can send to Claude and hear about it. The
+        // project's pages are then at an address of their own, which cannot read this one.
+        const pagesAt = document.querySelector('meta[name="swash-pages"]')?.content;
+        const connected = pagesAt !== undefined;
+        if (connected) {
+          // The address brings the secret after its #, which then goes back to naming what is on screen. It is kept for
+          // this tab, so a reload stays connected.
+          const brought = /^#key=([\w-]+)$/.exec(location.hash)?.[1];
+          if (brought) sessionStorage.setItem('swash-key', brought);
+          document.body.classList.add('connected');
+        }
+        const narrow = matchMedia('(max-width: 699px)');
+        const stage = $('stage');
+        const make = (tag, attributes = {}, ...children) => {
+          const el = document.createElement(tag);
+          for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, value);
+          el.append(...children);
+          return el;
+        };
+        // The order items came in, which is the row's order: what arrives later joins its end.
+        let arrivals = 0;
+        const prepared = (item) =>
+          Object.assign(item, {
+            came: arrivals++,
+            notes: [],
+            whole: '',
+            moments: [],
+            sliderAsks: [],
+            videoNotes: [],
+            frame: null,
+            app: null,
+          });
+        /** The note that asks for an earlier version back; Claude does the rest. */
+        const backNote = ({ back, backWidth }) => ({
+          width: backWidth,
+          element: 'the whole page',
+          selector: 'body',
+          note: 'Go back to version ' + back + '.',
+        });
+        /** Where a copy is: beside this page on disk, or at the address the project's pages have. */
+        const copyOf = ({ copy, version }) => pagesAt + copy + '?v=' + version;
+        for (const item of items) {
+          prepared(item);
+          if (connected && item.copy) item.copy = copyOf(item);
+        }
+        // What the page last said about a press, until something newer; connected, Claude's line stands otherwise.
+        let said = '';
+        const say = (message) => {
+          said = message;
+          line();
+        };
+        function line() {
+          const waiting = items[current].makeReal;
+          const text = said || (connected ? claudeLine() : waiting ? versionWords(waiting) : '');
+          if ($('status').textContent !== text) $('status').textContent = text;
+          if (connected) $('answer').hidden = !!said || connection.news?.phase !== 'question';
+        }
+        // Still or Live, for whatever is on screen; Slow and motion shown anyway stay as chosen.
+        let live = false,
+          slow = false,
+          anyway = false;
+        // The option marked in each set, and what was last saved of it.
+        const chosen = {};
+        for (const item of items) {
+          if (item.chosen) chosen[item.set] = item.option;
+          for (const set of item.chosenAsIs ?? []) chosen[set] = 'original';
+        }
+        const savedChoice = { ...chosen };
+        // What was asked about a set and not yet saved.
+        const asks = [];
+        const sets = () => [...new Set(items.map((item) => item.set).filter(Boolean))];
+
+        // What each item showed when the person last looked, to say what has changed since.
+        const seenKey = 'swash-seen:' + location.pathname;
+        let seen = {};
+        try {
+          seen = JSON.parse(localStorage.getItem(seenKey)) || {};
+        } catch {
+          /* Without storage nothing is marked as changed. */
+        }
+        for (const item of items) {
+          item.fresh = !seen[item.key];
+          item.changed = !!seen[item.key] && seen[item.key] !== item.version;
+          if (!seen[item.key]) seen[item.key] = item.version;
+        }
+        const visited = items.some((item) => !item.fresh);
+        if (connected) for (const item of items) item.arrived = visited && item.fresh;
+        const remember = () => {
+          try {
+            localStorage.setItem(seenKey, JSON.stringify(seen));
+          } catch {
+            /* As above. */
+          }
+        };
+
+        let current = 0,
+          width = 1280,
+          comparing = false;
+        // A component is there to be tried, so it opens in Live; the switch keeps one setting for components and
+        // one for everything else.
+        const modes = { component: true, other: false };
+        const kindOf = (item) => (item.component ? 'component' : 'other');
+        // A component's script runs, sandboxed: it can't navigate this page or open windows or dialogs. It can still
+        // send this page messages, as a listed page's copy can, so what a frame says never names what it is on. Pages at
+        // one address can still reach into each other's frames, so an item's name is no proof of who wrote its note.
+        const walled = (item) =>
+          item.component || connected
+            ? { sandbox: 'allow-scripts allow-same-origin allow-forms' }
+            : {};
+        const count = (item) =>
+          item.waiting +
+          item.notes.length +
+          item.moments.length +
+          item.sliderAsks.length +
+          item.videoNotes.length +
+          (item.retimed ? 1 : 0) +
+          (item.whole ? 1 : 0) +
+          (item.makeReal ? 1 : 0) +
+          (item.back ? 1 : 0);
+        const notesWord = (n) => n + (n === 1 ? ' note' : ' notes');
+
+        // The list holds places: each page, component, deck and the brand kit, and each set of options made before a page
+        // exists. The ways to do a part of a page are not places; they are in the row of their page, which is first there.
+        /** The page a variation of a part is of: the listed page, before a component of the same id. */
+        const pageOf = (id) => items.find((item) => !item.part && item.on.page === id);
+        /** The item that stands for a place in the list: a variation's page, or the first of a set of options. */
+        function placeOf(item) {
+          if (item.part) return pageOf(item.part.page) ?? item;
+          return item.set ? items.find((other) => other.set === item.set) : item;
+        }
+        const places = () => items.filter((item) => placeOf(item) === item);
+        /** The sets a place has: its own, or those of the parts of its page that have other ways. */
+        const setsOf = (place) =>
+          place.set
+            ? [place.set]
+            : [
+                ...new Set(
+                  items.filter((way) => way.part && placeOf(way) === place).map((way) => way.set),
+                ),
+              ];
+        // The part whose row each page shows, once it has one. It outlives a reload: the page as it is has one address
+        // whichever row is showing, and what the person was asking about it is about that part.
+        const partsKey = 'swash-parts:' + location.pathname;
+        let partShown = {};
+        try {
+          partShown = JSON.parse(localStorage.getItem(partsKey)) || {};
+        } catch {
+          /* Without storage a reload opens on the first part. */
+        }
+        function showPart(place, set) {
+          partShown[place.key] = set;
+          try {
+            localStorage.setItem(partsKey, JSON.stringify(partShown));
+          } catch {
+            /* As above. */
+          }
+        }
+        /** The set whose row shows for this item, or undefined when there is nothing to choose. */
+        function setOf(item) {
+          if (item.set) return item.set;
+          const sets = setsOf(item);
+          return sets.includes(partShown[item.key]) ? partShown[item.key] : sets[0];
+        }
+        const partOf = (set) => items.find((item) => item.set === set)?.part;
+        /** A set's ways in the row's order: the page as it is first, when it is a page's, then the rest as they came. */
+        function waysOf(set) {
+          const ways = items.filter((item) => item.set === set).sort((a, b) => a.came - b.came);
+          const page = ways[0]?.part && pageOf(ways[0].part.page);
+          return page ? [page, ...ways] : ways;
+        }
+        /** The item a place opens on: the page as it is, or the first option. */
+        const firstOf = (place) => (setOf(place) ? waysOf(setOf(place))[0] : place);
+        /** What an item is in a set, as the saved file says it, and what it is called there. */
+        const optionOf = (item, set) => (item.set === set ? item.option : 'original');
+        const nameOf = (item, set) =>
+          item.set === set ? item.name : (item.firstName ?? 'A · As it is now');
+        /** The set a choice or a request in the saved file is about. */
+        const setFor = ({ set, page, element }) =>
+          set === 'part' ? 'part:' + page + ':' + element : set;
+        const isChosen = (item, set = setOf(item)) => !!set && chosen[set] === optionOf(item, set);
+        /** What a place is called. */
+        const titleOf = (place) => (place.set ? place.group : place.name);
+        const sizes = () => (narrow.matches ? 390 : width);
+
+        function thumbnail(item, frameWidth) {
+          const box = make('span', { class: 'thumb' });
+          if (item.copy) {
+            // Sandboxed, so no script runs in a preview: the pinning panel stays out of it.
+            const frame = make('iframe', {
+              sandbox: 'allow-same-origin',
+              src: item.copy,
+              loading: 'lazy',
+              tabindex: '-1',
+              'aria-hidden': 'true',
+            });
+            box.append(frame);
+            new ResizeObserver(() => {
+              if (!box.clientWidth) return;
+              const scale = box.clientWidth / frameWidth;
+              frame.style.width = frameWidth + 'px';
+              frame.style.height = box.clientHeight / scale + 'px';
+              frame.style.transform = 'scale(' + scale + ')';
+            }).observe(box);
+          }
+          return box;
+        }
+
+        // The frames that show one part alone, waiting to be told where the part is.
+        const cropped = new Map();
+        const list = $('list');
+        const headings = new Map();
+        const buttons = new Map();
+        const idOf = (place) => place.set ?? place.key;
+        /** Puts `wanted` in `parent`. What is already in place stays put, so nothing there reloads or jumps. */
+        function inPlace(parent, wanted) {
+          for (const old of [...parent.children]) if (!wanted.includes(old)) old.remove();
+          wanted.forEach((el, i) => {
+            if (parent.children[i] !== el) parent.insertBefore(el, parent.children[i] ?? null);
+          });
+        }
+        /** The list as `items` has it. */
+        function arrange() {
+          const all = places();
+          const rows = all.flatMap((place, i) => {
+            const button = placeButton(place);
+            // Choosing what comes before a page is named for its choice, so it has no heading over it.
+            if (place.set || (i > 0 && all[i - 1].group === place.group)) return [button];
+            if (!headings.has(place.group)) headings.set(place.group, make('h2', {}, place.group));
+            return [headings.get(place.group), button];
+          });
+          inPlace(list, rows);
+        }
+        function placeButton(place) {
+          const id = idOf(place);
+          if (buttons.has(id)) return buttons.get(id);
+          const button = make(
+            'button',
+            {},
+            make('span', { class: 'thumb' }),
+            make('span', { class: 'label' }),
+            make('span', { class: 'meta' }),
+            make('span', { class: 'meta' }),
+          );
+          button.onclick = () => {
+            // The page is back on screen before it is asked to scroll to a part.
+            listing(false);
+            show(items.indexOf(firstOf(places().find((other) => idOf(other) === id))));
+          };
+          buttons.set(id, button);
+          return button;
+        }
+        arrange();
+
+        /** What a row says of the items it stands for. */
+        function marks(shown, choice) {
+          const notes = shown.reduce((all, item) => all + count(item), 0);
+          return [
+            choice,
+            notes && notesWord(notes),
+            shown.some((item) => item.arrived) && 'New',
+            shown.some((item) => item.changed) && 'Changed',
+          ].filter(Boolean);
+        }
+        function drawList() {
+          for (const place of places()) {
+            const button = placeButton(place);
+            const [thumb, label, choices, said] = button.children;
+            const version = place.key + ' ' + place.version;
+            if (thumb.dataset.of !== version) {
+              const picture = thumbnail(place, 1280);
+              picture.dataset.of = version;
+              thumb.replaceWith(picture);
+            }
+            label.textContent = titleOf(place);
+            const sets = setsOf(place);
+            const ways = sets.length ? waysOf(sets[0]).length : 0;
+            choices.textContent =
+              sets.length > 1
+                ? sets.length + ' parts to choose'
+                : ways > 1
+                  ? ways + ' ways to choose from'
+                  : '';
+            const picked = sets.flatMap((set) => {
+              const way = waysOf(set).find((item) => isChosen(item, set));
+              if (!way) return [];
+              const [letter, rest] = nameOf(way, set).split(' · ');
+              return [rest ? letter : 'this'];
+            });
+            const shown = [...new Set([place, ...sets.flatMap(waysOf)])];
+            // With several parts the letters would not say which part each is for.
+            const choice =
+              picked.length &&
+              (sets.length > 1
+                ? picked.length + ' of ' + sets.length + ' chosen'
+                : '✓ Going with ' + picked[0]);
+            const parts = [
+              ...(place.mockup ? ['Mockup'] : []),
+              ...marks(shown, choice),
+              ...(place.reason ? ['Could not be read'] : []),
+            ].flatMap((part, i) => [...(i ? [' · '] : []), make('span', {}, part)]);
+            said.replaceChildren(...(parts.length ? [make('b', {}, ...parts)] : []));
+            button.toggleAttribute('data-chosen', picked.length > 0);
+          }
+        }
+
+        const tabs = $('tabs');
+        /** A way's tab in the row, made once, so it keeps the focus and the row keeps its place. */
+        function tabFor(item, set) {
+          if (!item.tab) {
+            item.tab = make('button', { role: 'tab', 'aria-controls': 'stage' });
+            item.tab.onclick = () => show(items.indexOf(item));
+          }
+          const said = marks([item], isChosen(item, set) && '✓ Chosen').join(' · ');
+          const words = nameOf(item, set) + '\n' + said;
+          if (item.tab.dataset.words !== words) {
+            item.tab.dataset.words = words;
+            item.tab.replaceChildren(nameOf(item, set), ...(said ? [make('b', {}, said)] : []));
+          }
+          const open = item === items[current];
+          item.tab.setAttribute('aria-selected', String(open));
+          item.tab.tabIndex = open ? 0 : -1;
+          item.tab.toggleAttribute('data-chosen', isChosen(item, set));
+          return item.tab;
+        }
+        /** The ways to do the open place, above it. */
+        let inSight = null;
+        function drawRow() {
+          const item = items[current];
+          const set = setOf(item);
+          $('ways').hidden = !set;
+          if (!set) {
+            inSight = null;
+            return;
+          }
+          const place = placeOf(item);
+          showPart(place, set);
+          const sets = setsOf(place);
+          const nameOfPart = (one) => items.find((other) => other.set === one)?.partName;
+          const part = nameOfPart(set);
+          $('parts').hidden = sets.length < 2;
+          const options = sets.map((one) => make('option', { value: one }, nameOfPart(one) ?? one));
+          const read = options.map((option) => option.value + option.textContent).join('\n');
+          if ($('parts').dataset.read !== read) {
+            $('parts').dataset.read = read;
+            $('parts').replaceChildren(...options);
+          }
+          $('parts').value = set;
+          $('part-name').hidden = sets.length > 1 || !part;
+          $('part-name').textContent = part ?? '';
+          const ways = waysOf(set);
+          $('ways-count').textContent = ways.length + (ways.length === 1 ? ' way' : ' ways');
+          tabs.setAttribute('aria-label', part ? 'Ways to do ' + part : titleOf(place));
+          inPlace(
+            tabs,
+            ways.map((way) => tabFor(way, set)),
+          );
+          // Only when another way or part is opened, or the open tab grows a mark, so the row otherwise stays where the
+          // person has scrolled it.
+          const opened = set + ' ' + item.key + ' ' + item.tab?.textContent;
+          if (inSight !== opened) {
+            inSight = opened;
+            item.tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+          fadeRow();
+        }
+        /** Says on which sides the row goes on. */
+        function fadeRow() {
+          tabs.classList.toggle('more-before', tabs.scrollLeft > 1);
+          tabs.classList.toggle(
+            'more-after',
+            tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 1,
+          );
+        }
+        tabs.addEventListener('scroll', fadeRow);
+        new ResizeObserver(() => {
+          items[current]?.tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          fadeRow();
+        }).observe(tabs);
+        $('parts').onchange = () => {
+          const page = placeOf(items[current]);
+          showPart(page, $('parts').value);
+          show(items.indexOf(page), true);
+        };
+
+        function update() {
+          drawList();
+          drawRow();
+          const item = items[current];
+          $('go').setAttribute('aria-pressed', String(isChosen(item)));
+          $('go').textContent = isChosen(item) ? '✓ Going with this one' : 'Go with this one';
+          $('whole').textContent = item.whole ? '✓ Note on all of it' : 'Note on all of it';
+          const { notes, choices } = unsaved();
+          const requests = notes.filter((note) => note.request).length + asks.length;
+          const written = notes.length + asks.length;
+          const timed = timings().length;
+          $('save').disabled = !written && !choices.length && !timed;
+          drawFilm();
+          drawHistory();
+          drawReal();
+          if (connected) {
+            showUnsent();
+            showFresh();
+            return keep();
+          }
+          $('save').textContent = written
+            ? (requests === written ? 'Save request' + (written === 1 ? '' : 's') : 'Save notes') +
+              (requests === written && written === 1 ? '' : ' (' + written + ')')
+            : choices.length
+              ? 'Save choice'
+              : timed
+                ? 'Save timing'
+                : 'Save notes';
+        }
+
+        /** What would be saved now. */
+        function unsaved() {
+          const notes = items.flatMap((item) => [
+            ...item.notes.map((note) => ({ ...note, ...item.on })),
+            ...item.moments.map((moment) => ({ ...moment, ...item.on })),
+            ...item.videoNotes.map((note) => ({ ...item.on, ...note })),
+            ...item.sliderAsks.map((ask) => ({ ...ask, ...item.on })),
+            ...(item.whole ? [{ ...item.on, width: item.wholeWidth, note: item.whole }] : []),
+            ...(item.makeReal ? [{ ...item.makeReal, ...item.on }] : []),
+            ...(item.back ? [{ ...item.on, ...backNote(item) }] : []),
+          ]);
+          const choices = sets()
+            .filter((set) => (chosen[set] ?? null) !== (savedChoice[set] ?? null))
+            .map((set) => ({ ...named(set), option: chosen[set] ?? null }));
+          return { notes, choices };
+        }
+
+        /** A set as the saved file names it. */
+        function named(set) {
+          const part = partOf(set);
+          return part ? { set: 'part', ...part } : { set };
+        }
+
+        function fit() {
+          const item = items[current];
+          const room = stage.clientWidth,
+            tall = stage.clientHeight;
+          // A video's page fits its own frames to the room, so its toolbar keeps its size.
+          if (item.plan && item.frame)
+            Object.assign(item.frame.style, {
+              width: room + 'px',
+              height: tall + 'px',
+              left: '0px',
+              transform: 'none',
+            });
+          if (item.plan) return;
+          const wide = narrow.matches ? room : width;
+          const scale = Math.min(1, (room - (narrow.matches ? 0 : 24)) / wide);
+          for (const frame of [item.frame, item.app])
+            if (frame)
+              Object.assign(frame.style, {
+                width: wide + 'px',
+                height: tall / scale + 'px',
+                left: Math.max(0, (room - wide * scale) / 2) + 'px',
+                transform: 'scale(' + scale + ')',
+              });
+        }
+
+        /** Tells the frame on screen how to show itself. A running app's still copy is never made to look live. */
+        function send(item) {
+          item.frame?.contentWindow?.postMessage(
+            { swashView: { live: live && !item.url, slow, anyway } },
+            '*',
+          );
+        }
+
+        const answers = async (url) => {
+          try {
+            await fetch(url, {
+              mode: 'no-cors',
+              cache: 'no-store',
+              signal: AbortSignal.timeout(5000),
+            });
+            return true;
+          } catch {
+            return false;
+          }
+        };
+        /**
+         * In Live, a page from a running app is that app, in a frame that cannot reach this page or steer it away.
+         * Its address is a local one: design/swash.json accepts no other.
+         */
+        async function running(item) {
+          item.running = undefined;
+          run();
+          const running = await answers(item.url);
+          item.running = running;
+          if (!running || item.refuses) {
+            item.app?.remove();
+            item.app = null;
+          } else if (!item.app) {
+            item.app = make('iframe', {
+              class: 'app',
+              sandbox: 'allow-scripts allow-same-origin allow-forms allow-modals',
+              referrerpolicy: 'no-referrer',
+              src: item.url,
+              title: item.name + ', running',
+            });
+            item.opened = Date.now();
+            stage.append(item.app);
+          }
+          run();
+        }
+
+        /** Shows the frame the mode calls for, and everything beside it that depends on it. */
+        function run() {
+          const item = items[current];
+          const app = live && !!item.app;
+          for (const other of items) {
+            const here = other === item;
+            if (other.frame) other.frame.style.visibility = here && !app ? 'visible' : 'hidden';
+            if (other.app) other.app.style.visibility = here && app ? 'visible' : 'hidden';
+          }
+          $('unread').hidden = !(item.reason || (item.plan && !item.copy)) || app;
+          film();
+          fit();
+          head();
+          tools();
+        }
+
+        function tools() {
+          const item = items[current];
+          $('mode').hidden = comparing || tiles.size > 0 || !!item.plan || !(item.copy || item.url);
+          $('widths').style.visibility = item.plan ? 'hidden' : '';
+          for (const button of $('mode').children)
+            button.setAttribute('aria-pressed', String((button.dataset.mode === 'live') === live));
+          const app = !!item.url && !!item.app;
+          const motion = (!item.url && item.motion) || {};
+          $('live-tools').hidden =
+            !live || comparing || !(app || motion.deck || motion.slow || motion.replay);
+          $('deck-tools').hidden = !motion.deck;
+          if (motion.deck) {
+            const at = 'Slide ' + motion.deck.at + ' of ' + motion.deck.of;
+            if ($('position').textContent !== at) $('announce').textContent = at;
+            $('position').textContent = at;
+          }
+          $('replay').hidden = !motion.replay;
+          $('slow').hidden = !motion.slow;
+          $('slow').setAttribute('aria-pressed', String(slow));
+          $('moment').hidden = !(app || motion.slow || motion.replay);
+          $('calm').hidden = !live || comparing || !motion.calm;
+          $('seen').hidden = comparing || !item.moments.length;
+          $('seen').textContent = 'Notes from Live (' + item.moments.length + ')';
+          showSliders();
+        }
+
+        /** The notes on a moment that no pin on the page stands for, each with a way to take it back. */
+        function seenList() {
+          const item = items[current];
+          $('seen-kept').replaceChildren(
+            ...item.moments.map((entry) => {
+              const back = make(
+                'button',
+                { type: 'button', class: 'outlined', 'aria-label': 'Take back' },
+                'Take back',
+              );
+              back.onclick = () => {
+                item.moments.splice(item.moments.indexOf(entry), 1);
+                say('');
+                seenList();
+                tools();
+                update();
+              };
+              return make('li', {}, make('span', {}, entry.note), back);
+            }),
+          );
+        }
+
+        /** What Live says about the item, under the switch. */
+        function liveHint(item) {
+          if (item.url) {
+            const where = new URL(item.url).host;
+            const tab = () =>
+              make(
+                'a',
+                { href: item.url, target: '_blank', rel: 'noopener' },
+                'Open it in its own tab',
+              );
+            if (item.running === undefined) return ['Looking for the app at ' + where + '…'];
+            if (!item.running) {
+              const again = make('button', {}, 'Try again');
+              again.onclick = () => running(item);
+              return [
+                "The app isn't running at " +
+                  where +
+                  (item.copy ? ', so this is the still copy. ' : '. ') +
+                  'Start it, then ',
+                again,
+              ];
+            }
+            if (item.refuses)
+              return [
+                "This app doesn't allow itself inside another page, so it can't be shown here. ",
+                tab(),
+                '.',
+              ];
+            return ['This is the app running at ' + where + '. If it stays blank: ', tab(), '.'];
+          }
+          if (item.component) return ['Click and type: it works. Switch to Still to leave a note.'];
+          if (item.motion?.deck)
+            return ['Press Next or click the slide. Switch to Still to mark a slide up.'];
+          return ['Hover, press and type as you would. Switch to Still to leave a note.'];
+        }
+
+        // A listed page's history: its rounds, newest first, or two of them side by side.
+        let looking = false,
+          paired = false,
+          historyWidth = 1280,
+          drawn = '';
+        const ticked = new Set();
+        const when = (at) =>
+          new Date(at).toLocaleString(undefined, {
+            day: 'numeric',
+            month: 'short',
+            hour: 'numeric',
+            minute: '2-digit',
+          });
+
+        /** Marks the width that is on screen: History's pictures' while it is open. */
+        function pressWidth(shown) {
+          for (const button of $('widths').children)
+            button.setAttribute('aria-pressed', String(Number(button.dataset.width) === shown));
+        }
+
+        function openHistory(open) {
+          looking = open;
+          paired = false;
+          ticked.clear();
+          historyWidth = sizes();
+          drawHistory();
+        }
+
+        function picture(item, round) {
+          const address = round.pictures[historyWidth];
+          const size = 'round-picture' + (historyWidth === 390 ? ' phone' : '');
+          if (!address) return make('p', { class: size }, 'No picture was taken.');
+          return make('iframe', {
+            class: size,
+            sandbox: 'allow-same-origin',
+            src: connected ? pagesAt + address + '?v=' + round.id : address,
+            title: 'Version ' + round.n,
+            ...(paired ? {} : { scrolling: 'no', tabindex: '-1' }),
+          });
+        }
+
+        /** A round's name, date and what the person said on it. */
+        function about(item, round) {
+          const newest = round === item.history.at(-1);
+          const facts = [
+            when(round.at),
+            newest ? 'as it is now' : '',
+            round.from ? 'brought back version ' + round.from : '',
+          ];
+          const said = round.notes.map(({ words, change }) =>
+            make('li', {}, words, ...(change ? [make('span', {}, 'What changed: ' + change)] : [])),
+          );
+          return [
+            make('h3', {}, 'Version ' + round.n),
+            make('p', { class: 'meta' }, facts.filter(Boolean).join(' · ')),
+            ...(said.length
+              ? [
+                  make('p', {}, newest ? 'You have said since:' : 'You then said:'),
+                  make('ul', { class: 'said' }, ...said),
+                ]
+              : []),
+          ];
+        }
+
+        function version(item, round) {
+          const box = make('input', { type: 'checkbox' });
+          box.checked = ticked.has(round.n);
+          box.onchange = () => {
+            if (box.checked) ticked.add(round.n);
+            else ticked.delete(round.n);
+            // Two at a time: ticking a third lets go of the first.
+            if (ticked.size > 2) ticked.delete(ticked.values().next().value);
+            drawHistory();
+          };
+          const actions = [make('label', {}, box, 'Compare')];
+          if (round !== item.history.at(-1)) {
+            const asked = item.back === round.n;
+            const back = make(
+              'button',
+              { class: 'outlined', 'aria-pressed': String(asked) },
+              asked ? '✓ Asking to go back to this' : 'Go back to this',
+            );
+            back.onclick = () => {
+              item.back = asked ? undefined : round.n;
+              item.backWidth = historyWidth;
+              say(
+                asked || connected
+                  ? ''
+                  : 'Added. Press Save notes, then tell Claude. Nothing is lost by going back.',
+              );
+              update();
+            };
+            actions.push(back);
+          }
+          return make(
+            'li',
+            { 'data-version': String(round.n) },
+            picture(item, round),
+            make(
+              'div',
+              { class: 'round-about' },
+              ...about(item, round),
+              make('div', { class: 'round-actions' }, ...actions),
+            ),
+          );
+        }
+
+        function drawHistory() {
+          const item = items[current];
+          const rounds = item.history || [];
+          const offered = rounds.length > 1 && !comparing;
+          $('earlier').hidden = !offered;
+          looking = looking && offered;
+          $('history').hidden = !looking;
+          document.body.classList.toggle('looking', looking);
+          pressWidth(looking ? historyWidth : width);
+          if (!looking) {
+            drawn = '';
+            return;
+          }
+          // Only drawn again when it would differ, so a picture being read doesn't jump.
+          const state = JSON.stringify([
+            item.key,
+            rounds,
+            paired,
+            historyWidth,
+            [...ticked],
+            item.back,
+          ]);
+          if (state === drawn) return;
+          drawn = state;
+          const two = rounds.filter((round) => ticked.has(round.n));
+          $('side-by-side').textContent = paired
+            ? 'Back to the list'
+            : two.length === 2
+              ? 'Show side by side'
+              : 'Tick two to compare';
+          $('side-by-side').disabled = !paired && two.length !== 2;
+          $('versions').hidden = paired;
+          $('pair').hidden = !paired;
+          $('pair').classList.toggle('phone', historyWidth === 390);
+          const top = $('versions').scrollTop;
+          $('versions').replaceChildren(
+            ...(paired ? [] : [...rounds].reverse().map((round) => version(item, round))),
+          );
+          $('versions').scrollTop = top;
+          $('pair').replaceChildren(
+            ...(paired
+              ? two.map((round) =>
+                  make(
+                    'figure',
+                    {},
+                    make('figcaption', { class: 'round-about' }, ...about(item, round)),
+                    picture(item, round),
+                  ),
+                )
+              : []),
+          );
+        }
+
+        /** Puts an item on screen. `seek` brings the part its row is about into view. */
+        function show(i, seek) {
+          const from = items[current];
+          looking = false;
+          current = (i + items.length) % items.length;
+          const item = items[current];
+          stop();
+          live = !item.plan && modes[kindOf(item)];
+          comparing = false;
+          sideBySide(false);
+          if (connected) {
+            freshen(item);
+            // What was settled while the person was on it goes once they leave it.
+            if (from !== item && from?.gone && !count({ ...from, waiting: 0 }) && !from.draft) {
+              from.frame?.remove();
+              from.app?.remove();
+              items.splice(items.indexOf(from), 1);
+              current = items.indexOf(item);
+              arrange();
+            }
+          }
+          if (item.copy && !item.frame) {
+            item.frame = make('iframe', {
+              ...walled(item),
+              src: item.copy + '#framed',
+              title: item.name,
+              'data-key': item.key,
+            });
+            if (connected) item.restoring = true;
+            stage.append(item.frame);
+          }
+          const place = placeOf(item);
+          const set = setOf(item);
+          // The ways of one row are flipped through in place: the next one opens where this one was.
+          if (set) {
+            showPart(place, set);
+            const part = partOf(set);
+            const sameRow =
+              from && from !== item && placeOf(from) === place && (!from.set || from.set === set);
+            item.goTo =
+              part && (seek || (!sameRow && item.scroll === undefined))
+                ? { swashFind: part.element }
+                : sameRow
+                  ? { swashScrollTo: from.scroll || 0 }
+                  : connected
+                    ? { swashScrollTo: item.scroll || 0 }
+                    : null;
+            if (item.goTo) item.frame?.contentWindow?.postMessage(item.goTo, '*');
+          } else if (connected) item.goTo = { swashScrollTo: item.scroll || 0 };
+          for (const [id, button] of buttons)
+            if (id === idOf(place)) button.setAttribute('aria-current', 'page');
+            else button.removeAttribute('aria-current');
+          buttons.get(idOf(place)).scrollIntoView({ block: 'nearest' });
+          const among = set ? waysOf(set) : places();
+          $('announce').textContent =
+            titleOf(place) +
+            (set ? ', ' + nameOf(item, set) : '') +
+            ', ' +
+            (among.indexOf(item) + 1) +
+            ' of ' +
+            among.length;
+          $('unread').hidden = !item.reason;
+          $('unread').textContent = item.reason
+            ? "This page couldn't be read. " +
+              item.reason +
+              ' Once it opens, ask Claude to update this review page.'
+            : item.plan && !item.copy
+              ? 'This is the outline: no frames are drawn yet. Change it here, or say what to change, before they are.'
+              : '';
+          send(item);
+          run();
+          if (live && item.url) running(item);
+          compare();
+          seen[item.key] = item.version;
+          item.changed = false;
+          remember();
+          history.replaceState(null, '', '#' + encodeURIComponent(item.key));
+          update();
+          fit();
+        }
+
+        function mode(wanted) {
+          if (wanted === live) return;
+          const item = items[current];
+          live = modes[kindOf(item)] = wanted;
+          send(item);
+          run();
+          if (live && item.url) running(item);
+        }
+
+        /** The arrows move through the ways of a place that has some, and through the places otherwise. */
+        function step(by) {
+          const item = items[current];
+          const set = setOf(item);
+          const ways = set ? waysOf(set) : [];
+          const list = ways.length > 1 ? ways : places();
+          const at = list.indexOf(ways.length > 1 ? item : placeOf(item));
+          const to = list[(at + by + list.length) % list.length];
+          show(items.indexOf(ways.length > 1 ? to : firstOf(to)));
+        }
+
+        /** The heading, the choosing controls and the hint, for one item or for its set side by side. */
+        function head() {
+          const item = items[current];
+          const set = setOf(item);
+          $('name').textContent = $('menu').textContent = titleOf(placeOf(item));
+          const remarks = [
+            item.mockup && 'a mockup, not in your project yet',
+            item.gone && 'settled, so it is leaving the list',
+            item.changed && 'changed since you last looked',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          $('where').textContent = comparing
+            ? ''
+            : remarks.charAt(0).toUpperCase() + remarks.slice(1);
+          $('all').hidden = !set;
+          $('else').hidden = !set;
+          // Side by side, each option has these below it.
+          for (const id of ['whole', 'go']) $(id).hidden = !set || comparing;
+          const press = narrow.matches ? 'Tap' : 'Click';
+          // Only how to leave a note or choose, with nothing to report about this item.
+          $('hint').classList.toggle(
+            'plain',
+            !tiles.size && !live && !comparing && !item.reason && !item.drawn && !item.moves,
+          );
+          if (tiles.size) {
+            $('hint').textContent = 'Move a slider, or take one of these with “Use this”.';
+            return;
+          }
+          if (live && !comparing) return $('hint').replaceChildren(...liveHint(item));
+          if (item.plan)
+            return $('hint').replaceChildren(
+              item.copy ? press + ' anything on a frame to leave a note.' : '',
+            );
+          $('hint').textContent = item.reason
+            ? ''
+            : comparing
+              ? 'Open one to leave notes on its parts, or say which one to go with.'
+              : (item.drawn
+                  ? "This is a copy of how the page looked, so its buttons and links don't work here. Switch to Live to use the app. "
+                  : '') +
+                (item.moves ? 'Also changed: ' + item.moves + ' ' : '') +
+                press +
+                ' anything on the page to leave a note.' +
+                (item.component && !item.part ? ' Switch to Live to try it.' : '') +
+                (set && !partOf(set)
+                  ? ' If one option is the one, say so with “Go with this one”.'
+                  : '');
+        }
+
+        function compare() {
+          $('compare').hidden = !comparing;
+          $('all').setAttribute('aria-pressed', String(comparing));
+          $('all').textContent = comparing ? 'Back to one' : 'Compare all';
+          if (!comparing) return $('compare').replaceChildren();
+          const set = setOf(items[current]);
+          const part = partOf(set);
+          // On a phone there is no width to pick: the options are shown as a phone shows them.
+          const as = sizes();
+          $('compare').classList.toggle('parts', !!part);
+          for (const frame of cropped.keys()) if (!frame.isConnected) cropped.delete(frame);
+          $('compare').replaceChildren(
+            ...waysOf(set).map((item) => {
+              const picture = make('button', {
+                'aria-label': 'Open ' + nameOf(item, set),
+                class: 'thumb',
+              });
+              if (part) partOnly(picture, item, as, part.element);
+              else {
+                const shown = thumbnail(item, as);
+                picture.append(...shown.childNodes);
+                new ResizeObserver(() => {
+                  const frame = picture.firstChild;
+                  if (!frame || !picture.clientWidth) return;
+                  const scale = picture.clientWidth / as;
+                  frame.style.width = as + 'px';
+                  frame.style.height = picture.clientHeight / scale + 'px';
+                  frame.style.transform = 'scale(' + scale + ')';
+                }).observe(picture);
+              }
+              picture.onclick = () => show(items.indexOf(item));
+              const mark = make(
+                'button',
+                { class: 'outlined', 'aria-pressed': String(isChosen(item, set)) },
+                isChosen(item, set) ? '✓ Going with this one' : 'Go with this one',
+              );
+              mark.onclick = () => {
+                choose(item, set);
+                compare();
+              };
+              const note = make(
+                'button',
+                { class: 'outlined' },
+                item.whole ? '✓ Note on all of it' : 'Note on all of it',
+              );
+              note.onclick = () => noteOnWhole(item);
+              return make(
+                'figure',
+                {},
+                picture,
+                make('figcaption', {}, make('strong', {}, nameOf(item, set)), note, mark),
+              );
+            }),
+          );
+        }
+
+        /** A picture of just the part: the page at its full width, moved and cut so only the part shows. */
+        function partOnly(picture, item, as, element) {
+          const frame = make('iframe', {
+            ...walled(item),
+            src: item.copy + '#part=' + encodeURIComponent(element),
+            tabindex: '-1',
+            'aria-hidden': 'true',
+            title: item.name,
+          });
+          picture.classList.add('part');
+          picture.append(frame);
+          frame.style.width = as + 'px';
+          frame.style.height = '800px';
+          let rect;
+          const cut = () => {
+            if (!rect || !picture.clientWidth) return;
+            const edge = 6;
+            // A part taller than the frame needs a taller frame, which then says where the part is again.
+            const needed = Math.ceil(rect.top + rect.height + edge);
+            const height = Math.max(800, needed);
+            frame.style.height = height + 'px';
+            const figure = picture.closest('figure');
+            // A part as wide as the page is unreadable in a column, so it gets the whole row.
+            if (figure) figure.style.gridColumn = rect.width > 640 ? '1 / -1' : '';
+            const scale = Math.min(1, picture.clientWidth / (rect.width + edge * 2));
+            // Side by side, each is as tall as its part.
+            picture.style.height = Math.ceil((rect.height + edge * 2) * scale) + 'px';
+            const spare = (picture.clientWidth - (rect.width + edge * 2) * scale) / 2;
+            // Only the part shows, whatever else of the page the frame holds.
+            frame.style.clipPath =
+              'inset(' +
+              [
+                rect.top - edge,
+                as - rect.left - rect.width - edge,
+                height - rect.top - rect.height - edge,
+                rect.left - edge,
+              ]
+                .map((side) => Math.max(0, side) + 'px')
+                .join(' ') +
+              ')';
+            frame.style.transform =
+              'translate(' +
+              (spare - (rect.left - edge) * scale) +
+              'px,' +
+              -(rect.top - edge) * scale +
+              'px) scale(' +
+              scale +
+              ')';
+          };
+          new ResizeObserver(cut).observe(picture);
+          cropped.set(frame, (found) => {
+            rect = found;
+            cut();
+          });
+        }
+
+        function choose(item, set = setOf(item)) {
+          chosen[set] = isChosen(item, set) ? null : optionOf(item, set);
+          say('');
+          update();
+        }
+
+        function listing(open) {
+          document.body.classList.toggle('listing', open);
+          $('menu').setAttribute('aria-expanded', String(open));
+          if (!open) fit();
+        }
+
+        $('menu').onclick = () => listing(!document.body.classList.contains('listing'));
+        $('earlier').onclick = () => openHistory(true);
+        $('close-history').onclick = () => {
+          openHistory(false);
+          fit();
+        };
+        $('side-by-side').onclick = () => {
+          paired = !paired;
+          drawHistory();
+        };
+        $('go').onclick = () => choose(items[current]);
+        $('all').onclick = () => {
+          comparing = !comparing;
+          head();
+          tools();
+          compare();
+        };
+        let noting = null,
+          moment = '',
+          on = null;
+        const ASK_WHOLE = $('whole-box').querySelector('label').textContent;
+        /** A note on all of an item, or, from Live, on a moment of it that no part can be pointed at for. */
+        function noteOnWhole(item, seen = '', about = null) {
+          noting = item;
+          moment = seen;
+          // On a video: the frame or the move the note is about.
+          on = about;
+          $('whole-box').querySelector('label').textContent = seen
+            ? 'What did you see? This note is about the whole of it, not one part.'
+            : about
+              ? about.ask
+              : ASK_WHOLE;
+          $('whole-text').value = seen
+            ? ''
+            : about
+              ? (keptNote(item, about)?.note ?? '')
+              : item.whole;
+          $('whole-box').returnValue = 'cancel';
+          $('whole-box').showModal();
+          $('whole-text').focus();
+        }
+        $('whole').onclick = () => noteOnWhole(items[current]);
+        const tell = (message) => items[current].frame?.contentWindow.postMessage(message, '*');
+        for (const button of $('mode').children)
+          button.onclick = () => mode(button.dataset.mode === 'live');
+        $('back').onclick = () => tell({ swashStep: -1 });
+        $('forward').onclick = () => tell({ swashStep: 1 });
+        $('replay').onclick = () => tell({ swashReplay: true });
+        $('slow').onclick = () => {
+          slow = !slow;
+          send(items[current]);
+          tools();
+        };
+        $('anyway').onclick = () => {
+          anyway = true;
+          send(items[current]);
+        };
+        $('seen').onclick = () => {
+          seenList();
+          $('seen-box').showModal();
+        };
+        $('moment').onclick = () => {
+          const item = items[current];
+          if (!item.url) return tell({ swashMoment: true });
+          // The app is walled off, so the moment is how long it had been on screen.
+          const after = Math.round((Date.now() - item.opened) / 1000);
+          noteOnWhole(item, 'Seen in Live, in the running app, ' + after + ' s after it opened');
+        };
+        // As on a page's own note box.
+        $('whole-text').addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || !e.target.value.trim()) return;
+          e.preventDefault();
+          $('whole-box').close('keep');
+        });
+        $('whole-box').addEventListener('close', () => {
+          if ($('whole-box').returnValue !== 'keep') return;
+          const words = $('whole-text').value.trim();
+          const wide = narrow.matches ? innerWidth : width;
+          if (on) keepNote(noting, on, words, wide);
+          else if (!moment) Object.assign(noting, { whole: words, wholeWidth: wide });
+          else if (words)
+            noting.moments.push(withPlaces(noting, { width: wide, note: moment + '. ' + words }));
+          tools();
+          say('');
+          update();
+          compare();
+        });
+        for (const button of $('widths').children)
+          button.onclick = () => {
+            width = historyWidth = Number(button.dataset.width);
+            pressWidth(width);
+            compare();
+            fit();
+            drawHistory();
+          };
+
+        const ASKS = {
+          together: ['Put these together', 'What should come from each?'],
+          'more-like': ['More like this one', 'What do you like about it? (optional)'],
+          change: ['Change one thing', 'What one thing should change?'],
+          'start-over': ['Start over', 'What did these miss?'],
+        };
+        let asking = null;
+        /** The first step offers the four; the second takes the words. */
+        function askStep(kind) {
+          asking = kind;
+          const item = items[current];
+          $('ask-title').textContent = kind ? ASKS[kind][0] : 'What would you like instead?';
+          $('ask-kinds').hidden = !!kind;
+          $('ask-kept').hidden = !!kind;
+          kept();
+          for (const id of ['ask-label', 'ask-text', 'ask-keep']) $(id).hidden = !kind;
+          $('ask-which').hidden = kind !== 'together';
+          if (!kind) return;
+          $('ask-label').textContent = ASKS[kind][1];
+          const set = setOf(item);
+          $('ask-which').replaceChildren(
+            $('ask-which').firstElementChild,
+            ...waysOf(set).map((other) => {
+              const box = make('input', { type: 'checkbox', value: optionOf(other, set) });
+              box.checked = other === item;
+              box.onchange = ready;
+              return make('label', {}, box, ' ' + nameOf(other, set));
+            }),
+          );
+          ready();
+          $('ask-text').focus();
+        }
+        /** What was asked about this set and not yet saved, each with a way to take it back. */
+        function kept() {
+          const set = JSON.stringify(named(setOf(items[current])));
+          $('ask-kept').replaceChildren(
+            ...asks
+              .filter(({ ask, options, note, ...about }) => JSON.stringify(about) === set)
+              .map((entry) => {
+                const title = ASKS[entry.ask][0];
+                const back = make(
+                  'button',
+                  { type: 'button', class: 'outlined', 'aria-label': 'Take back: ' + title },
+                  'Take back',
+                );
+                back.onclick = () => {
+                  asks.splice(asks.indexOf(entry), 1);
+                  say('');
+                  kept();
+                  update();
+                };
+                const words = entry.note ? title + ': ' + entry.note : title;
+                return make('li', {}, make('span', {}, words), back);
+              }),
+          );
+        }
+        const picked = () =>
+          Array.from($('ask-which').querySelectorAll('input:checked'), (box) => box.value);
+        function ready() {
+          $('ask-keep').disabled =
+            (asking !== 'more-like' && !$('ask-text').value.trim()) ||
+            (asking === 'together' && picked().length < 2);
+        }
+        $('else').onclick = () => {
+          $('ask-text').value = '';
+          askStep(null);
+          $('ask-box').returnValue = 'cancel';
+          $('ask-box').showModal();
+        };
+        for (const button of $('ask-box').querySelectorAll('[data-ask]'))
+          button.onclick = () => askStep(button.dataset.ask);
+        $('ask-text').oninput = ready;
+        $('ask-box').addEventListener('close', () => {
+          if ($('ask-box').returnValue !== 'keep') return;
+          const item = items[current];
+          const set = setOf(item);
+          asks.push({
+            ...named(set),
+            ask: asking,
+            options:
+              asking === 'together'
+                ? picked()
+                : asking === 'start-over'
+                  ? []
+                  : [optionOf(item, set)],
+            note: $('ask-text').value.trim(),
+          });
+          if (!connected) say('Kept. Press Save when you are ready.');
+          update();
+        });
+
+        /** The page an arrow key pressed inside it has just left, and when. */
+        let leftBy = { item: null, at: 0 };
+        function arrow(key) {
+          // A deck that is playing takes the arrows: they turn its slides.
+          if (live && !comparing && items[current].motion?.deck)
+            return tell({ swashStep: key === 'ArrowRight' ? 1 : -1 });
+          step(key === 'ArrowRight' ? 1 : -1);
+          // Focus leaves the page just left, so the next key press arrives here.
+          window.focus();
+          stage.focus();
+        }
+        document.addEventListener('keydown', (e) => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+          if (document.querySelector('dialog[open]') || looking) return;
+          if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target === $('parts')) return;
+          e.preventDefault();
+          const inRow = e.target.role === 'tab';
+          arrow(e.key);
+          // The focus goes with the open way, as in any row of tabs.
+          if (inRow && !$('ways').hidden) items[current].tab.focus();
+        });
+        /**
+         * Whether an arrow key was really pressed inside this item's frame. Any script there can say so; only a press
+         * makes the browser count the person as active here, and only the frame with the focus gets their keys. A second
+         * quick press can still come from the frame the first one left.
+         */
+        function pressedIn(item, key) {
+          const here = item === items[current] && document.activeElement === item.frame;
+          const quick = item === leftBy.item && Date.now() - leftBy.at < 300;
+          return (
+            ['ArrowLeft', 'ArrowRight'].includes(key) &&
+            navigator.userActivation.isActive &&
+            (here || quick) &&
+            !document.querySelector('dialog[open]')
+          );
+        }
+        addEventListener('message', (e) => {
+          const tile = [...tiles].find(([frame]) => frame.contentWindow === e.source);
+          if (tile) {
+            const [frame, at] = tile;
+            const item = items[current];
+            if (e.data?.swashReady) tellSliders(frame, item, at ?? playOf(item).at);
+            return;
+          }
+          if (e.data?.swashRect) {
+            for (const [frame, place] of cropped)
+              if (frame.contentWindow === e.source) place(e.data.swashRect);
+            return;
+          }
+          const item = items.find((other) => other.frame && other.frame.contentWindow === e.source);
+          if (!item || !e.data) return;
+          if (e.data.swashScroll !== undefined) {
+            item.scroll = e.data.swashScroll;
+            if (connected) keep();
+          } else if (e.data.swashReady) {
+            if (item.goTo) item.frame.contentWindow.postMessage(item.goTo, '*');
+            if (item === items[current]) send(item);
+            if (item.plan) tellStill(item);
+            if (item.sliders) tellSliders(item.frame, item, playOf(item).at);
+            if (connected) giveBack(item);
+          } else if (e.data.swashMotion) {
+            item.motion = e.data.swashMotion;
+            if (item === items[current]) {
+              head();
+              tools();
+            }
+          } else if (e.data.swashWhole) {
+            // Any page's script can say this, so it never takes over a box the person has open.
+            if (item === items[current] && !document.querySelector('dialog[open]'))
+              noteOnWhole(item, connected ? visible(String(e.data.swashWhole)) : e.data.swashWhole);
+          } else if (e.data.swashSlidersFor) {
+            slidersPicked(item, e.data.swashSlidersFor);
+          } else if (connected && e.data.swashDraft !== undefined) {
+            if (item.restoring) return;
+            item.draft = e.data.swashDraft;
+            keep();
+          } else if (Array.isArray(e.data.swashNotes)) {
+            if (item.restoring && !e.data.swashNotes.length) return;
+            item.restoring = false;
+            item.notes = placedNotes(
+              item,
+              connected ? heardNotes(e.data.swashNotes) : e.data.swashNotes,
+            );
+            if (item.notes.length) say('');
+            update();
+          } else if (pressedIn(item, e.data.swashKey)) {
+            leftBy = { item, at: Date.now() };
+            arrow(e.data.swashKey);
+          }
+        });
+        addEventListener('beforeunload', (e) => {
+          // Connected, a reload brings it all back.
+          if (connected) return;
+          const { notes, choices } = unsaved();
+          if (notes.length || choices.length || asks.length) e.preventDefault();
+        });
+
+        $('save').onclick = async () => {
+          if (connected) return pressSend();
+          const { notes, choices } = unsaved();
+          const { saved, stamp } = swashNow();
+          const requests = notes.filter((note) => note.request).length + asks.length;
+          const said = notes.length + asks.length - requests;
+          const what = [
+            requests ? requests + (requests === 1 ? ' request' : ' requests') : '',
+            said ? notesWord(said) : '',
+            choices.length ? 'your choice' : '',
+          ]
+            .filter(Boolean)
+            .join(' and ');
+          const timing = timings();
+          const gone = await swashSave({
+            filename: 'notes-' + stamp + '.json',
+            content:
+              JSON.stringify(
+                {
+                  saved,
+                  choices,
+                  notes,
+                  ...(asks.length ? { asks } : {}),
+                  ...(timing.length ? { timing } : {}),
+                },
+                null,
+                2,
+              ) + '\n',
+            what: [what, timing.length ? 'your timing' : ''].filter(Boolean).join(' and '),
+            depth: 2,
+            button: $('save').textContent,
+            say,
+          });
+          if (!gone) return;
+          for (const item of items) {
+            item.waiting = count(item);
+            item.notes = [];
+            item.moments = [];
+            item.sliderAsks = [];
+            item.videoNotes = [];
+            settleTiming(item);
+            item.whole = '';
+            item.makeReal = undefined;
+            item.back = undefined;
+            item.frame?.contentWindow.postMessage('swash-saved', '*');
+          }
+          for (const set of sets()) savedChoice[set] = chosen[set];
+          asks.length = 0;
+          if (requests)
+            say(
+              $('status').textContent +
+                ' When Claude says the new ones are ready, reload this page.',
+            );
+          update();
+        };
+
+        /*__SWASH_VIDEO__*/
+
+        /*__SWASH_SLIDERS__*/
+        /*__SWASH_CONNECTED__*/
+        const half = connected ? restore() : undefined;
+        narrow.addEventListener('change', head);
+        new ResizeObserver(fit).observe(stage);
+        let asked = items.findIndex((item) => '#' + encodeURIComponent(item.key) === location.hash);
+        // The page as it is was once an item of its own in each set; a link to one opens the page, on that set.
+        const [, linkedSet, linkedPage] =
+          /^#(part%3A([^%]+)%3A.+)%3Aoriginal$/.exec(location.hash) ?? [];
+        if (linkedPage && pageOf(linkedPage)) {
+          showPart(pageOf(linkedPage), decodeURIComponent(linkedSet));
+          asked = items.indexOf(pageOf(linkedPage));
+        }
+        // New variations of the page the person left are shown first, at the part.
+        const left = items[asked];
+        // Connected, a reload leaves them where they were: what is new is a button.
+        if (!connected && left && left.on.page) {
+          const fresh = items.find((way) => way.part?.page === left.on.page && way.fresh);
+          if (fresh) {
+            showPart(pageOf(left.on.page), fresh.set);
+            asked = items.indexOf(pageOf(left.on.page));
+          }
+        }
+        current = asked >= 0 ? asked : items.indexOf(firstOf(placeOf(items[0])));
+        show(current);
+        remember();
+        if (connected) {
+          if (half) reopen(half);
+          hearNews();
+        }
+      })();
+    </script>
+  </body>
+</html>

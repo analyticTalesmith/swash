@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-luxury-brand
+    url: https://en.wikipedia.org/wiki/Luxury_brand
+    title: Luxury brand
+    licence: quote
+    read: 2026-12-11
+    informed: 'rarity, exclusivity and craftsmanship as what luxury brands sell, and the sectors they sit in'
+  - id: wikipedia-luxury-goods
+    url: https://en.wikipedia.org/wiki/Luxury_goods
+    title: Luxury goods
+    licence: quote
+    read: 2026-12-11
+    informed: 'fashion, jewellery, cars and hotels as luxury markets sold on status rather than price'
+  - id: wikipedia-didone-typography
+    url: https://en.wikipedia.org/wiki/Didone_(typography)
+    title: Didone (typography)
+    licence: quote
+    read: 2026-12-11
+    informed: 'high-contrast serif type associated with fashion and luxury'
+  - id: nng-aesthetic-usability-effect
+    url: https://www.nngroup.com/articles/aesthetic-usability-effect/
+    title: The Aesthetic-Usability Effect
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'polish and finish raising perceived quality'

@@ -1,0 +1,220 @@
+:root {
+  font-family: var(--font-body);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--font-body-line-height);
+  color: var(--color-foreground);
+  background: var(--color-background);
+}
+
+h1,
+h2,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.site-header {
+  border-bottom: var(--line-border) solid var(--color-border);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--font-strong);
+  font-size: var(--text-lead);
+}
+
+.hero {
+  padding: var(--space-6) 0 var(--space-7);
+}
+
+.problem {
+  color: var(--color-muted);
+  max-width: 34ch;
+}
+
+h1 {
+  margin-top: var(--space-3);
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: var(--font-strong);
+  font-size: var(--text-display);
+  line-height: var(--font-heading-line-height);
+}
+
+.lead {
+  margin-top: var(--space-4);
+  max-width: 30ch;
+  font-size: var(--text-lead);
+  color: var(--color-muted);
+}
+
+/* The low shelf: the devices stand on one dark rail just above the button. */
+.proof {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  max-width: 28rem;
+  color: var(--color-muted);
+}
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+  padding: 0 0 var(--space-3);
+  list-style: none;
+  border-bottom: var(--line-focus-width) solid var(--color-foreground);
+}
+
+.shelf li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  color: var(--color-foreground);
+}
+
+.shelf .icon {
+  width: var(--space-7);
+  height: var(--space-7);
+  color: var(--color-detail);
+}
+
+.act {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-7);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-strong);
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button:focus-visible {
+  outline: var(--line-focus-width) solid var(--color-focus);
+  outline-offset: var(--line-focus-offset);
+}
+
+.fine-print {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.how {
+  padding: var(--space-7) 0;
+  border-top: var(--line-border) solid var(--color-border);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: var(--font-strong);
+  font-size: var(--text-heading);
+  line-height: var(--font-heading-line-height);
+}
+
+.steps {
+  display: grid;
+  margin-top: var(--space-5);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  border-top: var(--line-border) solid var(--color-border);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: var(--space-6) 1fr;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+  border-bottom: var(--line-border) solid var(--color-border);
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  line-height: var(--font-heading-line-height);
+  color: var(--color-detail);
+}
+
+@media (min-width: 48rem) {
+  .wrap {
+    padding: 0 var(--space-6);
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 0;
+  }
+
+  .steps li {
+    grid-template-columns: 1fr;
+    padding: var(--space-5);
+    border: var(--line-border) solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .steps li + li {
+    border-left: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding: var(--space-9) 0;
+  }
+
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: var(--space-9);
+  }
+
+  .proof {
+    margin-top: 0;
+  }
+
+  .how {
+    padding: var(--space-8) 0;
+  }
+}

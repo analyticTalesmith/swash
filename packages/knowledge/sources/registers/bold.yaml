@@ -1,0 +1,25 @@
+sources:
+  - id: nng-visual-hierarchy-ux-definition
+    url: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+    title: 'Visual Hierarchy in UX: Definition'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'scale, colour and contrast giving one element dominance, and why many equally loud elements fail'
+  - id: wikipedia-poster
+    url: https://en.wikipedia.org/wiki/Poster
+    title: Poster
+    licence: quote
+    read: 2026-12-11
+    informed: 'posters for campaigns, music, sport and activism, built to catch the eye with large type and strong colour'
+  - id: wcag-contrast-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+    title: 'Understanding Success Criterion 1.4.3: Contrast (Minimum)'
+    licence: quote
+    read: 2026-12-11
+    informed: 'saturated colour pairs that still have to meet text contrast'
+  - id: nng-tone-of-voice-dimensions
+    url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+    title: The Four Dimensions of Tone of Voice
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'short, confident, enthusiastic wording as one end of the tone dimensions'

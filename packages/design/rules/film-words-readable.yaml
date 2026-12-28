@@ -1,0 +1,10 @@
+id: film-words-readable
+tier: guard
+statement: Words in a film are held still at least long enough to be read once.
+guidance: Rest the frame longer or show fewer words; aim for time to read them twice at a calm pace, which is about double this floor.
+why: A film sets the pace and its viewer can't slow it, so a word that leaves before it is read was never shown. Adults read English at about 238 words a minute, a quarter of a second a word, when they are already reading and nothing else moves.
+params:
+  secondsPerWord: 0.25
+detectors:
+  - { id: film-words-held, kind: static, formats: [] }
+exceptions: with-reason

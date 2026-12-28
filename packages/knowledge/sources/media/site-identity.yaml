@@ -1,0 +1,73 @@
+sources:
+  - id: open-graph-protocol
+    url: https://ogp.me/
+    title: The Open Graph protocol
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'the four required properties, the picture properties and its alt text'
+  - id: facebook-sharing-images
+    url: https://developers.facebook.com/docs/sharing/webmasters/images/
+    title: Meta for Developers, Images in link shares
+    licence: facts-only
+    read: 2026-12-25
+    informed: '1200 x 630, 1.91:1, 8 MB; pictures are kept by their address; width and height tags show the first share'
+  - id: facebook-sharing-webmasters
+    url: https://developers.facebook.com/docs/sharing/webmasters/
+    title: Meta for Developers, A guide to sharing for webmasters
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'og:url names the page shares count toward; the title goes without branding; the Sharing Debugger fetches again'
+  - id: whatsapp-link-previews
+    url: https://developers.facebook.com/docs/whatsapp/link-previews
+    title: WhatsApp, Link previews
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'a full address, at least 300 px wide, under 600 KB; tags within the first 300 KB of the HTML'
+  - id: apple-tn3156-rich-previews
+    url: https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages
+    title: Apple TN3156, Create rich previews for Messages
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'no scripts are run; at least 900 px wide; avoid words in the picture; site name in og:site_name; twitter:card values'
+  - id: linkedin-shareable-website
+    url: https://www.linkedin.com/help/linkedin/answer/a521928
+    title: LinkedIn Help, Make your website shareable on LinkedIn
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'four tags, 1200 x 627, 1.91:1, 5 MB'
+  - id: linkedin-post-inspector
+    url: https://www.linkedin.com/help/linkedin/answer/a6233775
+    title: LinkedIn Help, Post Inspector
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'refreshes a preview for new posts, not for ones already made'
+  - id: google-favicon-in-search
+    url: https://developers.google.com/search/docs/appearance/favicon-in-search
+    title: Google Search Central, Define a favicon to show in search results
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'a square icon larger than 48 px that the crawler can reach'
+  - id: apple-web-clip-icons
+    url: https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html
+    title: Apple, Configuring web applications
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'apple-touch-icon.png, 180 px on iPhone'
+  - id: apple-hig-app-icons
+    url: https://developer.apple.com/design/human-interface-guidelines/app-icons
+    title: Apple Human Interface Guidelines, App icons
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'square artwork the system masks; content centered; simple shapes; words only when essential'
+  - id: web-dev-maskable-icon
+    url: https://web.dev/articles/maskable-icon
+    title: web.dev, Adaptive icon support in PWAs with maskable icons
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'the safe circle, a radius of 40% of the width, on an opaque ground'
+  - id: mdn-installable-pwas
+    url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable
+    title: MDN, Making PWAs installable
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'Chromium browsers need a 192 px and a 512 px icon in the manifest'

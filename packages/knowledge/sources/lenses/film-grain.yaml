@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-film-grain
+    url: https://en.wikipedia.org/wiki/Film_grain
+    title: Film grain
+    licence: quote
+    read: 2026-12-11
+    informed: 'photographic grain, why it appears and where it shows in the image'
+  - id: csstricks-grainy-gradients
+    url: https://css-tricks.com/grainy-gradients/
+    title: Grainy Gradients
+    licence: facts-only
+    read: 2026-12-11
+    informed: making a grain texture for the web with SVG noise
+  - id: mdn-svg-feturbulence
+    url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence
+    title: '<feTurbulence>'
+    licence: quote
+    read: 2026-12-11
+    informed: the SVG noise filter used to generate grain

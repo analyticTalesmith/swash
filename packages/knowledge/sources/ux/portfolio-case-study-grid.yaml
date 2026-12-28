@@ -1,0 +1,25 @@
+sources:
+  - id: nng-ux-design-portfolios
+    url: https://www.nngroup.com/articles/ux-design-portfolios/
+    title: '5 Steps to Creating a UX-Design Portfolio'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'what a case study contains and how a portfolio index presents projects'
+  - id: mdn-css-aspect-ratio
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio
+    title: 'aspect-ratio CSS property'
+    licence: quote
+    read: 2026-12-11
+    informed: 'keeping thumbnails at one consistent aspect ratio'
+  - id: inclusivecomponents-cards
+    url: https://inclusive-components.design/cards/
+    title: 'Cards'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'making the whole card clickable through its title link'
+  - id: csstricks-block-links-the-search-for-a-perfect-solution
+    url: https://css-tricks.com/block-links-the-search-for-a-perfect-solution/
+    title: 'Block Links: The Search for a Perfect Solution'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'whole-card click target techniques and their trade-offs'

@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-video-tape-tracking
+    url: https://en.wikipedia.org/wiki/Video_tape_tracking
+    title: Video tape tracking
+    licence: quote
+    read: 2026-12-11
+    informed: what tape tracking is and how mistracking shows
+  - id: wikipedia-vhs
+    url: https://en.wikipedia.org/wiki/VHS
+    title: VHS
+    licence: quote
+    read: 2026-12-11
+    informed: the VHS format and its picture artefacts
+  - id: capture-what-is-vhs-tracking
+    url: https://www.capture.com/blog/what-is-vhs-tracking-and-how-to-fix-it
+    title: What is VHS Tracking and How to Fix It
+    licence: facts-only
+    read: 2026-12-11
+    informed: what tracking lines look like and why they appear
+  - id: everpresent-vhs-tracking
+    url: https://everpresent.com/vhs-tracking/
+    title: 'What Is VHS Tracking & How Do You Fix It?'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'tracking bands, static and warping on worn tapes'

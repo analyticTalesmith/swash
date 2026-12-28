@@ -1,0 +1,19 @@
+sources:
+  - id: baymard-checkout-flow-average-form-fields
+    url: https://baymard.com/research-articles/checkout-flow-average-form-fields
+    title: 'Checkout Optimization: Minimize Form Fields'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'checkout length and field grouping, rather than step count, as the lever'
+  - id: baymard-cart-abandonment-rate
+    url: https://baymard.com/blog/cart-abandonment-rate
+    title: 'Cart Abandonment Rate: 50 Statistics'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'reasons for abandonment: extra costs, forced accounts and payment trust'
+  - id: nng-ecommerce-product-pages
+    url: https://www.nngroup.com/articles/ecommerce-product-pages/
+    title: UX Guidelines for Ecommerce Product Pages
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'product page structure: image gallery, buy box and order details'

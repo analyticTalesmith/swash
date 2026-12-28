@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en-GB" data-reading="talk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plumb: seed pitch</title>
+    <!--
+      Deck type: pitch, to be spoken (ten minutes, nine slides).
+      Entries used: medium `deck`, ux `slide-presentation-design`, aesthetic `cyanotype-blueprint`, sector `work-tools`.
+      Colour reason: no brand yet, so the aesthetic's colour character: one Prussian blue and white as the drawing, with
+      a paler blue for secondary lines and notes; the sector (work tools) asks for plain figures, so every number is white
+      lettering on the blue, never decorated. Colour carries no meaning; categories are drawn by line style and shape.
+      Sample content: every figure and name is invented for this run and marked data-swash-sample.
+    -->
+    <style>
+      :root {
+        /* Colour, by role. */
+        --ground: #123a6b;
+        --ground-edge: #0a2447;
+        --drawing: #ffffff;
+        --drawing-soft: #c9dcf2;
+        --hairline: #ffffff;
+        --grid-fine: rgb(255 255 255 / 0.1);
+        --grid-coarse: rgb(255 255 255 / 0.2);
+        --surround: #06182f;
+        /* Type: the type-scale tool at a perfect fourth, times two and a half for the distance of a room. */
+        --step-0: 2.5rem;
+        --step-1: 3.33rem;
+        --step-2: 4.44rem;
+        --step-3: 5.92rem;
+        --step-4: 7.89rem;
+        --step-5: 10.52rem;
+        --step-numeral: 18.7rem;
+        --font-lettering:
+          Bahnschrift, 'DIN Alternate', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+        --font-values: Consolas, 'SF Mono', 'Liberation Mono', monospace;
+        /* Space, by role. */
+        --space-hair: 2px;
+        --space-gap: 24px;
+        --space-block: 48px;
+        --space-frame: 48px;
+        --space-margin: 144px;
+        --space-top: 120px;
+        --space-foot: 168px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font-size: 16px;
+        background: var(--surround);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-lettering);
+        color: var(--drawing);
+      }
+
+      /* The page scrolls from slide to slide (no inner scroller the size of a slide, which the check would read as one);
+         each slide is exactly the slide canvas. */
+      html {
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+      }
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .slide {
+        /* Fit the window in CSS, not in script: a check that resizes the window then reads the page at once would see the old size. */
+        zoom: min(calc(100vw / 1920px), calc(100vh / 1080px));
+        flex: none;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        scroll-snap-align: center;
+        overflow: hidden;
+        padding: var(--space-top) var(--space-margin) var(--space-foot);
+        background: var(--ground);
+        font-weight: 500;
+        font-size: var(--step-1);
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+        display: flex;
+        flex-direction: column;
+      }
+      /* Grid paper under everything: a fine square every forty-eight, a coarse line every fifth. */
+      .slide::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(ellipse at center, transparent 55%, var(--ground-edge) 130%),
+          linear-gradient(var(--grid-coarse) 2px, transparent 2px),
+          linear-gradient(90deg, var(--grid-coarse) 2px, transparent 2px),
+          linear-gradient(var(--grid-fine) 2px, transparent 2px),
+          linear-gradient(90deg, var(--grid-fine) 2px, transparent 2px);
+        background-size:
+          100% 100%,
+          240px 240px,
+          240px 240px,
+          48px 48px,
+          48px 48px;
+        background-position: 0 0;
+        pointer-events: none;
+      }
+      /* The sheet's border, inset from the edge. */
+      .slide::after {
+        content: '';
+        position: absolute;
+        inset: var(--space-frame);
+        border: var(--space-hair) solid var(--hairline);
+        pointer-events: none;
+      }
+      .slide > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* The title block: the same cell in the same corner of every sheet. */
+      .titleblock {
+        position: absolute;
+        right: var(--space-frame);
+        bottom: var(--space-frame);
+        z-index: 2;
+        display: flex;
+        margin: 0;
+        font-family: var(--font-values);
+        font-size: var(--step-0);
+        line-height: 1;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: var(--ground);
+        border-top: var(--space-hair) solid var(--hairline);
+        border-left: var(--space-hair) solid var(--hairline);
+      }
+      .titleblock span {
+        padding: 20px 28px;
+      }
+      .titleblock span + span {
+        border-left: var(--space-hair) solid var(--hairline);
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      .label {
+        font-family: var(--font-values);
+        font-size: var(--step-0);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--drawing-soft);
+      }
+      .head {
+        font-size: var(--step-4);
+        line-height: 1.08;
+        font-weight: 500;
+        letter-spacing: 0;
+        max-width: 17ch;
+      }
+      .head.wide {
+        max-width: 22ch;
+      }
+      .lead {
+        font-size: var(--step-2);
+        line-height: 1.2;
+      }
+      .soft {
+        color: var(--drawing-soft);
+      }
+      .value {
+        font-family: var(--font-values);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-block);
+      }
+      .row {
+        display: flex;
+        gap: var(--space-block);
+      }
+      svg {
+        display: block;
+      }
+      svg * {
+        vector-effect: non-scaling-stroke;
+      }
+      .line {
+        fill: none;
+        stroke: var(--drawing);
+        stroke-width: 3;
+      }
+      .line.fine {
+        stroke-width: 2;
+      }
+      .line.dash {
+        stroke-dasharray: 14 10;
+      }
+      .fillwhite {
+        fill: var(--drawing);
+      }
+
+      /* Builds: a step that arrives on a keypress, only when presenting (open the deck at #present). Opened any other
+         way, printed or checked, every build is shown. */
+      html.present [data-build] {
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      html.present [data-build].shown {
+        opacity: 1;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.present [data-build] {
+          transition: none;
+        }
+      }
+
+      /* 1. Title */
+      .title-wordmark {
+        font-size: var(--step-numeral);
+        line-height: 0.9;
+        letter-spacing: 0.1em;
+        font-weight: 500;
+        margin-left: -8px;
+      }
+      .title-art {
+        position: absolute;
+        right: 232px;
+        top: 48px;
+        bottom: 140px;
+        width: 220px;
+        z-index: 1;
+      }
+
+      /* 2. Cost */
+      .cost {
+        display: flex;
+        flex: 1;
+        gap: 96px;
+        align-items: flex-start;
+      }
+      .cost .numeral {
+        font-size: var(--step-numeral);
+        line-height: 0.85;
+        display: flex;
+        align-items: baseline;
+        gap: 36px;
+      }
+      .cost .numeral small {
+        font-size: var(--step-4);
+        font-family: var(--font-lettering);
+        letter-spacing: 0;
+      }
+      .dim {
+        display: flex;
+        align-items: center;
+        gap: 0;
+      }
+
+      /* 3. Mechanism */
+      .chain {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .chain .step {
+        display: flex;
+        align-items: center;
+        gap: var(--space-gap);
+        border: var(--space-hair) solid var(--hairline);
+        padding: 14px 28px;
+        width: 880px;
+        background: var(--ground);
+        font-size: var(--step-1);
+      }
+      .chain .step.cause {
+        border-width: 6px;
+      }
+      .chain .n {
+        font-family: var(--font-values);
+        font-size: var(--step-1);
+        width: 64px;
+        flex: none;
+      }
+      .chain .arrow {
+        height: 20px;
+        display: flex;
+        padding-left: 60px;
+      }
+
+      /* 4. The answer, one component zoomed */
+      .replan {
+        flex: none;
+        border: 6px solid var(--hairline);
+        width: 1060px;
+        background: var(--ground);
+      }
+      .replan header {
+        padding: 22px 36px;
+        border-bottom: var(--space-hair) solid var(--hairline);
+        display: flex;
+        justify-content: space-between;
+        font-size: var(--step-1);
+      }
+      .replan .moved {
+        padding: 28px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .replan .move {
+        white-space: nowrap;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        font-size: var(--step-2);
+      }
+      .replan .move .was {
+        font-size: var(--step-1);
+        color: var(--drawing-soft);
+        text-decoration: line-through;
+        text-decoration-thickness: 3px;
+      }
+      .replan footer {
+        padding: 22px 36px;
+        border-top: var(--space-hair) solid var(--hairline);
+        font-size: var(--step-1);
+        display: flex;
+        gap: var(--space-gap);
+        align-items: center;
+      }
+      .tick {
+        width: 56px;
+        height: 56px;
+        flex: none;
+      }
+      .answer {
+        display: flex;
+        gap: 64px;
+        align-items: center;
+        flex: 1;
+      }
+
+      /* 5. Proof */
+      .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        width: 1380px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .bar .name {
+        width: 360px;
+        flex: none;
+        font-size: var(--step-1);
+        line-height: 1.15;
+      }
+      .bar .fill {
+        height: 104px;
+        background: var(--drawing);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 28px;
+        color: var(--ground);
+        font-size: var(--step-2);
+      }
+      .bar .fill.after {
+        background: transparent;
+        border: 6px solid var(--drawing);
+        color: var(--drawing);
+        padding-right: 22px;
+      }
+      .back {
+        display: flex;
+        align-items: center;
+        gap: var(--space-gap);
+        font-size: var(--step-2);
+      }
+      .source {
+        font-size: var(--step-0);
+        color: var(--drawing-soft);
+        font-family: var(--font-values);
+        letter-spacing: 0.04em;
+      }
+
+      /* 6. Model */
+      .price {
+        display: flex;
+        align-items: baseline;
+        gap: 48px;
+      }
+      .price .numeral {
+        font-size: var(--step-numeral);
+        line-height: 0.9;
+      }
+
+      /* 7. Room: three boxes sharing a corner, each inside the next larger, and a key beside them */
+      .nest {
+        position: relative;
+        width: 760px;
+        height: 480px;
+        flex: none;
+      }
+      .nest .box {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+      }
+      .nest .b1 {
+        width: 760px;
+        height: 480px;
+        border: var(--space-hair) solid var(--hairline);
+      }
+      .nest .b2 {
+        width: 500px;
+        height: 316px;
+        border: 5px solid var(--hairline);
+      }
+      .nest .b3 {
+        width: 250px;
+        height: 158px;
+        background: var(--drawing);
+      }
+      .room {
+        display: flex;
+        gap: 96px;
+        align-items: flex-end;
+        margin-top: auto;
+      }
+      .legend {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .legend .item {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+      }
+      .legend .swatch {
+        width: 96px;
+        height: 56px;
+        flex: none;
+      }
+      .legend .sw1 {
+        border: var(--space-hair) solid var(--hairline);
+      }
+      .legend .sw2 {
+        border: 5px solid var(--hairline);
+      }
+      .legend .sw3 {
+        background: var(--drawing);
+      }
+      .legend .big {
+        font-size: var(--step-2);
+        line-height: 1.1;
+        display: block;
+      }
+      .legend .what {
+        font-size: var(--step-0);
+        line-height: 1.2;
+        display: block;
+      }
+
+      /* 8. Team */
+      .team {
+        display: flex;
+        gap: 72px;
+        margin-top: auto;
+      }
+      .person {
+        width: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .ph {
+        aspect-ratio: 2 / 1;
+        border: var(--space-hair) dashed var(--hairline);
+        display: flex;
+        align-items: flex-end;
+        padding: 16px 20px;
+        font-family: var(--font-values);
+        font-size: var(--step-0);
+        color: var(--drawing-soft);
+        background: linear-gradient(
+          to top right,
+          transparent calc(50% - 1px),
+          var(--grid-coarse) 50%,
+          transparent calc(50% + 1px)
+        );
+      }
+      .person .name {
+        font-size: var(--step-2);
+        line-height: 1.1;
+      }
+      .person .role {
+        font-size: var(--step-0);
+        line-height: 1.2;
+        color: var(--drawing-soft);
+      }
+
+      /* 9. Ask */
+      .ask {
+        font-size: var(--step-4);
+        line-height: 1.08;
+        max-width: 18ch;
+      }
+      .contact {
+        font-family: var(--font-values);
+        font-size: var(--step-2);
+        letter-spacing: 0.02em;
+        border-top: 6px solid var(--hairline);
+        padding-top: 28px;
+        width: max-content;
+      }
+
+      .notes {
+        display: none;
+      }
+      @page {
+        size: 1920px 1080px;
+        margin: 0;
+      }
+      @media print {
+        html,
+        body {
+          background: none;
+          overflow: visible;
+          height: auto;
+        }
+        .deck {
+          display: block;
+        }
+        .slide {
+          zoom: 1;
+          break-after: page;
+        }
+        .slide:last-child {
+          break-after: auto;
+        }
+        html.present [data-build] {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <!-- 1. Name the company and its one promise -->
+      <section class="slide" data-swash-id="title" aria-label="Plumb">
+        <p class="label">Seed round / plan set A</p>
+        <div class="stack" style="margin-top: auto; margin-bottom: auto; gap: 40px">
+          <h1 class="title-wordmark">PLUMB</h1>
+          <p class="lead" style="max-width: 16ch">When a job moves, the whole day moves with it.</p>
+        </div>
+        <svg class="title-art" viewBox="0 0 220 892" aria-hidden="true">
+          <circle class="line" cx="110" cy="40" r="22" />
+          <line class="line" x1="110" y1="62" x2="110" y2="590" />
+          <path class="line" d="M110 590 L170 660 L110 852 L50 660 Z" />
+          <line class="line fine" x1="50" y1="660" x2="170" y2="660" />
+          <line class="line fine dash" x1="110" y1="660" x2="110" y2="852" />
+          <line class="line fine" x1="10" y1="62" x2="10" y2="852" />
+          <line class="line fine" x1="0" y1="62" x2="20" y2="62" />
+          <line class="line fine" x1="0" y1="852" x2="20" y2="852" />
+        </svg>
+        <p class="titleblock"><span>Plumb</span><span>01 / 09</span></p>
+        <aside class="notes" hidden>
+          Say the name, then the promise once. Do not explain yet: the next slide makes them feel
+          it.
+        </aside>
+      </section>
+
+      <!-- 2. Make the cost felt -->
+      <section class="slide" data-swash-id="cost" aria-label="The cost">
+        <p class="label">The problem</p>
+        <div class="cost" style="margin-top: 48px">
+          <h2 class="head" style="max-width: 11ch">Every week, a working day goes to the phone.</h2>
+          <div class="stack" style="gap: 28px; margin-left: auto; padding-top: 12px">
+            <p
+              class="numeral value"
+              data-swash-sample="figure"
+              data-swash-needs="the pilot firms' own count of hours spent re-planning jobs each week, and where it was gathered"
+            >
+              1<small>day</small>
+            </p>
+            <p class="lead soft" style="max-width: 15ch">
+              lost every week, in each office, to calls and texts
+            </p>
+          </div>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>02 / 09</span></p>
+        <aside class="notes" hidden>
+          Pause on the number. A trades office loses about a day a week to this; every firm in the
+          room knows it from the inside.
+        </aside>
+      </section>
+
+      <!-- 3. Show how one change becomes five calls -->
+      <section class="slide" data-swash-id="mechanism" aria-label="How a cancellation spreads">
+        <p class="label">Why it keeps happening</p>
+        <div class="row" style="margin-top: 48px; gap: 96px; flex: 1">
+          <h2 class="head" style="max-width: 9ch">One cancellation sets off five calls.</h2>
+          <div class="chain" style="margin-left: auto">
+            <div class="step cause" data-build>
+              <span class="n value">01</span>Customer cancels the 10am
+            </div>
+            <div class="step" data-build>
+              <span class="n value">02</span>Office calls the next customer
+            </div>
+            <div class="step" data-build><span class="n value">03</span>Office calls the van</div>
+            <div class="step" data-build>
+              <span class="n value">04</span>Office checks the parts
+            </div>
+            <div class="step" data-build><span class="n value">05</span>Office texts everyone</div>
+          </div>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>03 / 09</span></p>
+        <aside class="notes" hidden>
+          Reveal the steps one at a time, saying each. By the fifth the room is nodding.
+        </aside>
+      </section>
+
+      <!-- 4. State the answer by showing the one thing it does -->
+      <section class="slide" data-swash-id="answer" aria-label="The answer">
+        <p class="label">The answer</p>
+        <div class="answer">
+          <h2 class="head" style="flex: none; width: 480px">Plumb moves the day for you.</h2>
+          <div
+            class="replan"
+            data-swash-sample="figure"
+            data-swash-needs="a real re-plan from the pilot, with the customer's consent to show it"
+            style="margin-left: auto"
+          >
+            <header>
+              <span class="value">JOB 04 CANCELLED</span><span class="value">10:00</span>
+            </header>
+            <div class="moved">
+              <p class="move">
+                <span>Job 05 moved up</span
+                ><span class="value" style="white-space: nowrap"
+                  >10:30 <span class="was">12:30</span></span
+                >
+              </p>
+              <p class="move"><span>Customer texted</span><span class="value">SENT</span></p>
+              <p class="move"><span>Parts already in van 2</span><span class="value">OK</span></p>
+            </div>
+            <footer>
+              <svg class="tick" viewBox="0 0 56 56" aria-hidden="true">
+                <path class="line" d="M6 30 L22 46 L50 10" />
+              </svg>
+              <span>Day re-planned in one tap</span>
+            </footer>
+          </div>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>04 / 09</span></p>
+        <aside class="notes" hidden>
+          One component, not the whole product. The point is that the office no longer makes the
+          five calls.
+        </aside>
+      </section>
+
+      <!-- 5. Prove it works -->
+      <section class="slide" data-swash-id="proof" aria-label="The pilot result">
+        <p class="label">The pilot</p>
+        <h2 class="head wide" style="margin-top: 48px; max-width: 20ch">
+          Pilot firms got six hours a week back.
+        </h2>
+        <div
+          class="stack"
+          style="margin-top: auto; gap: 28px"
+          data-swash-sample="figure"
+          data-swash-needs="the pilot's measured hours, before and with Plumb, from the pilot report"
+        >
+          <div class="bars">
+            <div class="bar">
+              <span class="name">Before Plumb</span>
+              <span class="fill value" style="width: 940px">9.5 h</span>
+            </div>
+            <div class="bar">
+              <span class="name">With Plumb</span>
+              <span class="fill after value" style="width: 346px">3.5 h</span>
+            </div>
+          </div>
+          <p class="source">41 firms, 12 weeks. Illustrative data.</p>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>05 / 09</span></p>
+        <aside class="notes" hidden>
+          The bars start at zero and share one scale. Say the pilot size out loud: forty-one firms.
+        </aside>
+      </section>
+
+      <!-- 6. How it makes money -->
+      <section class="slide" data-swash-id="model" aria-label="The price">
+        <p class="label">How it earns</p>
+        <div class="stack" style="margin-top: auto; margin-bottom: auto; gap: 56px">
+          <p
+            class="price"
+            data-swash-sample="figure"
+            data-swash-needs="the price per van agreed for launch"
+          >
+            <span class="numeral value">£39</span>
+            <span class="lead">per van, per month</span>
+          </p>
+          <p class="lead soft" style="max-width: 24ch">
+            Eight vans pay £312 a month. No set-up fee, no contract.
+          </p>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>06 / 09</span></p>
+        <aside class="notes" hidden>
+          Priced per van because that is how a trades firm already counts itself.
+        </aside>
+      </section>
+
+      <!-- 7. Show the room to grow -->
+      <section class="slide" data-swash-id="room" aria-label="The market">
+        <p class="label">The room</p>
+        <h2 class="head wide" style="margin-top: 36px; max-width: none; font-size: var(--step-3)">
+          Nine thousand firms are the right size and still on the phone.
+        </h2>
+        <div
+          class="room"
+          data-swash-sample="figure"
+          data-swash-needs="the firm counts and where each comes from"
+        >
+          <div
+            class="nest"
+            role="img"
+            aria-label="Three boxes sharing a corner, each inside the next larger: all firms, firms of the right size, firms still on the phone"
+          >
+            <div class="box b1"></div>
+            <div class="box b2"></div>
+            <div class="box b3"></div>
+          </div>
+          <div class="legend">
+            <p class="item">
+              <span class="swatch sw1"></span
+              ><span
+                ><span class="big value">210,000</span
+                ><span class="what">trades firms in the UK</span></span
+              >
+            </p>
+            <p class="item">
+              <span class="swatch sw2"></span
+              ><span
+                ><span class="big value">38,000</span
+                ><span class="what">with three to fifteen vans</span></span
+              >
+            </p>
+            <p class="item">
+              <span class="swatch sw3"></span
+              ><span
+                ><span class="big value">9,000</span
+                ><span class="what">of those still plan by phone</span></span
+              >
+            </p>
+          </div>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>07 / 09</span></p>
+        <aside class="notes" hidden>
+          Each box sits inside the one before. We start with the smallest and the nearest.
+        </aside>
+      </section>
+
+      <!-- 8. Make the team credible -->
+      <section class="slide" data-swash-id="team" aria-label="The team">
+        <p class="label">The team</p>
+        <h2 class="head wide" style="margin-top: 36px; max-width: none; font-size: var(--step-3)">
+          We have all been on the other end of that phone.
+        </h2>
+        <div class="team">
+          <div class="person">
+            <div
+              class="ph"
+              data-swash-placeholder="avatar"
+              role="img"
+              aria-label="Portrait of the first founder, 2 to 1"
+            >
+              Portrait
+            </div>
+            <p class="name" data-swash-sample="name" data-swash-needs="the founder's real name">
+              Amara Voss
+            </p>
+            <p
+              class="role"
+              data-swash-sample="figure"
+              data-swash-needs="the founder's real background"
+            >
+              Ran dispatch for a twelve-van firm
+            </p>
+          </div>
+          <div class="person">
+            <div
+              class="ph"
+              data-swash-placeholder="avatar"
+              role="img"
+              aria-label="Portrait of the second founder, 2 to 1"
+            >
+              Portrait
+            </div>
+            <p class="name" data-swash-sample="name" data-swash-needs="the founder's real name">
+              Tomas Reid
+            </p>
+            <p
+              class="role"
+              data-swash-sample="figure"
+              data-swash-needs="the founder's real background"
+            >
+              Built scheduling software for a utility
+            </p>
+          </div>
+          <div class="person">
+            <div
+              class="ph"
+              data-swash-placeholder="avatar"
+              role="img"
+              aria-label="Portrait of the third founder, 2 to 1"
+            >
+              Portrait
+            </div>
+            <p class="name" data-swash-sample="name" data-swash-needs="the founder's real name">
+              Priya Nair
+            </p>
+            <p
+              class="role"
+              data-swash-sample="figure"
+              data-swash-needs="the founder's real background"
+            >
+              Fitted boilers, nine years
+            </p>
+          </div>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>08 / 09</span></p>
+        <aside class="notes" hidden>Say what each of us did before, in one breath each.</aside>
+      </section>
+
+      <!-- 9. The ask -->
+      <section class="slide" data-swash-id="ask" aria-label="The ask">
+        <p class="label">The ask</p>
+        <div class="stack" style="margin-top: auto; margin-bottom: auto; gap: 64px">
+          <h2
+            class="ask"
+            data-swash-sample="figure"
+            data-swash-needs="the round size and target agreed with the founders"
+          >
+            Raising £1.2m to put Plumb in 400 firms by next spring.
+          </h2>
+          <p class="contact">plumb.example/hello</p>
+        </div>
+        <p class="titleblock"><span>Plumb</span><span>09 / 09</span></p>
+        <aside class="notes" hidden>
+          Say the amount, say what it buys, then stop. Find us after.
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const deck = document.querySelector('.deck');
+      const slides = [...deck.querySelectorAll('.slide')];
+      let current = 0;
+      if (location.hash === '#present') root.classList.add('present');
+      const seen = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => e.isIntersecting && (current = slides.indexOf(e.target))),
+        { threshold: 0.6 },
+      );
+      slides.forEach((s) => seen.observe(s));
+      const go = (n) => {
+        current = Math.max(0, Math.min(slides.length - 1, n));
+        slides[current].scrollIntoView({ block: 'center' });
+      };
+      const next = () => {
+        const waiting =
+          root.classList.contains('present') &&
+          slides[current].querySelector('[data-build]:not(.shown)');
+        if (waiting) waiting.classList.add('shown');
+        else go(current + 1);
+      };
+      addEventListener('keydown', (e) => {
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) next();
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) go(current - 1);
+        else if (e.key === 'Home') go(0);
+        else if (e.key === 'End') go(slides.length - 1);
+        else return;
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

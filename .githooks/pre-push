@@ -1,0 +1,9 @@
+#!/bin/sh
+# Last check before anything leaves this machine: every commit being pushed, its diff and its message.
+# Git sends one line per ref: <local ref> <local sha> <remote ref> <remote sha>.
+while read -r _ local_sha _ remote_sha; do
+  node tools/private-scan.mjs --push "$local_sha" "$remote_sha" || {
+    echo "pre-push: the private-data scan refused this push." >&2
+    exit 1
+  }
+done

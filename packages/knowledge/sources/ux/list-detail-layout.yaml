@@ -1,0 +1,13 @@
+sources:
+  - id: mslearn-list-details
+    url: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/list-details
+    title: List/details
+    licence: quote
+    read: 2026-12-11
+    informed: 'the list/details pattern, the selected-item highlight and collapsing to one pane on narrow screens'
+  - id: android-list-detail
+    url: https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail?hl=en
+    title: Build a list-detail layout
+    licence: quote
+    read: 2026-12-11
+    informed: adaptive list-detail panes that collapse to a single pane and keep the selection

@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-calm-technology
+    url: https://en.wikipedia.org/wiki/Calm_technology
+    title: Calm technology
+    licence: quote
+    read: 2026-12-11
+    informed: 'design that asks for little attention and lowers pressure on the user'
+  - id: wikipedia-dark-pattern
+    url: https://en.wikipedia.org/wiki/Dark_pattern
+    title: Dark pattern
+    licence: quote
+    read: 2026-12-11
+    informed: 'countdown timers, false urgency and pressure copy as what breaks calm'
+  - id: mdn-prefers-reduced-motion
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+    title: 'prefers-reduced-motion CSS media feature'
+    licence: quote
+    read: 2026-12-11
+    informed: 'motion kept slow and optional'
+  - id: nng-minimize-cognitive-load
+    url: https://www.nngroup.com/articles/minimize-cognitive-load/
+    title: Minimize Cognitive Load to Maximize Usability
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'fewer things on screen and less clutter so people can think'

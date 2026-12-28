@@ -1,0 +1,9 @@
+{
+  "id": "direction-biophilic",
+  "stage": "direction",
+  "medium": "web",
+  "canvas": "phone",
+  "aesthetic": "biophilic-design",
+  "register": "warm",
+  "seed": 3
+}

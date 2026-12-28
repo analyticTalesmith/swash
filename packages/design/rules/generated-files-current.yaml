@@ -1,0 +1,9 @@
+id: generated-files-current
+tier: guard
+statement: Generated files match the current tokens.
+guidance: Run the project tool (swash-local project) after changing tokens or maps.
+why: Current generated files keep the design in step with its tokens.
+params: {}
+detectors:
+  - { id: stale-generated-file, kind: static, formats: [] }
+exceptions: never

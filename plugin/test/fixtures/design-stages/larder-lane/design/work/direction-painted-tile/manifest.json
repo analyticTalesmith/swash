@@ -1,0 +1,10 @@
+{
+  "id": "direction-painted-tile",
+  "stage": "direction",
+  "medium": "web-app",
+  "canvas": "phone",
+  "register": "warm",
+  "aesthetic": "painted-tile",
+  "seed": 12,
+  "decision": "direction-painted-tile"
+}

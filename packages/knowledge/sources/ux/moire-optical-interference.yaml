@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-moire-pattern
+    url: https://en.wikipedia.org/wiki/Moir%C3%A9_pattern
+    title: Moiré pattern
+    licence: quote
+    read: 2026-12-11
+    informed: moiré arising from two near-identical line patterns overlaid at a small angle or period difference
+  - id: wikipedia-beat-acoustics
+    url: https://en.wikipedia.org/wiki/Beat_(acoustics)
+    title: Beat (acoustics)
+    licence: quote
+    read: 2026-12-11
+    informed: 'beats from two slightly different frequencies, the analogy for a small offset'
+  - id: mdn-repeating-linear-gradient
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/repeating-linear-gradient
+    title: repeating-linear-gradient() CSS function
+    licence: quote
+    read: 2026-12-11
+    informed: the repeating-linear-gradient() function used to draw each line layer

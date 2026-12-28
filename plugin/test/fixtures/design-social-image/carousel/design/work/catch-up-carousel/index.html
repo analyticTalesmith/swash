@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-reading="glance">
+  <head>
+    <meta charset="utf-8" />
+    <title>Free maths catch-up at Alder Lane Primary: a three-frame carousel</title>
+    <!-- medium social-image; aesthetic suprematism; sector education; form carousel of three frames at the portrait
+         canvas (1080 x 1350).
+         Frames: 1 the promise (free maths catch-up, and a cue to swipe), 2 how it works (when and where), 3 the
+         action (sign up by a date). Fixed across the set: margins, the headline's place and face, the school's name
+         bottom left, the frame count bottom right, the white ground, one red bar that crosses the edge from frame
+         to frame. One thing changes per frame: the large plane (black square, red square, red circle).
+         Colour reason: primed-canvas white as the field, black for mass and the headline (15.5:1 on the ground),
+         and red for the one energetic thing in each frame, never for words that matter (red on the ground is
+         4.8:1, so it carries only shapes). The sector's protected words (the days, the hours, the place, the
+         deadline) are set in plain sans at a size that reads in the feed; the shapes stay off them. -->
+    <style>
+      :root {
+        --ground: #efebe1;
+        --black: #151412;
+        --red: #c4271d;
+        --face: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+        --plain: 'Helvetica Neue', Arial, sans-serif;
+        /* Type scale in rem (1rem = 16px): headline, detail, small. */
+        --step-headline: 8.5rem;
+        --step-detail: 2.5rem;
+        --step-small: 2rem;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--ground);
+      }
+      section {
+        display: none;
+        position: relative;
+        box-sizing: border-box;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--black);
+        font-family: var(--plain);
+        /* A window of another shape shows the frame whole, never scrolled. */
+        zoom: min(calc(100vw / 1080px), calc(100vh / 1350px));
+      }
+      /* One frame at a time: the one the address names, else the first. */
+      section:first-of-type {
+        display: block;
+      }
+      body:has(section:target) section:first-of-type:not(:target) {
+        display: none;
+      }
+      section:target {
+        display: block;
+      }
+      .art {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1350px;
+      }
+      h1 {
+        position: absolute;
+        left: 90px;
+        top: 110px;
+        width: 900px;
+        margin: 0;
+        font-family: var(--face);
+        font-weight: 900;
+        font-size: var(--step-headline);
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+      }
+      .detail {
+        position: absolute;
+        left: 90px;
+        top: 1090px;
+        width: 860px;
+        text-wrap: balance;
+        margin: 0;
+        font-size: var(--step-detail);
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .school,
+      .count {
+        position: absolute;
+        bottom: 80px;
+        margin: 0;
+        font-size: var(--step-small);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .school {
+        left: 90px;
+      }
+      .count {
+        right: 90px;
+      }
+    </style>
+  </head>
+  <body>
+    <section
+      id="frame-1"
+      data-swash-id="frame-1"
+      role="img"
+      aria-label="Frame 1 of 3. Free maths catch-up. Swipe to see how it works. A black square floats beside the words."
+    >
+      <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+        <!-- The big plane, tilted a few degrees, and a small satellite. -->
+        <rect
+          x="640"
+          y="520"
+          width="290"
+          height="290"
+          fill="#151412"
+          transform="rotate(9 785 665)"
+        />
+        <rect
+          x="540"
+          y="800"
+          width="56"
+          height="56"
+          fill="#151412"
+          transform="rotate(-14 568 828)"
+        />
+        <!-- The red bar that runs on into the next frame: its top edge is y = 1020 - 0.07 (x - 520). -->
+        <polygon points="520,1020 1180,973.8 1180,1017.8 520,1064" fill="#c4271d" />
+      </svg>
+      <h1 data-headline>Free maths catch-up</h1>
+      <p class="detail">Swipe to see how it works &rarr;</p>
+      <p class="school" data-swash-sample="name" data-swash-needs="the school's real name">
+        Alder Lane Primary
+      </p>
+      <p class="count">1 / 3</p>
+    </section>
+
+    <section
+      id="frame-2"
+      data-swash-id="frame-2"
+      role="img"
+      aria-label="Frame 2 of 3. Twice a week, after school: Tuesdays and Thursdays, 3:45 to 4:45 pm, Room 12, Years 4 to 6. A red square floats beside the words."
+    >
+      <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+        <rect
+          x="640"
+          y="520"
+          width="290"
+          height="290"
+          fill="#c4271d"
+          transform="rotate(-7 785 665)"
+        />
+        <rect
+          x="540"
+          y="800"
+          width="56"
+          height="56"
+          fill="#151412"
+          transform="rotate(12 568 828)"
+        />
+        <!-- The bar enters at the left edge where frame 1's left it (y = 980.8) and runs across. -->
+        <polygon points="-100,987.8 1180,898.2 1180,942.2 -100,1031.8" fill="#c4271d" />
+      </svg>
+      <h1 data-headline>Twice a week</h1>
+      <p
+        class="detail"
+        data-swash-sample="figure"
+        data-swash-needs="the real days, times, room and year groups"
+      >
+        After school, Tuesdays and Thursdays, 3:45 to 4:45 pm. Room 12. Years 4 to 6.
+      </p>
+      <p class="school" data-swash-sample="name" data-swash-needs="the school's real name">
+        Alder Lane Primary
+      </p>
+      <p class="count">2 / 3</p>
+    </section>
+
+    <section
+      id="frame-3"
+      data-swash-id="frame-3"
+      role="img"
+      aria-label="Frame 3 of 3. Sign up by 4 April, at the school office or through your child's teacher. A red circle floats beside the words."
+    >
+      <svg class="art" viewBox="0 0 1080 1350" aria-hidden="true">
+        <circle cx="790" cy="665" r="150" fill="#c4271d" />
+        <rect
+          x="540"
+          y="700"
+          width="56"
+          height="56"
+          fill="#151412"
+          transform="rotate(-14 568 728)"
+        />
+        <!-- The bar enters where frame 2's left (y = 905.2 at the edge) and ends inside the frame. -->
+        <polygon points="-100,912.2 700,856.2 700,900.2 -100,956.2" fill="#c4271d" />
+      </svg>
+      <h1 data-headline>Sign up by 4&nbsp;April</h1>
+      <p
+        class="detail"
+        data-swash-sample="figure"
+        data-swash-needs="the real deadline and where to sign up"
+      >
+        At the school office, or ask your child's teacher.
+      </p>
+      <p class="school" data-swash-sample="name" data-swash-needs="the school's real name">
+        Alder Lane Primary
+      </p>
+      <p class="count">3 / 3</p>
+    </section>
+  </body>
+</html>

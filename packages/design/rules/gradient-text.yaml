@@ -1,0 +1,12 @@
+id: gradient-text
+family: named-defaults
+tier: style
+budgetPer: page
+statement: Text filled with a gradient is a common default of generated design; it needs a reason.
+guidance: Use gradient text when the brand, the aesthetic, the sector or the brief gives a reason, and record it; otherwise set text in a solid colour from the system and put any gradient behind it.
+why: Gradient-filled headings are a common default of generated design, and the colour changes across the words make contrast hard to keep.
+params:
+  maximum: 0
+detectors:
+  - { id: css-gradient-text, kind: static, formats: [css, html] }
+exceptions: with-reason

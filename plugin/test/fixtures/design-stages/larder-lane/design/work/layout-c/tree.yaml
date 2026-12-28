@@ -1,0 +1,23 @@
+id: layout-c
+goal: The host answers "can I seat them, and who is coming?" at a glance and acts in a tap.
+order: ordered
+children:
+  - id: frame
+    goal: Keep the restaurant's name, tonight's date and the add action in one place on every screen.
+    weight: frame
+  - id: next
+    goal: Put who is due in the next 45 minutes first and large, with allergies and the arrive and seat actions.
+    weight: lead
+    form: a column of large entries
+    why: during service the next arrivals are what the host acts on; everything else is planning
+    rejected: [a table row among the rest]
+  - id: night
+    goal: Show the night as a time grid, each half hour's covers against 40 seats beside the names arriving in it.
+    weight: support
+    form: a time grid of bars and names
+    why: one row per half hour carries capacity and arrivals together, compactly
+    rejected: [a chart above a table]
+  - id: add-panel
+    goal: Take a walk-in or a phoned booking without leaving the view.
+    aside: true
+    form: a panel over the view

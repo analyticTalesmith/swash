@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-foxing
+    url: https://en.wikipedia.org/wiki/Foxing
+    title: Foxing
+    licence: quote
+    read: 2026-12-11
+    informed: 'foxing: brown spots on old paper and their suspected causes'
+  - id: mhnsw-conservation-qanda-foxing-explained
+    url: https://mhnsw.au/guides/conservation-qanda-foxing-explained/
+    title: 'Conservation Q&A: "foxing" explained'
+    licence: facts-only
+    read: 2026-12-11
+    informed: what foxing looks like and why it appears
+  - id: saa-dictionary-foxing
+    url: https://dictionary.archivists.org/entry/foxing.html
+    title: 'SAA Dictionary: foxing'
+    licence: facts-only
+    read: 2026-12-11
+    informed: definition of foxing as reddish-brown spotting

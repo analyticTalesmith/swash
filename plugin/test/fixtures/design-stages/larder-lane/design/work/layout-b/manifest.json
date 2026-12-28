@@ -1,0 +1,8 @@
+{
+  "id": "layout-b",
+  "stage": "layout",
+  "medium": "web-app",
+  "canvas": "phone",
+  "register": "functional",
+  "decision": "layout-by-half-hour"
+}

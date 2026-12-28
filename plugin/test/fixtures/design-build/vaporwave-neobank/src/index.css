@@ -1,0 +1,209 @@
+/*
+ * Theme: vaporwave, themed, for a neobank home screen (medium app, sector finance).
+ * Colour reason: no brand colour yet, so surfaces and accents come from the kit's colour character (pink and
+ * cyan on dusk violet, old-OS grey and teal inside window frames); money, forms and errors stay plain ink on
+ * steady surfaces, as finance asks.
+ * Scales from the ramp tool (seeds #ff71ce, #00cdfe, #2b1b4d, #ff6b8b, #ffb38a, #008080); every text and
+ * control pair checked with the contrast tool, the accent set with the color-vision tool; type steps from the
+ * type-scale tool (ratio 1.25).
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  /* The kit's display face: a default system serif, set wide. Body text stays Geist. */
+  --font-display: 'Times New Roman', Times, serif;
+  --tracking-vapor: 0.3em;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  /* The aesthetic's own: the old desktop window and the sunset horizon. */
+  --color-window: var(--window);
+  --color-window-foreground: var(--window-foreground);
+  --color-window-title: var(--window-title);
+  --color-window-title-foreground: var(--window-title-foreground);
+  --color-window-bevel-light: var(--window-bevel-light);
+  --color-window-bevel-dark: var(--window-bevel-dark);
+  --color-sky-top: var(--sky-top);
+  --color-sky-horizon: var(--sky-horizon);
+  --color-sun-top: var(--sun-top);
+  --color-sun-bottom: var(--sun-bottom);
+  --color-grid-line: var(--grid-line);
+  --shadow-window:
+    inset 1px 1px 0 var(--window-bevel-light), inset -1px -1px 0 var(--window-bevel-dark),
+    4px 4px 0 var(--window-bevel-dark);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Type steps from the type-scale tool (ratio 1.25). */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.8rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.563rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.953rem;
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 2.441rem;
+  --text-3xl--line-height: 1.3;
+  --text-4xl: 3.052rem;
+  --text-4xl--line-height: 1.25;
+}
+
+/* Slow, like a slowed track: the grid floor drifts one cell every eight seconds. */
+@theme {
+  --animate-grid-drift: grid-drift 8s linear infinite;
+  @keyframes grid-drift {
+    to {
+      background-position: 0 2.5rem;
+    }
+  }
+}
+
+/* Dusk: the kit's deep violet, the screen's everyday theme. */
+:root {
+  --background: #270055;
+  --foreground: #f2efff;
+  --card: #300066;
+  --card-foreground: #f2efff;
+  --popover: #300066;
+  --popover-foreground: #f2efff;
+  --primary: #ff71ce;
+  --primary-foreground: #3d002c;
+  --secondary: #00cdfe;
+  --secondary-foreground: #00242f;
+  --muted: #5300a8;
+  --muted-foreground: #cfc1ff;
+  --accent: #5300a8;
+  --accent-foreground: #f2efff;
+  --destructive: #ff6b8b;
+  --border: #5300a8;
+  --input: #b196ff;
+  --ring: #00cdfe;
+  --chart-1: #ff71ce;
+  --chart-2: #00cdfe;
+  --chart-3: #b196ff;
+  --chart-4: #05ffa1;
+  --chart-5: #ffb38a;
+  /* Old interface windows have square corners. */
+  --radius: 0.25rem;
+  --sidebar: #300066;
+  --sidebar-foreground: #f2efff;
+  --sidebar-primary: #ff71ce;
+  --sidebar-primary-foreground: #3d002c;
+  --sidebar-accent: #5300a8;
+  --sidebar-accent-foreground: #f2efff;
+  --sidebar-border: #5300a8;
+  --sidebar-ring: #00cdfe;
+  --window: #e6e0ff;
+  --window-foreground: #270055;
+  --window-title: #006666;
+  --window-title-foreground: #f2efff;
+  --window-bevel-light: #f2efff;
+  --window-bevel-dark: #5300a8;
+  --sky-top: #5300a8;
+  --sky-horizon: #ff71ce;
+  --sun-top: #ffb38a;
+  --sun-bottom: #ff71ce;
+  --grid-line: #00cdfe;
+}
+
+/* Night: the same mall after closing, a shade deeper. */
+.dark {
+  --background: #23005a;
+  --foreground: #f1f0ff;
+  --card: #2f0073;
+  --card-foreground: #f1f0ff;
+  --popover: #2f0073;
+  --popover-foreground: #f1f0ff;
+  --primary: #ff71ce;
+  --primary-foreground: #3d002c;
+  --secondary: #00cdfe;
+  --secondary-foreground: #00242f;
+  --muted: #4f00b7;
+  --muted-foreground: #cac4ff;
+  --accent: #4f00b7;
+  --accent-foreground: #f1f0ff;
+  --destructive: #ff6b8b;
+  --border: #4f00b7;
+  --input: #aa9cff;
+  --ring: #00cdfe;
+  --chart-1: #ff71ce;
+  --chart-2: #00cdfe;
+  --chart-3: #aa9cff;
+  --chart-4: #05ffa1;
+  --chart-5: #ffb38a;
+  --sidebar: #2f0073;
+  --sidebar-foreground: #f1f0ff;
+  --sidebar-primary: #ff71ce;
+  --sidebar-primary-foreground: #3d002c;
+  --sidebar-accent: #4f00b7;
+  --sidebar-accent-foreground: #f1f0ff;
+  --sidebar-border: #4f00b7;
+  --sidebar-ring: #00cdfe;
+  --window: #e4e1ff;
+  --window-foreground: #23005a;
+  --window-title: #006666;
+  --window-title-foreground: #f1f0ff;
+  --window-bevel-light: #f1f0ff;
+  --window-bevel-dark: #4f00b7;
+  --sky-top: #4f00b7;
+  --sky-horizon: #ff71ce;
+  --sun-top: #ffb38a;
+  --sun-bottom: #ff71ce;
+  --grid-line: #00cdfe;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

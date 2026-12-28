@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · Tally</title>
+    <link rel="stylesheet" href="design/css/index.css" />
+    <link rel="stylesheet" href="styles/settings.css" />
+  </head>
+  <body>
+    <!-- The workspace name and web address are sample values until the app supplies the real ones. -->
+    <main>
+      <header class="page-head">
+        <h1>Settings</h1>
+        <p>
+          Workspace settings change Tally for everyone in
+          <span class="workspace-name-text">Northwind Studio</span>. Your preferences change it only
+          for you.
+        </p>
+      </header>
+
+      <div class="changes">
+        <section class="settings-group" aria-labelledby="general-h">
+          <h2 id="general-h">General</h2>
+          <p class="help">
+            Everyone in <span class="workspace-name-text">Northwind Studio</span> sees these.
+            Changes wait for Save.
+          </p>
+          <form class="panel" id="general-form" novalidate>
+            <div class="text-field" id="name-field">
+              <div class="label-row">
+                <label for="workspace-name">Workspace name</label
+                ><span class="changed" hidden>changed</span>
+              </div>
+              <input
+                id="workspace-name"
+                name="name"
+                type="text"
+                value="Northwind Studio"
+                autocomplete="off"
+                aria-describedby="workspace-name-reason workspace-name-help"
+              />
+              <p class="reason" id="workspace-name-reason" hidden></p>
+              <p class="help" id="workspace-name-help">
+                Every member and every invite shows this name.
+              </p>
+            </div>
+            <div class="text-field" id="address-field">
+              <div class="label-row">
+                <label for="web-address">Web address</label
+                ><span class="changed" hidden>changed</span>
+              </div>
+              <input
+                id="web-address"
+                name="address"
+                type="text"
+                value="tally.app/northwind"
+                autocomplete="off"
+                aria-describedby="web-address-help"
+              />
+              <p class="help" id="web-address-help">Other people see this address.</p>
+            </div>
+            <div class="save-bar" role="region" aria-label="Unsaved changes" hidden>
+              <p class="save-status">Unsaved changes</p>
+              <div class="save-actions">
+                <button class="button" type="button" id="cancel">Cancel</button>
+                <button class="button primary" type="submit" id="save">Save</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-group" aria-labelledby="preferences-h">
+          <h2 id="preferences-h">Your preferences</h2>
+          <p class="help">Only you see these. Each one saves when you flip it.</p>
+          <div class="panel">
+            <div class="switch-setting" id="digests-setting">
+              <div class="switch-row">
+                <span id="digests-label">Email digests</span>
+                <button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  aria-labelledby="digests-label"
+                  aria-describedby="digests-failed"
+                ></button>
+              </div>
+              <p class="switch-failed" id="digests-failed" hidden>
+                <span>Couldn't turn on email digests.</span
+                ><button class="button link" type="button">Try again</button>
+              </p>
+            </div>
+            <div class="switch-setting" id="compact-setting">
+              <div class="switch-row">
+                <span id="compact-label">Compact display</span>
+                <button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-labelledby="compact-label"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="danger-zone" aria-labelledby="danger-h">
+        <h2 id="danger-h">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 2 1 21h22L12 2Zm0 6 .01 0L12 8Zm-1 2h2v5h-2v-5Zm0 7h2v2h-2v-2Z"
+            />
+          </svg>
+          Danger zone
+        </h2>
+        <p class="help">These cannot be undone.</p>
+        <div class="panel">
+          <div class="danger-row">
+            <p>Remove every member</p>
+            <button
+              class="button danger"
+              type="button"
+              id="remove-start"
+              aria-label="Remove every member"
+              aria-expanded="false"
+              aria-controls="remove-confirm"
+            >
+              Remove all
+            </button>
+            <div class="confirm" id="remove-confirm" hidden>
+              <label for="remove-name"
+                >Type <strong class="workspace-name-text">Northwind Studio</strong> to
+                confirm</label
+              >
+              <input class="confirm-input" id="remove-name" type="text" autocomplete="off" />
+              <div class="confirm-actions">
+                <button class="button" type="button" id="remove-cancel">Cancel</button>
+                <button class="button danger-primary" type="button" id="remove-final" disabled>
+                  Remove every member
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="danger-row">
+            <p>Delete workspace</p>
+            <button
+              class="button danger"
+              type="button"
+              id="delete-start"
+              aria-label="Delete workspace"
+              aria-expanded="false"
+              aria-controls="delete-confirm"
+            >
+              Delete
+            </button>
+            <div class="confirm" id="delete-confirm" hidden>
+              <label for="confirm-name"
+                >Type <strong class="workspace-name-text">Northwind Studio</strong> to
+                confirm</label
+              >
+              <input class="confirm-input" id="confirm-name" type="text" autocomplete="off" />
+              <div class="confirm-actions">
+                <button class="button" type="button" id="delete-cancel">Cancel</button>
+                <button class="button danger-primary" type="button" id="delete-final" disabled>
+                  Delete workspace
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="visually-hidden" role="status" id="announce"></p>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const form = $('general-form');
+      const bar = form.querySelector('.save-bar');
+      const status = form.querySelector('.save-status');
+      const fields = [
+        { input: $('workspace-name'), box: $('name-field'), label: 'Workspace name' },
+        { input: $('web-address'), box: $('address-field'), label: 'Web address' },
+      ];
+      const saved = Object.fromEntries(fields.map((f) => [f.input.name, f.input.value]));
+      const nameReason = $('workspace-name-reason');
+
+      function refresh() {
+        let dirty = false;
+        for (const f of fields) {
+          const changed = f.input.value !== saved[f.input.name];
+          f.box.querySelector('.changed').hidden = !changed;
+          dirty ||= changed;
+        }
+        bar.hidden = !dirty;
+        return dirty;
+      }
+      function clearReason() {
+        nameReason.hidden = true;
+        $('workspace-name').removeAttribute('aria-invalid');
+      }
+      function showSaving() {
+        status.textContent = 'Saving…';
+        $('save').disabled = true;
+      }
+      function showFailed(reason) {
+        status.textContent = 'Unsaved changes';
+        $('save').disabled = false;
+        nameReason.textContent = reason;
+        nameReason.hidden = false;
+        $('workspace-name').setAttribute('aria-invalid', 'true');
+        $('announce').textContent = reason;
+      }
+      function save() {
+        const first = fields.find((f) => f.input.value !== saved[f.input.name]);
+        if (!first) return;
+        showSaving();
+        setTimeout(() => {
+          for (const f of fields) saved[f.input.name] = f.input.value;
+          for (const el of document.querySelectorAll('.workspace-name-text'))
+            el.textContent = saved.name;
+          status.textContent = 'Unsaved changes';
+          $('save').disabled = false;
+          clearReason();
+          refresh();
+          $('announce').textContent = `${first.label} saved`;
+          first.input.focus();
+        }, 600);
+      }
+
+      for (const f of fields) f.input.addEventListener('input', refresh);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        save();
+      });
+      $('cancel').addEventListener('click', () => {
+        for (const f of fields) f.input.value = saved[f.input.name];
+        clearReason();
+        refresh();
+        fields[0].input.focus();
+      });
+      addEventListener('beforeunload', (e) => {
+        if (refresh()) e.preventDefault();
+      });
+
+      for (const sw of document.querySelectorAll('.switch')) {
+        sw.addEventListener('click', () => {
+          sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true'));
+          $('digests-failed').hidden = true;
+        });
+      }
+
+      function confirmAction(prefix, inputId) {
+        const start = $(`${prefix}-start`);
+        const box = $(`${prefix}-confirm`);
+        const input = $(inputId);
+        const final = $(`${prefix}-final`);
+        function open() {
+          box.hidden = false;
+          start.hidden = true;
+          start.setAttribute('aria-expanded', 'true');
+          input.focus();
+        }
+        start.addEventListener('click', open);
+        $(`${prefix}-cancel`).addEventListener('click', () => {
+          box.hidden = true;
+          input.value = '';
+          final.disabled = true;
+          start.hidden = false;
+          start.setAttribute('aria-expanded', 'false');
+          start.focus();
+        });
+        input.addEventListener('input', () => {
+          final.disabled = input.value !== saved.name;
+        });
+        return open;
+      }
+      const openDelete = confirmAction('delete', 'confirm-name');
+      const openRemove = confirmAction('remove', 'remove-name');
+
+      // Show a named state for review: settings.html?state=dirty, saving, failed, switch-failed, confirming or confirming-remove.
+      const state = new URLSearchParams(location.search).get('state');
+      if (['dirty', 'saving', 'failed'].includes(state)) {
+        $('workspace-name').value = 'Northwind Studio Team';
+        refresh();
+      }
+      if (state === 'saving') showSaving();
+      if (state === 'failed') showFailed('That name is taken. Try another.');
+      if (state === 'switch-failed') $('digests-failed').hidden = false;
+      if (state === 'confirming') {
+        openDelete();
+        $('confirm-name').value = 'Northwind';
+      }
+      if (state === 'confirming-remove') {
+        openRemove();
+        $('remove-name').value = 'Northwind';
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+sources:
+  - id: nng-mobile-navigation-patterns
+    url: https://www.nngroup.com/articles/mobile-navigation-patterns/
+    title: Basic Patterns for Mobile Navigation
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'visible bottom navigation versus hidden menus and gestures on a phone'
+  - id: mslearn-windows-navigation-basics
+    url: https://learn.microsoft.com/en-us/windows/apps/design/basics/navigation-basics
+    title: Navigation basics for Windows apps
+    licence: quote
+    read: 2026-12-11
+    informed: 'navigation that stays put, shows where people are and gives a way back'
+  - id: nng-consistency-and-standards
+    url: https://www.nngroup.com/articles/consistency-and-standards/
+    title: 'Maintain Consistency and Adhere to Standards (Usability Heuristic #4)'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'consistent placement of actions and platform conventions'
+  - id: nng-empty-state-interface-design
+    url: https://www.nngroup.com/articles/empty-state-interface-design/
+    title: 'Designing Empty States in Complex Applications: 3 Guidelines'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'designing the empty state, not only the full one'
+  - id: nng-touch-target-size
+    url: https://www.nngroup.com/articles/touch-target-size/
+    title: Touch Targets on Touchscreens
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'touch targets people can see and hit'

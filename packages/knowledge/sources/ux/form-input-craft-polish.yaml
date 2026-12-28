@@ -1,0 +1,25 @@
+sources:
+  - id: govuk-passwords
+    url: https://design-system.service.gov.uk/patterns/passwords/
+    title: Passwords
+    licence: quote
+    read: 2026-12-11
+    informed: show and hide password controls and avoiding strict password rules
+  - id: nng-errors-forms-design-guidelines
+    url: https://www.nngroup.com/articles/errors-forms-design-guidelines/
+    title: 10 Design Guidelines for Reporting Errors in Forms
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'validation timing, inline error placement and error messages that name the fix'
+  - id: nng-required-fields
+    url: https://www.nngroup.com/articles/required-fields/
+    title: Marking Required Fields in Forms
+    licence: facts-only
+    read: 2026-12-11
+    informed: marking required fields with an asterisk rather than colour alone
+  - id: govuk-dates
+    url: https://design-system.service.gov.uk/patterns/dates/
+    title: Dates
+    licence: quote
+    read: 2026-12-11
+    informed: 'when to use separate date fields versus a calendar picker, and memorable dates such as birth dates'

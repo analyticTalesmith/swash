@@ -1,0 +1,25 @@
+sources:
+  - id: webdev-viewport-units
+    url: https://web.dev/blog/viewport-units
+    title: 'The large, small, and dynamic viewport units'
+    licence: quote
+    read: 2026-12-11
+    informed: dvh versus vh and mobile browser toolbars changing the viewport
+  - id: mdn-css-length
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length
+    title: '<length> CSS type'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the small, large and dynamic viewport units'
+  - id: nng-page-fold-manifesto
+    url: https://www.nngroup.com/articles/page-fold-manifesto/
+    title: 'The Fold Manifesto: Why the Page Fold Still Matters'
+    licence: facts-only
+    read: 2026-12-11
+    informed: what goes in the first screen and why visible proof and signposts matter above the fold
+  - id: wikipedia-hicks-law
+    url: https://en.wikipedia.org/wiki/Hick%27s_law
+    title: "Hick's law"
+    licence: quote
+    read: 2026-12-11
+    informed: 'more choices raising decision time, behind a single primary call to action'

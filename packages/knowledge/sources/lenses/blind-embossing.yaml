@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-paper-embossing
+    url: https://en.wikipedia.org/wiki/Paper_embossing
+    title: Paper embossing
+    licence: quote
+    read: 2026-12-11
+    informed: 'embossing and debossing paper with dies, including blind embossing without ink or foil'
+  - id: billerud-ed-6-embossing-and-foil-stamping
+    url: https://www.billerud.com/trends-and-cases/all/this-is-ed/ed-6-embossing-and-foil-stamping
+    title: 'Ed #6 Embossing and Foil Stamping'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'embossing as raised relief from a die, and board qualities that hold it'
+  - id: mdn-svg-fespecularlighting
+    url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feSpecularLighting
+    title: '<feSpecularLighting>'
+    licence: quote
+    read: 2026-12-11
+    informed: lighting a surface from one direction to suggest relief in SVG

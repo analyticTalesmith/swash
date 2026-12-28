@@ -1,0 +1,70 @@
+id: direction-biophilic
+goal: Someone who has lost notes across devices starts using Lumen free, trusting their notes will follow them.
+order: ordered
+children:
+  - id: header
+    goal: Tell the reader whose page this is.
+    weight: frame
+  - id: hero
+    goal: Give a ready reader everything they need to start in the first screen, the proof compressed just above the one button.
+    weight: lead
+    order: ordered
+    children:
+      - id: problem
+        goal: Name the problem the reader arrived with, as a question they answer yes to.
+        weight: support
+      - id: promise
+        goal: Say what Lumen is for, in the page's existing headline.
+        weight: lead
+      - id: lead
+        goal: Expand the promise, in the page's existing lead line.
+      - id: proof
+        goal: Show in one glance how notes follow them and on which devices, so the ask comes after the proof.
+        order: ordered
+        form: a ruled strip with one sentence and a row of labelled icons
+        why: a sentence and three names are enough for a ready reader; the full steps sit below for a doubting one
+        rejected: [the full steps in the first screen]
+        children:
+          - id: sync-line
+            goal: Say in one sentence how notes follow them.
+          - id: devices
+            goal: Name the devices it covers.
+            order: unordered
+            form: a row of labelled icons
+            why: peers of the same kind, recognised at a glance
+            rejected: [cards]
+            children:
+              - id: device-phone
+                goal: Name the phone.
+              - id: device-tablet
+                goal: Name the tablet.
+              - id: device-computer
+                goal: Name the computer.
+      - id: act
+        goal: Let the reader start with one action.
+        order: ordered
+        children:
+          - id: start
+            goal: Start using Lumen.
+            weight: lead
+          - id: fine-print
+            goal: Say it is free for personal use, so starting feels risk-free.
+            aside: true
+            weight: detail
+      - id: hero-picture
+        goal: Show the same note on all three devices, so the promise is seen as well as read.
+        weight: support
+  - id: how-it-works
+    goal: Give a doubting reader the steps of how notes follow them, below the ask.
+    weight: detail
+    order: ordered
+    form: numbered steps
+    why: syncing is a sequence; three short steps tell it without technical claims
+    rejected: [cards, a diagram]
+    children:
+      - id: step-write
+        goal: Start where the reader is, writing on whatever device is at hand.
+      - id: step-open
+        goal: Move to another device.
+      - id: step-there
+        goal: Land the payoff, the note is there.

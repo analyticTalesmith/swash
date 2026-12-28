@@ -1,0 +1,25 @@
+sources:
+  - id: apg-disclosure-navigation
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+    title: Example Disclosure Navigation Menu
+    licence: quote
+    read: 2026-12-11
+    informed: 'a toggle button with aria-expanded and aria-controls, and aria-current for the current page'
+  - id: apg-dialog-modal
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+    title: Dialog (Modal) Pattern
+    licence: quote
+    read: 2026-12-11
+    informed: 'focus trap, Escape to close and returning focus for a modal drawer'
+  - id: wcag-target-size-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+    title: 'Understanding Success Criterion 2.5.8: Target Size (Minimum)'
+    licence: quote
+    read: 2026-12-11
+    informed: minimum target size for the hamburger toggle and tab items
+  - id: android-navigation-bar
+    url: https://developer.android.com/develop/ui/compose/components/navigation-bar?hl=en
+    title: Navigation bar
+    licence: quote
+    read: 2026-12-11
+    informed: a bottom navigation bar with three to five labelled destinations and a distinct active item

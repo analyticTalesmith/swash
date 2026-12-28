@@ -1,0 +1,23 @@
+id: palette-orange-green
+family: named-defaults
+tier: style
+budgetPer: page
+statement: A cream page with deep green ink or a marigold accent, or a cream or orange wash with green accents, is a common default of generated design; it needs a reason.
+guidance: "Take the page's background and accent colours from the brand first, then the aesthetic, then the sector. A cream page with deep green or marigold, or a cream or orange wash with green accents, is fine when one of them gives the reason, recorded before building."
+why: In twelve plain builds a cream page with deep green ink and a marigold accent was the one look nine of them fell into, so without a reason it reads as no choice at all.
+params:
+  maximum: 0
+  washHues: [60, 100]
+  washMinimumChroma: 0.02
+  accentHues: [120, 180]
+  creamHues: [80, 100]
+  creamMinimumChroma: 0.006
+  creamMinimumLightness: 0.93
+  deepGreenHues: [155, 185]
+  deepGreenMinimumChroma: 0.03
+  deepGreenMaximumLightness: 0.4
+  marigoldHues: [70, 90]
+  marigoldMinimumChroma: 0.12
+detectors:
+  - { id: rendered-palette-orange-green, kind: rendered, formats: [] }
+exceptions: with-reason

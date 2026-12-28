@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-swash-preview>
+  <!-- Shows a printed piece as an object: a card lying on a table, a label on its jar, or a box folded and standing, from
+       pictures of its own art, so the picture never drifts from what will print. Copy it beside those pictures and set
+       the values below (printed-piece.md says how). All sizes are inches; each piece is drawn as large as fits. -->
+  <head>
+    <meta charset="utf-8" />
+    <title>As an object</title>
+    <style>
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(circle at 30% 20%, #efece7, #d9d4cc 60%, #c4beb5);
+      }
+      body > *,
+      .scene * {
+        position: absolute;
+      }
+      .scene {
+        inset: 0;
+        perspective: 2400px;
+      }
+      .box {
+        transform-style: preserve-3d;
+        transform: rotateX(-20deg) rotateY(-30deg);
+      }
+      .face {
+        overflow: hidden;
+      }
+      .shade {
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const show = 'box'; // 'card', 'jar' or 'box'
+      // Each side's picture and its size, with the 1/8 in past the cut.
+      const card = {
+        front: 'export/index-front.png',
+        back: 'export/index-back.png',
+        width: 3.75,
+        height: 2.25,
+      };
+      // The label's picture and size, with the 1/8 in past the cut; then the jar: how wide it is, how tall its straight
+      // side is, the color of what is in it (or of the jar) and of its lid.
+      const jar = {
+        label: 'export/index-art.png',
+        width: 4.25,
+        height: 3.25,
+        across: 2.75,
+        side: 3.4,
+        contents: '#6d1023',
+        lid: '#c9c5bd',
+      };
+      // The picture of the flat sheet and its pixels to an inch, then where the three faces that are seen lie on it, as
+      // drawn there. `turn` is how far a wall turns clockwise (0, 90, 180, 270) to have its top edge up. For the lid it
+      // is how far it turns to have its hinge at the bottom, and `hinge` is the wall it hangs from: front, back, left
+      // or right.
+      const box = {
+        picture: 'export/index-art.png',
+        inch: 192,
+        front: { x: 5, y: 2, width: 3, height: 4, turn: 0 },
+        side: { x: 8, y: 2, width: 1, height: 4, turn: 0 }, // the wall on the front's right
+        lid: { x: 5, y: 1, width: 3, height: 1, turn: 0, hinge: 'front' },
+      };
+
+      const BLEED = 0.125;
+      const image = (file) =>
+        new Promise((done, fail) => {
+          const picture = new Image();
+          picture.onload = () => done(picture);
+          picture.onerror = () => fail(new Error(`No picture at ${file}`));
+          picture.src = file;
+        });
+      /** A piece of a picture, `at` in inches from its top left, turned clockwise about its middle; its box is as it stands. */
+      const face = (picture, inch, at, turn, zoom, style, shade = 'none') => {
+        const [w, h] = [at.width * zoom, at.height * zoom];
+        const [across, down] = turn % 180 ? [h, w] : [w, h];
+        const scale = zoom / inch;
+        return `<div class="face" style="width:${across}px;height:${down}px;${style}">
+          <div style="left:${(across - w) / 2}px;top:${(down - h) / 2}px;width:${w}px;height:${h}px;transform:rotate(${turn}deg);
+            background:url('${picture.src}') ${-at.x * zoom}px ${-at.y * zoom}px / ${picture.width * scale}px ${picture.height * scale}px no-repeat"></div>
+          <div class="shade" style="background:${shade}"></div></div>`;
+      };
+
+      // Two cards on a table seen from above, lit from the top left: the front lies over a corner of the back, so its
+      // shadow falls farther.
+      async function showCard() {
+        const [front, back] = await Promise.all([card.front, card.back].map(image));
+        const at = {
+          x: BLEED,
+          y: BLEED,
+          width: card.width - 2 * BLEED,
+          height: card.height - 2 * BLEED,
+        };
+        const zoom = Math.min(560 / at.width, 400 / at.height);
+        const [w, h] = [at.width * zoom, at.height * zoom];
+        const light = 'linear-gradient(135deg, #ffffff26, #0000 45%, #0000001c)';
+        const lying = (picture, x, y, turn, shadow) =>
+          `<div style="left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;transform:rotate(${turn}deg);filter:${shadow}">${face(picture, picture.width / card.width, at, 0, zoom, 'position:absolute', light)}</div>`;
+        return (
+          lying(
+            back,
+            730,
+            235,
+            7,
+            'drop-shadow(1px 2px 1px #0006) drop-shadow(3px 5px 5px #0003)',
+          ) +
+          lying(
+            front,
+            355,
+            480,
+            -5,
+            'drop-shadow(2px 3px 2px #0006) drop-shadow(8px 14px 12px #0004)',
+          )
+        );
+      }
+
+      // A jar seen level with its label. The label is drawn a column at a time, as the curve shows it.
+      async function showJar() {
+        const picture = await image(jar.label);
+        const cut = { width: jar.width - 2 * BLEED, height: jar.height - 2 * BLEED };
+        if (cut.height > jar.side || cut.width > jar.across * Math.PI)
+          throw new Error(
+            `A ${cut.width} by ${cut.height} in label does not fit a jar ${jar.across} in across with ${jar.side} in of straight side`,
+          );
+        const [lid, shoulder] = [0.5, 0.22];
+        const zoom = Math.min(560 / (jar.side + 2 * shoulder + lid), 620 / jar.across);
+        const width = Math.round(jar.across * zoom);
+        const [left, top] = [540 - width / 2, 70];
+        const body = top + lid * zoom;
+        const height = (jar.side + 2 * shoulder) * zoom;
+        const round = `linear-gradient(90deg, #0009, #0003 12%, #fff4 24%, #fff0 42%, #0000 62%, #0007 94%, #0009)`;
+        document.body.innerHTML = `
+          <div style="left:${left + 10}px;top:${body + height - 26}px;width:${width * 1.35}px;height:44px;border-radius:50%;background:#2a201866;filter:blur(16px)"></div>
+          <div style="left:${left + 6}px;top:${body + height - 12}px;width:${width - 6}px;height:18px;border-radius:50%;background:#1a1410aa;filter:blur(5px)"></div>
+          <div style="left:${left}px;top:${body}px;width:${width}px;height:${height}px;border-radius:${shoulder * zoom}px;background:${round}, ${jar.contents}"></div>
+          <canvas width="${width}" height="${Math.round(cut.height * zoom)}" style="left:${left}px;top:${body + (height - cut.height * zoom) / 2}px"></canvas>
+          <div style="left:${left + width * 0.05}px;top:${top}px;width:${width * 0.9}px;height:${lid * zoom + 4}px;border-radius:7px 7px 3px 3px;background:${round}, ${jar.lid};box-shadow:0 3px 4px #0005"></div>`;
+        const drawn = document.querySelector('canvas');
+        const context = drawn.getContext('2d');
+        const radius = width / 2;
+        const inch = picture.width / jar.width;
+        for (let x = 0; x < width; x++) {
+          const angle = Math.asin((x + 0.5 - radius) / radius);
+          const along = (angle * jar.across) / 2 + jar.width / 2;
+          if (along < BLEED || along > jar.width - BLEED) continue;
+          const slice = Math.min(inch / zoom / Math.cos(angle), 0.2 * inch);
+          context.drawImage(
+            picture,
+            ...[along * inch - slice / 2, BLEED * inch, slice, cut.height * inch],
+            ...[x, 0, 1, drawn.height],
+          );
+          // Paper is matte: it darkens toward the edges, more on the side away from the light.
+          context.fillStyle = `rgba(20, 12, 8, ${(1 - Math.cos(angle + 0.35)) * 0.62})`;
+          context.fillRect(x, 0, 1, drawn.height);
+        }
+      }
+
+      // A box standing on a table, its front to the left and its right wall in shade, casting its shadow behind it.
+      async function showBox() {
+        const { front, side, lid } = box;
+        const picture = await image(box.picture);
+        const standing = (at, turn) => (turn % 180 ? [at.height, at.width] : [at.width, at.height]);
+        const lidTurn = (lid.turn + { front: 0, left: 90, back: 180, right: 270 }[lid.hinge]) % 360;
+        const [across, tall] = standing(front, front.turn);
+        const [deep, sideTall] = standing(side, side.turn);
+        const [lidAcross, lidDeep] = standing(lid, lidTurn);
+        for (const [what, is, needs] of [
+          ['side is as tall as the front', sideTall, tall],
+          ['lid is as wide as the front', lidAcross, across],
+          ['lid is as deep as the side', lidDeep, deep],
+        ])
+          if (Math.abs(is - needs) > 0.25)
+            throw new Error(
+              `Check the sizes and turns: the ${what} on a box, and here ${is} in meets ${needs} in`,
+            );
+        // The turned and tilted box spans about this much of the picture, in inches.
+        const zoom = Math.min(
+          800 / (across * 0.87 + deep * 0.5),
+          540 / (tall * 0.94 + (across * 0.5 + deep * 0.87) * 0.34),
+        );
+        const [w, h, d] = [across * zoom, tall * zoom, deep * zoom];
+        const seen = (at, turn, style, shade) =>
+          face(picture, box.inch, at, turn, zoom, style, shade);
+        const ground = (grow, x, z, style) =>
+          `<div style="left:${-grow}px;top:${h - d / 2 - grow}px;width:${w + 2 * grow}px;height:${d + 2 * grow}px;transform:translate3d(${x}px, 0, ${z}px) rotateX(90deg);${style}"></div>`;
+        document.body.innerHTML = `<div class="scene"><div class="box" style="left:${540 - w / 2}px;top:${375 - h / 2}px;width:${w}px;height:${h}px">
+          ${ground(0, h * 0.16, -h * 0.1, `background:#2a201855;filter:blur(${h * 0.07}px)`)}
+          ${ground(3, 0, 0, 'background:#1a1410cc;filter:blur(5px)')}
+          ${seen(front, front.turn, `transform:translateZ(${d / 2}px)`, 'linear-gradient(#0000 70%, #00000017)')}
+          ${seen(side, side.turn, `left:${w - d / 2}px;transform:rotateY(90deg)`, 'linear-gradient(90deg, #1a141048, #1a141066)')}
+          ${seen(lid, lidTurn, `top:${-d / 2}px;transform:rotateX(90deg)`, 'linear-gradient(#ffffff10, #ffffff24)')}
+        </div></div>`;
+      }
+
+      const pieces = { card: showCard, jar: showJar, box: showBox };
+      pieces[show]().then(
+        (html) => html && (document.body.innerHTML = html),
+        (error) => (document.body.textContent = error.message),
+      );
+    </script>
+  </body>
+</html>

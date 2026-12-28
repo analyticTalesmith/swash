@@ -1,0 +1,25 @@
+sources:
+  - id: carbon-ui-shell-header
+    url: https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-header/guidelines
+    title: UI shell header
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'header region with branding, global search and profile, separate from side navigation'
+  - id: nng-f-shaped-pattern-reading-web-content
+    url: https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/
+    title: 'F-Shaped Pattern of Reading: Misunderstood, But Still Relevant'
+    licence: facts-only
+    read: 2026-12-11
+    informed: scanning patterns that put the most important item top-left
+  - id: nng-dashboards-preattentive
+    url: https://www.nngroup.com/articles/dashboards-preattentive/
+    title: 'Dashboards: Making Charts and Graphs Easier to Understand'
+    licence: facts-only
+    read: 2026-12-11
+    informed: visual salience for critical elements and easy-to-read charts
+  - id: carbon-dashboards
+    url: https://www.carbondesignsystem.com/building-blocks/data-visualization/dashboards
+    title: Dashboards
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'dashboard content area of cards and charts, and keeping detail inline'

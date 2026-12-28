@@ -1,0 +1,13 @@
+sources:
+  - id: frontify-brand-guidelines
+    url: https://www.frontify.com/en/guide/brand-guidelines
+    title: 'Brand Guidelines: What They Are & How to Create Them'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "what a brand guideline covers: logo, palette, type, imagery and usage rules with do and don't examples"
+  - id: wikipedia-style-guide
+    url: https://en.wikipedia.org/wiki/Style_guide
+    title: Style guide
+    licence: quote
+    read: 2026-12-11
+    informed: style guides as a set of standards with rules for consistent use

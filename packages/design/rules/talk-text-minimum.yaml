@@ -1,0 +1,10 @@
+id: talk-text-minimum
+tier: guard
+statement: In a deck made for a talk, text is no smaller than the minimum size at the slide canvas.
+guidance: Set every piece of text on a talk slide at least this large, and move what will not fit that large (a source, a footnote, a long label) to the speaker's notes, or cut it or give it its own slide. A deck read alone is not held to this.
+why: A talk slide is read from the back of a room, often projected, for a few seconds; text below the minimum cannot be read there, and the audience either strains or stops listening.
+params:
+  minimumPx: 40
+detectors:
+  - { id: rendered-talk-text-minimum, kind: rendered, formats: [] }
+exceptions: with-reason

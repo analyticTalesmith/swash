@@ -1,0 +1,60 @@
+# What the design package ships: the rules the checker judges by (rules/, one file each with its guidance and why) and
+# the text the tools write into a user's repo (src/data/: DESIGN.md's fixed lines, notes, file names). Written in our own
+# words; brought in from the owner's own Prism and reworded since. The DESIGN.md layout follows Google's public schema and
+# the rules apply the WCAG standards, so their wording is compared with those pages.
+extensions: ['.ts', '.yaml']
+sources:
+  - id: google-design-md-spec
+    url: https://raw.githubusercontent.com/google-labs-code/design.md/main/docs/spec.md
+    title: DESIGN.md specification
+    licence: facts-only
+    read: 2026-12-19
+    informed: the sections, token groups and front matter the written DESIGN.md follows
+  - id: wcag-contrast-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+    title: 'Understanding Success Criterion 1.4.3: Contrast (Minimum)'
+    licence: quote
+    read: 2026-12-19
+    informed: contrast wording in notes the tools write; text-contrast-minimum
+  - id: wcag-non-text-contrast
+    url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+    title: 'Understanding Success Criterion 1.4.11: Non-text Contrast'
+    licence: quote
+    read: 2026-12-19
+    informed: non-text contrast wording; non-text-contrast-minimum, figure rules
+  - id: wcag-target-size-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+    title: 'Understanding Success Criterion 2.5.8: Target Size (Minimum)'
+    licence: quote
+    read: 2026-12-19
+    informed: touch target wording; touch-target-minimum
+  - id: wcag-reflow
+    url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+    title: 'Understanding Success Criterion 1.4.10: Reflow'
+    licence: facts-only
+    read: 2026-12-19
+    informed: content-fits, fits-the-canvas, text-size-relative
+  - id: wcag-use-of-color
+    url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+    title: 'Understanding Success Criterion 1.4.1: Use of Color'
+    licence: facts-only
+    read: 2026-12-19
+    informed: figure-key-matches-marks, figure-labels-clear
+  - id: wcag-animation-from-interactions
+    url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+    title: 'Understanding Success Criterion 2.3.3: Animation from Interactions'
+    licence: facts-only
+    read: 2026-12-19
+    informed: motion-reduced
+  - id: wcag-three-flashes
+    url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+    title: 'Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold'
+    licence: facts-only
+    read: 2026-12-25
+    informed: film-does-not-flash
+  - id: bps-digest-reading-rate
+    url: https://www.bps.org.uk/research-digest/most-comprehensive-review-date-finds-average-persons-reading-speed-slower
+    title: "Most comprehensive review to date finds the average person's reading speed is slower than previously thought (BPS Research Digest)"
+    licence: facts-only
+    read: 2026-12-25
+    informed: film-words-readable, from Brysbaert's review of 190 studies

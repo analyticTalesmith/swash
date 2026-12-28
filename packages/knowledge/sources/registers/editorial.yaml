@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-page-layout
+    url: https://en.wikipedia.org/wiki/Page_layout
+    title: Page layout
+    licence: quote
+    read: 2026-12-11
+    informed: 'arranging text and images on a page in publications and magazines'
+  - id: wikipedia-pull-quote
+    url: https://en.wikipedia.org/wiki/Pull_quote
+    title: Pull quote
+    licence: quote
+    read: 2026-12-11
+    informed: 'the pull quote as a moment of contrast in a long text'
+  - id: wikipedia-typography
+    url: https://en.wikipedia.org/wiki/Typography
+    title: Typography
+    licence: quote
+    read: 2026-12-11
+    informed: 'display faces for headlines and text faces for long reading'
+  - id: baymard-line-length-readability
+    url: https://baymard.com/research-articles/line-length-readability
+    title: 'Readability: The Optimal Line Length'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'lines too long to read comfortably'

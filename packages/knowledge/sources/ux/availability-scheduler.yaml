@@ -1,0 +1,25 @@
+sources:
+  - id: koalendar-time-zone-scheduling
+    url: https://koalendar.com/glossary/time-zone-scheduling
+    title: 'What is time zone scheduling?'
+    licence: facts-only
+    read: 2026-12-11
+    informed: showing the active time zone to the booker and reconciling host and booker zones
+  - id: wikipedia-time-zone
+    url: https://en.wikipedia.org/wiki/Time_zone
+    title: Time zone
+    licence: quote
+    read: 2026-12-11
+    informed: time zone offsets and daylight saving changes behind host and booker reconciliation
+  - id: wcag-use-of-color
+    url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+    title: 'Understanding Success Criterion 1.4.1: Use of Color'
+    licence: quote
+    read: 2026-12-11
+    informed: unavailable slots not distinguished by colour alone
+  - id: apg-grid
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
+    title: Grid (Interactive Tabular Data and Layout Containers) Pattern
+    licence: quote
+    read: 2026-12-11
+    informed: keyboard navigation across a grid of time slots

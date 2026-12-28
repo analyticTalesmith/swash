@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-kanban-development
+    url: https://en.wikipedia.org/wiki/Kanban_(development)
+    title: Kanban (development)
+    licence: quote
+    read: 2026-12-11
+    informed: status columns and work-in-progress limits on a kanban board
+  - id: atlassian-wip-limits
+    url: https://www.atlassian.com/agile/kanban/wip-limits
+    title: Working with WIP limits for kanban
+    licence: facts-only
+    read: 2026-12-11
+    informed: setting and showing WIP limits per column
+  - id: wcag-dragging-movements
+    url: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
+    title: 'Understanding Success Criterion 2.5.7: Dragging Movements'
+    licence: quote
+    read: 2026-12-11
+    informed: a non-dragging alternative for moving cards
+  - id: github-dnd-kit
+    url: https://github.com/clauderic/dnd-kit
+    title: 'dnd-kit: The modern toolkit for building drag and drop interfaces'
+    licence: facts-only
+    read: 2026-12-11
+    informed: dnd-kit as a React drag-and-drop toolkit with keyboard sensors and screen-reader announcements

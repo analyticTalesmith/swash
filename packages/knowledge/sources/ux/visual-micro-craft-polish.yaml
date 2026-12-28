@@ -1,0 +1,25 @@
+sources:
+  - id: mdn-css-focus-visible
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible
+    title: ':focus-visible CSS pseudo-class'
+    licence: quote
+    read: 2026-12-11
+    informed: 'showing the focus ring for keyboard but not mouse focus'
+  - id: csstricks-making-disabled-buttons-more-inclusive
+    url: https://css-tricks.com/making-disabled-buttons-more-inclusive/
+    title: 'Making Disabled Buttons More Inclusive'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'aria-disabled versus the disabled attribute'
+  - id: webdev-optimize-cls
+    url: https://web.dev/articles/optimize-cls
+    title: 'Optimize Cumulative Layout Shift'
+    licence: quote
+    read: 2026-12-11
+    informed: 'reserving image space to prevent layout shift'
+  - id: wcag-use-of-color
+    url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+    title: 'Understanding Success Criterion 1.4.1: Use of Color'
+    licence: quote
+    read: 2026-12-11
+    informed: 'never conveying state by colour alone'

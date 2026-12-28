@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-presentation-slide
+    url: https://en.wikipedia.org/wiki/Presentation_slide
+    title: Presentation slide
+    licence: quote
+    read: 2026-12-11
+    informed: 'what a slide is and its use beside a speaker'
+  - id: wikipedia-death-by-powerpoint
+    url: https://en.wikipedia.org/wiki/Death_by_PowerPoint
+    title: Death by PowerPoint
+    licence: quote
+    read: 2026-12-11
+    informed: 'text read aloud from slides, dense bullets and points revealed all at once'
+  - id: psu-cut-clutter-designing-slides-everyone-can-follow
+    url: https://www.ems.psu.edu/accessibility/cut-clutter-designing-slides-everyone-can-follow
+    title: 'Cut the Clutter: Designing Slides Everyone Can Follow'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'one idea per slide, minimal text and contrast that survives projection'
+  - id: guykawasaki-the-102030-rule
+    url: https://guykawasaki.com/the_102030_rule/
+    title: 'The 10/20/30 Rule of PowerPoint'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'large type a room can read'

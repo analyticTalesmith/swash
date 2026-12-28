@@ -1,0 +1,20 @@
+{
+  "name": "@swash/checks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser/index.ts"
+  },
+  "dependencies": {
+    "@swash/design": "0.1.0",
+    "@swash/knowledge": "0.1.0",
+    "@swash/registry": "0.1.0",
+    "culori": "4.0.2",
+    "parse5": "8.1.1",
+    "postcss": "8.5.33",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  }
+}

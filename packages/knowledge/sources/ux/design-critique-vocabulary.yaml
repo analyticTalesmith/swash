@@ -1,0 +1,19 @@
+sources:
+  - id: nng-principles-visual-design
+    url: https://www.nngroup.com/articles/principles-visual-design/
+    title: '5 Principles of Visual Design in UX'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'contrast, hierarchy, alignment and grouping as visual-design principles'
+  - id: wikipedia-dieter-rams
+    url: https://en.wikipedia.org/wiki/Dieter_Rams
+    title: Dieter Rams
+    licence: quote
+    read: 2026-12-11
+    informed: 'the ten principles of good design: useful, understandable, honest, thorough, as little design as possible'
+  - id: vitsoe-good-design
+    url: https://www.vitsoe.com/us/about/good-design
+    title: Good design
+    licence: facts-only
+    read: 2026-12-11
+    informed: "the ten principles of good design in Rams's own framing"

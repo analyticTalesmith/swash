@@ -1,0 +1,19 @@
+sources:
+  - id: github-reviewing-the-audit-log-for-your-organization
+    url: https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization
+    title: Reviewing the audit log for your organization
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'actor, action and target entries, filtering by actor, action and date, and who may view the log'
+  - id: wikipedia-audit-trail
+    url: https://en.wikipedia.org/wiki/Audit_trail
+    title: Audit trail
+    licence: quote
+    read: 2026-12-11
+    informed: 'append-only, tamper-evident record of who did what and when'
+  - id: mdn-html-time
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time
+    title: '<time>: HTML time (date) element'
+    licence: quote
+    read: 2026-12-11
+    informed: machine-readable timestamps with the time element behind a relative display

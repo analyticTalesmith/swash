@@ -1,0 +1,25 @@
+sources:
+  - id: wcag-pointer-gestures
+    url: https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html
+    title: 'Understanding Success Criterion 2.5.1: Pointer Gestures'
+    licence: quote
+    read: 2026-12-11
+    informed: long press as a single-pointer action and offering alternatives to sustained presses
+  - id: wcag-animation-from-interactions
+    url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+    title: 'Understanding Success Criterion 2.3.3: Animation from Interactions'
+    licence: quote
+    read: 2026-12-11
+    informed: letting people turn off motion triggered by interaction
+  - id: mdn-prefers-reduced-motion
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+    title: 'prefers-reduced-motion CSS media feature'
+    licence: quote
+    read: 2026-12-11
+    informed: detecting reduced-motion preference to show a still version
+  - id: nng-animation-purpose-ux
+    url: https://www.nngroup.com/articles/animation-purpose-ux/
+    title: The Role of Animation and Motion in UX
+    licence: facts-only
+    read: 2026-12-11
+    informed: animation that keeps spatial continuity and gives feedback on state changes

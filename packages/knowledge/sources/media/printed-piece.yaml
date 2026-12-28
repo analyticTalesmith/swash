@@ -1,0 +1,31 @@
+sources:
+  - id: vistaprint-business-card-file-prep
+    url: https://www.vistaprint.com/hub/business-card-file-prep/
+    title: VistaPrint, Business card file prep
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'a 3.5 x 2 in card with 1/8 in past each edge and words 1/8 in inside it'
+  - id: packlane-type-and-line-art
+    url: https://packlane.com/support/design-typography-text-and-line-art
+    title: Packlane, Typography, text and line art
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'one box printer: at least 6 pt type on card, 10 pt on corrugated board, 1 pt lines'
+  - id: packlane-dieline-setup
+    url: https://packlane.com/support/design-setup-and-orientation-on-a-dieline
+    title: Packlane, Setup and orientation on a dieline
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'work on the printer template; 1/8 in past a cut, 1/4 in on corrugated; fold a paper model to check which way up each panel is'
+  - id: gs1-uk-barcoding-getting-it-right
+    url: https://www.gs1uk.org/sites/default/files/GS1-UK-barcoding-getting-it-right.pdf
+    title: GS1 UK, Barcoding, getting it right
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'dark bars on light under red light; 80% to 200% of full size; clear space each side; 8 mm from a seam or fold'
+  - id: us-cfr-21-101-2
+    url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/section-101.2
+    title: 21 CFR 101.2, Information panel of package form food
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'letters on a US food label no less than 1/16 in high, with narrow exceptions'

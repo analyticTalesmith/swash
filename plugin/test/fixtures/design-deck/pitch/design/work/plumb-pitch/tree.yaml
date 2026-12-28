@@ -1,0 +1,50 @@
+id: plumb-pitch
+goal: Persuade seed investors in ten minutes that Plumb is worth funding, ending on one ask.
+order: ordered
+children:
+  - id: title
+    goal: Name the company and its one promise.
+    weight: frame
+    form: the wordmark large beside a plumb-line drawing
+    why: the room should leave the first slide remembering the name and the promise, nothing else
+  - id: cost
+    goal: Make the cost of the problem felt in one number.
+    weight: lead
+    form: one key figure, very large, its unit in the lighter weight
+    why: a single number is carried by the voice and remembered
+  - id: mechanism
+    goal: Show how one small change turns into a day of calls.
+    weight: support
+    form: five steps that arrive one at a time
+    why: the order is the point, and a build lets the speaker say each step
+    rejected: [a diagram of all five at once]
+  - id: answer
+    goal: State the answer by showing the one thing Plumb does.
+    weight: lead
+    form: one component zoomed in, not the whole product
+    why: the room sees the outcome of a re-plan, which the speaker can narrate
+  - id: proof
+    goal: Prove it works with the pilot result.
+    weight: lead
+    form: two bars from zero on one scale, labelled directly
+    why: a before and after comparison needs only two lengths, and the source is said aloud
+  - id: model
+    goal: Say how it makes money in one price.
+    weight: support
+    form: the price as a key figure with one worked example
+    why: the audience needs to do the sum, and it should take one line
+  - id: room
+    goal: Show the room to grow, from all firms to the nearest ones.
+    weight: support
+    form: three nested boxes, each inside the one before
+    why: the containment shows that each number is a part of the one before
+  - id: team
+    goal: Make the team credible for this problem.
+    weight: support
+    form: three portraits with a name and what each did before
+    why: investors judge the people who will do it, and each is introduced in a breath
+  - id: ask
+    goal: End on the ask, with how to reach us.
+    weight: lead
+    form: one sentence, large, and an address
+    why: a talk ends on what the audience should do, never on a question

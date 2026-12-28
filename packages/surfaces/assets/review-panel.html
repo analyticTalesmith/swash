@@ -1,0 +1,3097 @@
+<!-- The small pictures of a page run no script, so this holds them still. -->
+<noscript
+  ><style>
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      transition: none !important;
+    }
+  </style></noscript
+>
+<style>
+  /* Live is the page itself: the panel and its pins stand aside. */
+  html.swash-live #swash-review,
+  html.swash-live #swash-review-layer {
+    display: none !important;
+  }
+  #swash-review,
+  #swash-review-layer,
+  #swash-review-box,
+  #swash-review-list,
+  #swash-review-menu,
+  #swash-review-colours,
+  #swash-review-tip,
+  #swash-review-tray,
+  #swash-review-status {
+    --swash-review-surface: #fff;
+    --swash-review-ink: #18181b;
+    --swash-review-muted: #5f5f6b;
+    --swash-review-line: #e4e4e7;
+    --swash-review-hover: #f1f1f3;
+    --swash-review-field: #fff;
+    --swash-review-field-line: #c4c4cc;
+    --swash-review-selected: #18181b;
+    --swash-review-selected-ink: #fff;
+    --swash-review-shadow: 0 10px 30px rgb(24 24 27 / 0.14);
+    --swash-review-first: #2563eb;
+    --swash-review-second: #0f766e;
+    --swash-review-snap: #2563eb;
+    color: var(--swash-review-ink);
+    font:
+      13px/1.4 system-ui,
+      sans-serif;
+    letter-spacing: normal;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    #swash-review,
+    #swash-review-layer,
+    #swash-review-box,
+    #swash-review-list,
+    #swash-review-menu,
+    #swash-review-colours,
+    #swash-review-tip,
+    #swash-review-tray,
+    #swash-review-status {
+      --swash-review-surface: #18181b;
+      --swash-review-ink: #f4f4f5;
+      --swash-review-muted: #a1a1aa;
+      --swash-review-line: #2e2e33;
+      --swash-review-hover: #27272a;
+      --swash-review-field: #0f0f11;
+      --swash-review-field-line: #3f3f46;
+      --swash-review-selected: #f4f4f5;
+      --swash-review-selected-ink: #18181b;
+      --swash-review-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
+      --swash-review-snap: #60a5fa;
+    }
+  }
+  #swash-review *,
+  #swash-review-box *,
+  #swash-review-list *,
+  #swash-review-menu *,
+  #swash-review-colours * {
+    box-sizing: border-box;
+  }
+  #swash-review [hidden],
+  #swash-review-box [hidden],
+  #swash-review-list [hidden] {
+    display: none !important;
+  }
+  #swash-review,
+  #swash-review-box,
+  #swash-review-list,
+  #swash-review-menu,
+  #swash-review-colours,
+  #swash-review-tip,
+  #swash-review-tray,
+  #swash-review-status {
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    inset: auto;
+    overflow: visible;
+    background: var(--swash-review-surface);
+    color: var(--swash-review-ink);
+    border: 1px solid var(--swash-review-line);
+    box-shadow: var(--swash-review-shadow);
+  }
+  #swash-review {
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    padding: 6px;
+  }
+  #swash-review-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  #swash-review button,
+  #swash-review-box button,
+  #swash-review-list button,
+  #swash-review-menu button,
+  #swash-review-colours button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  #swash-review button:hover,
+  #swash-review-box button:hover,
+  #swash-review-list button:hover,
+  #swash-review-menu button:hover,
+  #swash-review-colours button:hover {
+    background: var(--swash-review-hover);
+  }
+  #swash-review button:focus-visible,
+  #swash-review-box :focus-visible,
+  #swash-review-list :focus-visible,
+  #swash-review-menu :focus-visible,
+  #swash-review-colours :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+  #swash-review svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #swash-review [aria-pressed='true'] {
+    background: var(--swash-review-selected);
+    color: var(--swash-review-selected-ink);
+  }
+  #swash-review #swash-review-save,
+  #swash-review-box #swash-review-add {
+    background: var(--swash-review-selected);
+    color: var(--swash-review-selected-ink);
+    font-weight: 600;
+  }
+  #swash-review button:disabled,
+  #swash-review-box button:disabled,
+  #swash-review-list button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  #swash-review-save {
+    padding: 0 14px !important;
+    white-space: nowrap;
+  }
+  #swash-review-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #2563eb;
+    color: white;
+    font-size: 11px;
+  }
+  #swash-review-notes {
+    position: relative;
+  }
+  #swash-review-picks,
+  #swash-review-modes {
+    display: flex;
+    gap: 2px;
+  }
+  /* Inside the review page the toolbar is labeled in words, and the rarer ways to pick sit behind More. */
+  .swash-review-framed #swash-review-bar button {
+    white-space: nowrap;
+    padding: 0 12px;
+  }
+  .swash-review-framed #swash-review-count {
+    position: static;
+    padding: 0 5px;
+  }
+  .swash-review-framed #swash-review-extra {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    display: flex;
+    flex-direction: column;
+    min-width: 170px;
+    padding: 6px;
+    border: 1px solid var(--swash-review-line);
+    border-radius: 12px;
+    background: var(--swash-review-surface);
+    box-shadow: var(--swash-review-shadow);
+  }
+  .swash-review-framed #swash-review-extra #swash-review-picks {
+    flex-direction: column;
+  }
+  .swash-review-framed #swash-review-extra button {
+    justify-content: flex-start;
+  }
+  @media (max-width: 699px) {
+    .swash-review-framed #swash-review-extra #swash-review-picks {
+      display: none;
+    }
+  }
+  #swash-review[data-place='top'],
+  #swash-review[data-place='bottom'] {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    transform: none;
+    border-radius: 0;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #swash-review[data-place='top'] {
+    top: 0;
+    bottom: auto;
+  }
+  #swash-review[data-place='bottom'] {
+    bottom: 0;
+  }
+  #swash-review[data-place='left'],
+  #swash-review[data-place='right'] {
+    top: 0;
+    bottom: 0;
+    width: 56px;
+    height: 100%;
+    max-height: none;
+    transform: none;
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #swash-review[data-place='left'] {
+    left: 0;
+  }
+  #swash-review[data-place='right'] {
+    left: auto;
+    right: 0;
+  }
+  #swash-review[data-place='left'] #swash-review-bar,
+  #swash-review[data-place='right'] #swash-review-bar,
+  #swash-review[data-place='left'] #swash-review-picks,
+  #swash-review[data-place='right'] #swash-review-picks,
+  #swash-review[data-place='left'] #swash-review-modes,
+  #swash-review[data-place='right'] #swash-review-modes {
+    flex-direction: column;
+  }
+  #swash-review[data-place='left'] button,
+  #swash-review[data-place='right'] button {
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+  }
+  #swash-review[data-place='left'] #swash-review-save-label,
+  #swash-review[data-place='right'] #swash-review-save-label {
+    display: none;
+  }
+  #swash-review-layer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .swash-review-mark {
+    position: fixed;
+    pointer-events: none;
+    border: 2px solid var(--swash-review-mark-colour);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--swash-review-mark-colour) 12%, transparent);
+  }
+  .swash-review-area {
+    border-style: dashed;
+  }
+  .swash-review-quote {
+    border: 0;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--swash-review-mark-colour) 25%, transparent);
+  }
+  .swash-review-hover-label {
+    position: absolute;
+    left: -2px;
+    bottom: calc(100% + 4px);
+    padding: 2px 6px;
+    background: #18181b;
+    color: #fff;
+    border-radius: 4px;
+    white-space: nowrap;
+    font:
+      12px system-ui,
+      sans-serif;
+  }
+  .swash-review-handle {
+    position: fixed;
+    pointer-events: auto;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: move;
+  }
+  .swash-review-handle::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 2px solid var(--swash-review-handle-colour);
+    background: var(--swash-review-surface);
+  }
+  .swash-review-word-handle::after {
+    inset: 2px 10px;
+    background: var(--swash-review-handle-colour);
+  }
+  .swash-review-word-handle::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--swash-review-handle-colour);
+  }
+  .swash-review-move-area {
+    position: fixed;
+    pointer-events: auto;
+    border: 0;
+    background: transparent;
+    cursor: move;
+  }
+  .swash-review-pin {
+    position: fixed;
+    pointer-events: auto;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2px white,
+      0 1px 3px #0004;
+    font:
+      600 12px system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  #swash-review-box,
+  #swash-review-list,
+  #swash-review-menu,
+  #swash-review-colours {
+    width: 340px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  #swash-review-box h2,
+  #swash-review-list h2,
+  #swash-review-colours h2 {
+    font:
+      600 13px system-ui,
+      sans-serif;
+    margin: 0 0 8px;
+  }
+  #swash-review-box textarea,
+  #swash-review-text {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--swash-review-field-line);
+    border-radius: 8px;
+    background: var(--swash-review-field);
+    color: var(--swash-review-ink);
+    font:
+      16px/1.4 system-ui,
+      sans-serif;
+    resize: vertical;
+  }
+  #swash-review-box-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  #swash-review-list {
+    width: 320px;
+    max-height: 60vh;
+    overflow: auto;
+  }
+  #swash-review-list p {
+    margin: 4px 0;
+    color: var(--swash-review-muted);
+  }
+  #swash-review-entries {
+    margin: 8px -12px;
+  }
+  .swash-review-entry {
+    display: block !important;
+    text-align: left;
+    width: 100%;
+    height: auto;
+    padding: 10px 14px !important;
+    border-top: 1px solid var(--swash-review-line) !important;
+    white-space: pre-wrap;
+  }
+  #swash-review-menu,
+  #swash-review-colours {
+    width: 220px;
+  }
+  #swash-review-menu button,
+  #swash-review-colours button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .swash-review-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  #swash-review-tip,
+  #swash-review-tray,
+  #swash-review-status {
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: min(420px, calc(100vw - 32px));
+  }
+  #swash-review-tip {
+    max-width: 240px;
+    pointer-events: none;
+  }
+  #swash-review-tip strong {
+    display: block;
+  }
+  #swash-review-tray {
+    max-width: min(340px, calc(100vw - 32px));
+  }
+  #swash-review-tray button {
+    min-height: 32px;
+    margin: 2px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 6px;
+    color: inherit;
+    background: var(--swash-review-hover);
+    font: inherit;
+    cursor: pointer;
+  }
+  #swash-review-tray button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  #swash-review-tray #swash-review-write:not(:disabled) {
+    background: var(--swash-review-selected);
+    color: var(--swash-review-selected-ink);
+    font-weight: 600;
+  }
+  #swash-review-tray-chips span {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 4px;
+  }
+  #swash-review-tray-chips {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  html[data-swash-review-cursor='words'] {
+    cursor: text;
+  }
+  html[data-swash-review-cursor='area'] {
+    cursor: crosshair;
+  }
+  html[data-swash-review-cursor='words'] [data-swash-id] {
+    cursor: text;
+  }
+  html[data-swash-review-cursor='area'] [data-swash-id] {
+    cursor: crosshair;
+  }
+  .swash-review-zone {
+    position: fixed;
+    border: 1.5px dashed color-mix(in srgb, var(--swash-review-snap) 45%, transparent);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  #swash-review.swash-review-dragging {
+    transform: rotate(-2deg);
+    transform-origin: 0 0;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.28);
+    cursor: grabbing;
+  }
+
+  @media (max-width: 699px) {
+    #swash-review,
+    #swash-review[data-place] {
+      left: 12px !important;
+      right: 12px !important;
+      top: auto !important;
+      bottom: 12px !important;
+      width: auto !important;
+      height: auto !important;
+      transform: none !important;
+      border-radius: 999px;
+      padding: 4px;
+      display: block;
+    }
+    #swash-review-bar {
+      justify-content: space-between;
+    }
+    #swash-review button,
+    #swash-review-box button,
+    #swash-review-list button {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    #swash-review-move,
+    #swash-review-several,
+    #swash-review-area,
+    #swash-review-words,
+    #swash-review-colour-button,
+    #swash-review-tune,
+    #swash-review-close,
+    #swash-review-save-label {
+      display: none !important;
+    }
+    #swash-review-box,
+    #swash-review-list {
+      left: 16px !important;
+      right: 16px !important;
+      bottom: 76px !important;
+      top: auto !important;
+      width: auto !important;
+    }
+  }
+
+  .swash-review-pin {
+    z-index: 1;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  /* The page's own button style must not stretch the panel's buttons. */
+  #swash-review-box button,
+  #swash-review-tray button,
+  .swash-review-pin {
+    margin: 0;
+  }
+  #swash-review-box button {
+    width: auto;
+  }
+  .swash-review-pin::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+  .swash-review-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .swash-review-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  #swash-review-picked {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .swash-review-summary {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .swash-review-summary-muted,
+  .swash-review-entry-note {
+    color: var(--swash-review-muted);
+    font-weight: 400;
+  }
+  #swash-review-list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  #swash-review-list-head h2 {
+    margin: 0;
+  }
+  #swash-review-waiting,
+  #swash-review-list > p {
+    color: var(--swash-review-muted);
+    font-size: 12px;
+  }
+  #swash-review-list .swash-review-entry {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    border-radius: 0;
+  }
+  .swash-review-entry-content {
+    min-width: 0;
+  }
+  .swash-review-entry-note {
+    display: block;
+    margin-top: 2px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #swash-review-copy {
+    margin-left: 22px;
+  }
+  #swash-review-box.swash-review-sheet {
+    left: 16px !important;
+    right: 16px !important;
+    bottom: 76px !important;
+    top: auto !important;
+    width: auto !important;
+  }
+  @media (max-width: 699px) {
+    .swash-review-pin::before {
+      inset: -10px;
+    }
+  }
+  /* What a part is picked in: names that can be pressed. */
+  #swash-review-picked .swash-review-link,
+  #swash-review-back {
+    display: inline;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--swash-review-muted);
+    font: inherit;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  #swash-review-back {
+    display: block;
+    margin: -4px 0 10px;
+    font-size: 12px;
+  }
+  #swash-review-box #swash-review-kinds {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 8px;
+    padding: 2px;
+    border: 1px solid var(--swash-review-line);
+    border-radius: 10px;
+  }
+  #swash-review-kinds button {
+    flex: auto;
+    justify-content: center;
+    padding: 4px 6px;
+    white-space: nowrap;
+  }
+  #swash-review-kinds button[aria-pressed='true'] {
+    background: var(--swash-review-hover);
+    font-weight: 600;
+  }
+  #swash-review-many {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  #swash-review-many span {
+    margin-right: auto;
+  }
+  #swash-review-many output {
+    min-width: 1.5em;
+    text-align: center;
+    font-weight: 600;
+  }
+  #swash-review-many button {
+    min-width: 36px;
+    justify-content: center;
+    border: 1px solid var(--swash-review-line);
+    font-size: 18px;
+  }
+</style>
+<div id="swash-review-layer" popover="manual"></div>
+<div id="swash-review" popover="manual" role="toolbar" aria-label="Review">
+  <div id="swash-review-bar">
+    <button id="swash-review-move" aria-label="Move toolbar">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke-width="3" />
+      </svg>
+    </button>
+    <div id="swash-review-modes">
+      <button id="swash-review-browse" aria-label="Browse">
+        <svg viewBox="0 0 24 24"><path d="M5 3l13 8-6 2-3 6z" /></svg></button
+      ><button id="swash-review-comment" aria-label="Comment" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></svg>
+      </button>
+    </div>
+    <div id="swash-review-picks">
+      <button id="swash-review-part" aria-label="Part" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" /></svg></button
+      ><button id="swash-review-several" aria-label="Several parts">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="10" height="10" rx="2" />
+          <rect x="11" y="11" width="10" height="10" rx="2" />
+        </svg></button
+      ><button id="swash-review-area" aria-label="Area">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3" />
+        </svg></button
+      ><button id="swash-review-words" aria-label="Words">
+        <svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6" /></svg>
+      </button>
+    </div>
+    <button id="swash-review-hide-pins" aria-label="Hide pins">
+      <svg viewBox="0 0 24 24">
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    </button>
+    <button id="swash-review-notes" aria-label="Notes">
+      <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg
+      ><span id="swash-review-count">0</span>
+    </button>
+    <button id="swash-review-colour-button" aria-label="Pin colours">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="9" cy="9" r="1" />
+        <circle cx="15" cy="9" r="1" />
+        <circle cx="9" cy="15" r="1" />
+      </svg>
+    </button>
+    <button id="swash-review-tune" aria-label="Tune">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6" /></svg>
+    </button>
+    <button id="swash-review-save" aria-label="Save notes" disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" /></svg
+      ><span id="swash-review-save-label">Save notes</span>
+    </button>
+    <button id="swash-review-close" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  <button id="swash-review-open" hidden></button>
+</div>
+<div id="swash-review-box" popover="manual" role="dialog" aria-label="Note">
+  <h2 id="swash-review-picked"></h2>
+  <button id="swash-review-back" hidden></button>
+  <div id="swash-review-kinds" role="group" aria-label="What to ask for" hidden>
+    <button data-kind="note">Leave a note</button><button data-kind="other-ways">Other ways</button
+    ><button data-kind="add">Add something</button><button data-kind="sliders">Sliders</button>
+  </div>
+  <div id="swash-review-many" hidden>
+    <span id="swash-review-many-label"></span>
+    <button id="swash-review-fewer" aria-label="Fewer ways">&#8722;</button
+    ><output id="swash-review-count-ways"></output
+    ><button id="swash-review-more-ways" aria-label="More ways">+</button>
+  </div>
+  <label class="swash-review-visually-hidden" for="swash-review-note">Note</label
+  ><textarea id="swash-review-note" rows="3"></textarea>
+  <div id="swash-review-box-foot">
+    <button id="swash-review-remove" hidden>Remove</button
+    ><button id="swash-review-cancel">Cancel</button
+    ><button id="swash-review-add" disabled>Add note</button>
+  </div>
+</div>
+<div id="swash-review-list" popover="manual" aria-label="Review notes">
+  <div id="swash-review-list-head">
+    <h2>Notes</h2>
+    <span id="swash-review-waiting"></span>
+  </div>
+  <p>Notes stay on this page until you save or copy them.</p>
+  <div id="swash-review-entries"></div>
+  <button id="swash-review-copy">Copy notes</button
+  ><textarea id="swash-review-text" aria-label="Notes to copy" readonly hidden></textarea>
+</div>
+<div id="swash-review-menu" popover="manual" role="menu" aria-label="Move toolbar"></div>
+<div id="swash-review-colours" popover="manual">
+  <h2>Pin colours</h2>
+  <div id="swash-review-choices"></div>
+  <label>First <input id="swash-review-first" type="color" value="#2563eb" /></label>
+  <label>Second <input id="swash-review-second" type="color" value="#0f766e" /></label>
+</div>
+<div id="swash-review-tip" popover="manual" role="tooltip"></div>
+<div id="swash-review-tray" popover="manual">
+  <strong id="swash-review-tray-count"></strong>
+  <div id="swash-review-tray-chips"></div>
+  <button id="swash-review-clear">Clear</button
+  ><button id="swash-review-write" disabled>Write note</button>
+</div>
+<div id="swash-review-status" popover="manual" role="status"></div>
+<span id="swash-review-artifact" hidden>__SWASH_ARTIFACT__</span>
+<script>
+  (() => {
+    /*__SWASH_SAVE__*/
+    /*__SWASH_PLAY__*/
+    // `#part=<name>` shows one part of the page alone, for the review page to set side by side.
+    const only = /^#part=(.*)$/.exec(location.hash);
+    // `#play` shows the page alone with its sliders somewhere, for the review page to set side by side.
+    const alone = location.hash === '#play';
+    const framed = location.hash === '#framed' || !!only || alone;
+    const get = (name) => document.getElementById('swash-review-' + name),
+      panel = document.getElementById('swash-review');
+    const layer = get('layer'),
+      box = get('box'),
+      note = get('note'),
+      list = get('list'),
+      status = get('status'),
+      tip = get('tip'),
+      tray = get('tray'),
+      text = get('text'),
+      artifact = get('artifact').textContent;
+    // A listed page or the brand kit is reviewed on the review page, which knows what to call it when saving.
+    if (!framed && artifact.includes(':')) location.replace('../review.html');
+    if (only) return showOnly(decodeURIComponent(only[1]));
+    if (alone) {
+      hearSliders();
+      return parent.postMessage({ swashReady: true }, '*');
+    }
+    // A deck's slides, taken before namePage names other sections.
+    const slides = ['talk', 'alone'].includes(document.documentElement.dataset.reading)
+      ? Array.from(document.querySelectorAll('section[data-swash-id]'))
+      : [];
+    if (framed) {
+      namePage();
+      showFrames();
+    }
+    /**
+     * A video's page: the review page says which frame to show, by its id, or which film to play and from when, and the
+     * size it is drawn at, so it fits while the toolbar stays its own size.
+     */
+    function showFrames() {
+      let shown, film, tick, began;
+      const fit = () => {
+        if (!shown) return;
+        const zoom = Math.min(innerWidth / shown.width, innerHeight / shown.height);
+        // In the middle of the room, in the frame's own pixels, which the zoom scales with it.
+        const left = (innerWidth / zoom - shown.width) / 2;
+        // Above the toolbar, which lies over the bottom of the room.
+        const top = Math.max(0, (innerHeight - 96 - shown.height * zoom) / 2) / zoom;
+        for (const { id } of shown.film ?? [shown])
+          // The browser rings what the address names; a still is not something to type into.
+          Object.assign(document.getElementById(id)?.style ?? {}, {
+            zoom,
+            margin: top + 'px 0 0 ' + left + 'px',
+            outline: 'none',
+          });
+      };
+      const draw = () => {
+        film.seek(Math.min((performance.now() - began) / 1000, film.length));
+        cancelAnimationFrame(tick);
+        tick = requestAnimationFrame(draw);
+      };
+      const filmIn = (told) => JSON.stringify(told?.film);
+      addEventListener('message', (e) => {
+        if (e.source !== parent || typeof e.data?.swashFrame?.id !== 'string') return;
+        const goesOn = film && filmIn(e.data.swashFrame) === filmIn(shown);
+        shown = e.data.swashFrame;
+        began = performance.now() - shown.at * 1000;
+        if (goesOn) return draw();
+        cancelAnimationFrame(tick);
+        film?.end();
+        film = undefined;
+        document.documentElement.classList.remove('swash-film');
+        // The page's own :target rule shows that frame alone, without a step in the browser's history.
+        const at = (name) => location.replace(location.href.split('#')[0] + '#' + name);
+        at(shown.id);
+        fit();
+        if (!shown.film?.every(({ id }) => document.getElementById(id))) return;
+        // An address that names no frame, so the page shows them all and the film sees how each is laid out.
+        at('swash-film');
+        document.documentElement.classList.add('swash-film');
+        film = swashFilm({ frames: shown.film });
+        draw();
+      });
+      addEventListener('resize', fit);
+    }
+    /** Moves the page's sliders to where the review page says they are. */
+    function hearSliders(moved) {
+      let play;
+      addEventListener('message', (e) => {
+        if (e.source !== parent || !e.data) return;
+        // Null when the page has none now; a message about something else doesn't name them.
+        if (e.data.swashSliders !== undefined) {
+          play?.stop();
+          play = e.data.swashSliders && swashPlay(e.data.swashSliders);
+        }
+        if (!e.data.swashAt || !play) return;
+        play.to(e.data.swashAt);
+        moved?.();
+      });
+    }
+    /** Brings the part to the top of the frame and says where it is, so the review page can show that much. */
+    function showOnly(name) {
+      // A page drawn from an app may not carry the mark: then the whole of it is the picture.
+      const part =
+        Array.from(document.querySelectorAll('[data-swash-id]')).find(
+          (el) => el.getAttribute('data-swash-id') === name,
+        ) || document.body;
+      const tell = () => {
+        scrollTo({ top: 0, behavior: 'instant' });
+        const r = part.getBoundingClientRect();
+        scrollTo({ top: Math.max(0, r.top - 16), behavior: 'instant' });
+        const at = part.getBoundingClientRect();
+        parent.postMessage(
+          { swashRect: { left: at.left, top: at.top, width: at.width, height: at.height } },
+          '*',
+        );
+      };
+      tell();
+      addEventListener('load', tell);
+      // A frame that is not on screen yet has no layout: say again once it has.
+      new ResizeObserver(tell).observe(document.documentElement);
+    }
+    const notes = [],
+      pinOffsets = new WeakMap();
+    let handleDrag = null,
+      pinDrag = null;
+    // Live in the review page, and the animation paused there while a note is written about it.
+    let live = false,
+      held = null;
+    let mode = 'comment',
+      kind = 'part',
+      selected = [],
+      draft = null,
+      editing = -1,
+      hidden = false,
+      folded = false,
+      hover = null,
+      timer,
+      tipTimer,
+      tipButton,
+      drag = null,
+      wordHover = null,
+      wordStart = null,
+      areaStart = null,
+      chain = [],
+      level = 0;
+    const read = (key, fallback) => {
+      try {
+        return JSON.parse(localStorage.getItem(key)) || fallback;
+      } catch {
+        return fallback;
+      }
+    };
+    const write = (key, value) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    };
+    let place = read('swash-review-place', { edge: 'float' }),
+      colours = read('swash-review-colours', ['#2563eb', '#0f766e']);
+    /**
+     * Inside the review page every part of the page can be noted on: parts the page didn't name get a plain name
+     * from what they are and say, and each keeps a CSS selector for it, so a note says exactly what it points at.
+     */
+    function namePage() {
+      const kinds = {
+        H1: 'Heading',
+        H2: 'Heading',
+        H3: 'Heading',
+        H4: 'Heading',
+        H5: 'Heading',
+        H6: 'Heading',
+        P: 'Text',
+        LI: 'List item',
+        DT: 'Text',
+        DD: 'Text',
+        A: 'Link',
+        BUTTON: 'Button',
+        IMG: 'Picture',
+        svg: 'Drawing',
+        FIGURE: 'Figure',
+        FIGCAPTION: 'Caption',
+        INPUT: 'Field',
+        TEXTAREA: 'Field',
+        SELECT: 'Field',
+        LABEL: 'Label',
+        TABLE: 'Table',
+        UL: 'List',
+        OL: 'List',
+        DL: 'List',
+        BLOCKQUOTE: 'Quote',
+        HEADER: 'Header',
+        FOOTER: 'Footer',
+        NAV: 'Menu',
+        SECTION: 'Section',
+        ARTICLE: 'Card',
+        ASIDE: 'Side panel',
+        FORM: 'Form',
+        MAIN: 'Main content',
+      };
+      const holds = 'H1,H2,H3,H4,H5,H6,P,LI,DT,DD,A,BUTTON,LABEL,FIGCAPTION';
+      const own = (el) =>
+        Array.from(el.childNodes)
+          .filter((node) => node.nodeType === 3)
+          .map((node) => node.textContent)
+          .join(' ')
+          .trim();
+      const kindOf = (el) =>
+        el.getAttribute('role') === 'img'
+          ? 'Picture'
+          : kinds[el.tagName] ||
+            (['DIV', 'SPAN'].includes(el.tagName) && own(el) && !el.closest(holds) ? 'Text' : '');
+      const wordsOf = (el) => {
+        const heading = el.matches('section, article, form, table, figure, aside')
+          ? el.querySelector('h1,h2,h3,h4,h5,h6,caption,figcaption')
+          : null;
+        const text =
+          el.getAttribute('aria-label') ||
+          el.getAttribute('alt') ||
+          (heading && heading.textContent) ||
+          (el.matches(
+            'section, article, form, table, figure, aside, header, footer, nav, main, ul, ol, dl, svg',
+          )
+            ? ''
+            : el.innerText || el.textContent);
+        const words = String(text || '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return words.length > 40 ? words.slice(0, 39).trim() + '\u2026' : words;
+      };
+      const taken = new Set(
+        Array.from(document.querySelectorAll('[data-swash-id]'), (el) =>
+          el.getAttribute('data-swash-id'),
+        ),
+      );
+      for (const el of document.body.querySelectorAll('*')) {
+        if (el.closest('[id^="swash-"], script, style') || el.parentElement.closest('svg'))
+          continue;
+        if (!el.hasAttribute('data-swash-id')) {
+          const kind = kindOf(el);
+          if (!kind) continue;
+          const words = wordsOf(el);
+          const name = words ? kind + ': ' + words : kind;
+          let unique = name;
+          for (let n = 2; taken.has(unique); n++) unique = name + ' (' + n + ')';
+          taken.add(unique);
+          el.setAttribute('data-swash-id', unique);
+        }
+        el.setAttribute('data-swash-selector', selectorOf(el));
+      }
+    }
+    const short = (words) => (words.length > 40 ? words.slice(0, 39).trim() + '\u2026' : words);
+    const textOf = (el) => (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    /** A part's name as a person would say it, or nothing for a box that has none. */
+    function plainName(el) {
+      const id = el.getAttribute('data-swash-id') || '';
+      const words = textOf(el);
+      const heading = 'h1,h2,h3,h4,h5,h6';
+      if (/^[$\u20ac\u00a3]\s?\d/.test(words) && words.length < 40 && !el.querySelector(heading))
+        return 'Price';
+      if (el.matches('main > :first-child') && el.querySelector('h1')) return 'First screen';
+      // A name the page was given here reads well already.
+      if (/[ :]/.test(id)) return id;
+      if (el.matches(heading)) return 'Heading: ' + short(words);
+      if (el.matches('button, a')) return (el.matches('a') ? 'Link: ' : 'Button: ') + short(words);
+      if (el.getAttribute('role') === 'img' || el.matches('img')) return 'Picture';
+      if (el.matches('dl, ul, ol, table'))
+        return /[$\u20ac\u00a3]\s?\d/.test(words)
+          ? 'Price list'
+          : el.matches('table')
+            ? 'Table'
+            : 'List';
+      const known = { HEADER: 'Header', FOOTER: 'Footer', NAV: 'Menu', FORM: 'Form' }[el.tagName];
+      if (known) return known;
+      // A box that opens with a title is called by it.
+      const first = document
+        .createTreeWalker(el, NodeFilter.SHOW_TEXT, (node) =>
+          node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+        )
+        .nextNode();
+      const title = first && first.parentElement.closest(heading + ',strong,b,dt,caption,legend');
+      if (title && title !== el && el.contains(title)) return short(textOf(title));
+      if (el.matches('p')) return 'Text: ' + short(words);
+      return id ? (id[0].toUpperCase() + id.slice(1)).replace(/[-_]+/g, ' ') : '';
+    }
+    /** The part and what it sits in, inside out, leaving out boxes that have no name of their own. */
+    function chainOf(part) {
+      const chain = [{ el: part, name: plainName(part) || 'Block' }];
+      for (let up = part.parentElement; up; up = up.parentElement) {
+        if (up.matches('main, body, html')) break;
+        const name = plainName(up);
+        const same = chain.findIndex((level) => level.name === name);
+        // A section and the box inside it go by one heading: the section is the one meant.
+        if (same >= 0 && up.matches('section, article, aside')) chain[same].el = up;
+        else if (name && same < 0) chain.push({ el: up, name });
+      }
+      return chain;
+    }
+    /** Gives a box that had no name one that a note can say. */
+    function pickable(level) {
+      if (level.el.hasAttribute('data-swash-id')) return level.el;
+      let unique = level.name;
+      for (let n = 2; document.querySelector('[data-swash-id="' + CSS.escape(unique) + '"]'); n++)
+        unique = level.name + ' (' + n + ')';
+      level.el.setAttribute('data-swash-id', unique);
+      level.el.setAttribute('data-swash-selector', selectorOf(level.el));
+      return level.el;
+    }
+    function selectorOf(el) {
+      if (el === document.body) return 'body';
+      if (el.id && document.querySelectorAll('#' + CSS.escape(el.id)).length === 1)
+        return '#' + CSS.escape(el.id);
+      const like = Array.from(el.parentElement.children).filter((c) => c.tagName === el.tagName);
+      const tag = el.tagName.toLowerCase();
+      return (
+        selectorOf(el.parentElement) +
+        ' > ' +
+        (like.length > 1 ? tag + ':nth-of-type(' + (like.indexOf(el) + 1) + ')' : tag)
+      );
+    }
+    /** The toolbar as someone who has never seen it can read it: words, and only what a first note needs. */
+    function labelToolbar() {
+      panel.classList.add('swash-review-framed');
+      const words = (name, text) => {
+        get(name).textContent = text;
+        get(name).setAttribute('aria-label', text);
+      };
+      // The review page's Still and Live switch takes the place of the panel's two modes.
+      get('modes').style.setProperty('display', 'none', 'important');
+      words('part', 'One part');
+      words('several', 'Several parts');
+      words('area', 'A box');
+      words('words', 'Words');
+      words('hide-pins', 'Hide pins');
+      get('notes').replaceChildren('My notes', get('count'));
+      get('notes').setAttribute('aria-label', 'My notes');
+      const more = document.createElement('button'),
+        extra = document.createElement('div');
+      more.id = 'swash-review-more';
+      more.textContent = 'More';
+      extra.id = 'swash-review-extra';
+      extra.append(get('picks'), get('hide-pins'));
+      const open = (shown) => {
+        extra.hidden = !shown;
+        more.setAttribute('aria-expanded', String(shown));
+      };
+      open(false);
+      get('bar').append(more);
+      panel.append(extra);
+      more.onclick = () => open(extra.hidden);
+      // A choice made in the menu closes it, and More says which way of picking is on.
+      extra.addEventListener('click', (e) => {
+        if (!e.target.closest('button')) return;
+        open(false);
+        const on = get('picks').querySelector('[aria-pressed="true"]');
+        more.textContent = on === get('part') ? 'More' : 'More: ' + on.textContent.toLowerCase();
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (!extra.contains(e.target) && !more.contains(e.target)) open(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') open(false);
+      });
+    }
+    const show = (el) => {
+        if (!el.matches(':popover-open')) el.showPopover();
+      },
+      hide = (el) => {
+        if (el.matches(':popover-open')) el.hidePopover();
+      };
+    show(layer);
+    show(panel);
+    function message(value) {
+      hideTip();
+      status.textContent = value;
+      show(status);
+      positionAux(status);
+      if (box.matches(':popover-open')) {
+        const b = box.getBoundingClientRect(),
+          s = status.getBoundingClientRect();
+        if (s.left < b.right && s.right > b.left && s.top < b.bottom && s.bottom > b.top)
+          status.style.top = Math.max(16, b.top - s.height - 8) + 'px';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => hide(status), 8000);
+    }
+    function applyPlace() {
+      const edge = innerWidth < 700 ? 'float' : place.edge;
+      panel.dataset.place = edge;
+      panel.style.left = '';
+      panel.style.top = '';
+      panel.style.bottom = '';
+      panel.style.right = '';
+      panel.style.transform = '';
+      if (edge === 'float' && place.x != null && innerWidth >= 700) {
+        const size = panel.getBoundingClientRect();
+        panel.style.left =
+          Math.max(16, Math.min(place.x, innerWidth - Math.ceil(size.width) - 16)) + 'px';
+        panel.style.top =
+          Math.max(16, Math.min(place.y, innerHeight - Math.ceil(size.height) - 16)) + 'px';
+        panel.style.bottom = 'auto';
+        panel.style.transform = 'none';
+      }
+      for (const side of ['top', 'right', 'bottom', 'left'])
+        document.documentElement.style['padding' + side[0].toUpperCase() + side.slice(1)] =
+          edge === side ? (side === 'left' || side === 'right' ? '56px' : '52px') : '';
+      positionAux(list);
+      positionAux(get('menu'));
+      positionAux(get('colours'));
+      positionAux(status);
+      positionTip();
+      positionTray();
+      render();
+    }
+    function positionAux(el) {
+      const r = panel.getBoundingClientRect(),
+        w = el.offsetWidth || 320,
+        h = el.offsetHeight || 100;
+      let x = Math.max(16, Math.min(r.left, innerWidth - w - 16)),
+        y = r.top - h - 8;
+      if (r.left < 60 && r.height > r.width) {
+        x = r.right + 8;
+        y = 12;
+      } else if (r.right > innerWidth - 60 && r.height > r.width) {
+        x = r.left - w - 8;
+        y = 12;
+      } else if (y < 16) y = r.bottom + 8;
+      el.style.left = Math.max(16, x) + 'px';
+      el.style.top = Math.max(16, Math.min(y, innerHeight - h - 16)) + 'px';
+    }
+    function positionTip() {
+      if (!tipButton || !tip.matches(':popover-open')) return;
+      const b = tipButton.getBoundingClientRect(),
+        p = panel.getBoundingClientRect();
+      const w = tip.offsetWidth,
+        h = tip.offsetHeight;
+      let x = b.left + (b.width - w) / 2,
+        y = p.top - h - 8;
+      if (p.height > p.width) {
+        x = p.left < innerWidth / 2 ? p.right + 8 : p.left - w - 8;
+        y = b.top + (b.height - h) / 2;
+      } else if (p.top < innerHeight / 2) y = p.bottom + 8;
+      tip.style.left = Math.max(16, Math.min(x, innerWidth - w - 16)) + 'px';
+      tip.style.top = Math.max(16, Math.min(y, innerHeight - h - 16)) + 'px';
+    }
+    function positionTray() {
+      if (!tray.matches(':popover-open')) return;
+      positionAux(tray);
+      const other = tip.matches(':popover-open')
+        ? tip
+        : status.matches(':popover-open')
+          ? status
+          : null;
+      if (!other) return;
+      const a = other.getBoundingClientRect(),
+        b = tray.getBoundingClientRect(),
+        r = panel.getBoundingClientRect();
+      if (r.height > r.width) {
+        let y = a.bottom + 8;
+        if (y + b.height > innerHeight - 16) y = a.top - b.height - 8;
+        tray.style.top = Math.max(16, y) + 'px';
+      } else {
+        let x = a.right + 8;
+        if (x + b.width > innerWidth - 16) x = a.left - b.width - 8;
+        if (x >= 16) tray.style.left = x + 'px';
+        else tray.style.top = Math.max(16, a.top - b.height - 8) + 'px';
+      }
+    }
+    function hideTip() {
+      clearTimeout(tipTimer);
+      if (tipButton) tipButton.removeAttribute('aria-describedby');
+      tipButton = null;
+      hide(tip);
+      positionTray();
+    }
+    const tips = {
+      'Move toolbar': 'Drag to an edge or anywhere, or press for a menu',
+      Browse: 'Use the page as normal',
+      Comment: 'Click the page to note on it',
+      Part: 'Click one part to note on it',
+      'Several parts': 'Click parts to pick them, then write one note',
+      Area: 'Drag a box over part of the page',
+      Words: 'Select words on the page to note on them',
+      'Hide pins': 'See the page without pins, or with them again',
+      'Show pins': 'See the page without pins, or with them again',
+      Notes: 'See the notes on this page',
+      'Pin colours': 'Choose the colours of the pins',
+      'Save notes': 'Save the notes into the project',
+      Close: 'Fold the toolbar away',
+    };
+    function showTip(button) {
+      const name = button.getAttribute('aria-label');
+      if (!tips[name]) return;
+      hideTip();
+      hide(status);
+      tipButton = button;
+      button.setAttribute('aria-describedby', 'swash-review-tip');
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      tip.replaceChildren(strong, document.createTextNode(tips[name]));
+      show(tip);
+      positionTip();
+      positionTray();
+    }
+    panel.querySelectorAll('button').forEach((button) => {
+      button.addEventListener('pointerenter', () => {
+        tipTimer = setTimeout(() => showTip(button), 400);
+      });
+      button.addEventListener('pointerleave', hideTip);
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) showTip(button);
+      });
+      button.addEventListener('blur', hideTip);
+    });
+    function updateTray() {
+      get('tray-count').textContent = selected.length + ' parts picked';
+      get('write').disabled = selected.length < 2;
+      get('write').hidden = !!draft;
+      get('clear').hidden = !!draft;
+      const chips = get('tray-chips');
+      chips.replaceChildren();
+      selected.forEach((part) => {
+        const chip = document.createElement('span'),
+          button = document.createElement('button');
+        chip.append(document.createTextNode(id(part)));
+        button.textContent = '\u00d7';
+        button.setAttribute('aria-label', 'Remove ' + id(part));
+        button.onclick = () => {
+          if (draft && draft.elements && selected.length <= 2) return;
+          selected = selected.filter((p) => p !== part);
+          syncParts();
+        };
+        chip.append(button);
+        chips.append(chip);
+      });
+      if (selected.length) {
+        show(tray);
+        positionTray();
+      } else hide(tray);
+    }
+    function syncParts() {
+      if (draft && draft.elements) draft.elements = selected.map(id);
+      markSelection();
+      updateTray();
+      updateBox();
+      render();
+    }
+    get('clear').onclick = () => {
+      if (!draft) {
+        selected = [];
+        syncParts();
+      }
+    };
+    get('write').onclick = () => {
+      if (selected.length < 2) return;
+      const parts = selected.slice();
+      setDraft({ elements: parts.map(id) }, parts);
+      render();
+    };
+    function markSelection() {
+      document
+        .querySelectorAll('[data-swash-review-picked]')
+        .forEach((el) => el.removeAttribute('data-swash-review-picked'));
+      selected.forEach((el) => el.setAttribute('data-swash-review-picked', ''));
+    }
+    const partOf = (el) =>
+      el instanceof Element
+        ? el.closest('[data-swash-id]')
+        : el && el.parentElement
+          ? el.parentElement.closest('[data-swash-id]')
+          : null;
+    const id = (el) => el.getAttribute('data-swash-id');
+    const describe = (n) =>
+      n.elements
+        ? n.elements.join(', ')
+        : n.area
+          ? 'area ' +
+            [n.area.x, n.area.y, n.area.width, n.area.height].join(' ') +
+            ' in ' +
+            n.element
+          : n.quote
+            ? '"' + n.quote + '" in ' + n.element
+            : n.element;
+    const heading = (n) =>
+      n.elements
+        ? n.elements.length + ' parts'
+        : n.area
+          ? 'Area in ' + n.element
+          : n.quote
+            ? '“' + n.quote + '” in ' + n.element
+            : n.element;
+    function setDraft(n, parts) {
+      draft = n;
+      selected = parts;
+      markSelection();
+      editing = -1;
+      // The boxes around the picked part, so the person can move out to one of them and back.
+      chain = framed && parts.length === 1 && !n.quote && !n.area ? chainOf(parts[0]) : [];
+      level = 0;
+      note.value = '';
+      get('remove').hidden = true;
+      show(box);
+      if (n.elements) updateTray();
+      updateBox();
+      if (innerWidth < 700) {
+        const r = parts[0].getBoundingClientRect(),
+          b = box.getBoundingClientRect();
+        if (r.bottom > b.top) scrollBy(0, r.bottom - b.top + 16);
+      }
+      note.focus();
+      render();
+    }
+    /** Picks a level of the chain: 0 is what was clicked, higher is further out. */
+    function moveTo(to) {
+      if (!chain[to]) return;
+      level = to;
+      const part = pickable(chain[level]);
+      draft.element = id(part);
+      selected = [part];
+      markSelection();
+      updateBox();
+      render();
+    }
+    const kindOfAsk = () => (draft.request ? draft.request.kind : 'note');
+    /** The breadcrumb, what is asked for, and what the box's button says. */
+    function updateAsk() {
+      const kind = kindOfAsk(),
+        whole = chain.length > 0,
+        count = draft.request ? draft.request.count : 0;
+      get('back').hidden = !whole || level === 0;
+      if (!get('back').hidden) get('back').textContent = 'Back to ' + chain[level - 1].name;
+      get('kinds').hidden = !whole;
+      for (const button of get('kinds').children)
+        button.setAttribute('aria-pressed', button.dataset.kind === kind);
+      // Only a page of the project has sliders.
+      get('kinds').lastElementChild.hidden = !artifact.startsWith('page:');
+      get('many').hidden = kind === 'note';
+      get('many-label').textContent = 'How many ways?';
+      get('count-ways').textContent = count;
+      get('fewer').disabled = count <= 1;
+      get('more-ways').disabled = count >= 8;
+      note.placeholder = {
+        note: '',
+        'other-ways': 'What may change? The look, the arrangement, the wording, or anything',
+        add: 'What should be added here?',
+      }[kind];
+      get('add').textContent =
+        kind === 'note' ? (editing < 0 ? 'Add note' : 'Save') : 'Ask for ' + count;
+      get('add').disabled =
+        (!note.value.trim() && kind !== 'other-ways') ||
+        (!!draft.elements && draft.elements.length < 2);
+    }
+    for (const button of get('kinds').children)
+      button.onclick = () => {
+        const kind = button.dataset.kind;
+        // The review page asks what they should be. What is typed here stays, as a note not yet added.
+        if (kind === 'sliders') {
+          const [part] = targetParts(draft);
+          const swashSlidersFor = {
+            element: draft.element,
+            selector: part.getAttribute('data-swash-selector'),
+            name: draft.shown,
+          };
+          if (!note.value.trim()) cancel();
+          return parent.postMessage({ swashSlidersFor }, '*');
+        }
+        if (kind === 'note') delete draft.request;
+        else draft.request = { kind, count: draft.request ? draft.request.count : 3 };
+        updateBox();
+        note.focus();
+      };
+    for (const [name, step] of [
+      ['fewer', -1],
+      ['more-ways', 1],
+    ])
+      get(name).onclick = () => {
+        draft.request = { ...draft.request, count: draft.request.count + step };
+        updateBox();
+      };
+    get('back').onclick = () => {
+      moveTo(level - 1);
+      note.focus();
+    };
+    box.addEventListener('keydown', (e) => {
+      if (!e.altKey || !['ArrowUp', 'ArrowDown'].includes(e.key) || !chain.length) return;
+      e.preventDefault();
+      moveTo(level + (e.key === 'ArrowUp' ? 1 : -1));
+    });
+    /** A part's name on screen: the plain one in the review page, its mark in a review copy. */
+    const named = (n) => n.shown || n.element;
+    const asked = (n) =>
+      !n.request ? '' : n.request.kind === 'add' ? 'Add to ' : n.request.count + ' other ways: ';
+    function badge(n, i) {
+      const el = document.createElement('span');
+      const colour = colours[n.elements || n.area ? 1 : 0];
+      el.className = 'swash-review-badge';
+      el.textContent = String(i + 1);
+      el.style.background = colour;
+      el.style.color = ink(colour);
+      return el;
+    }
+    function summary(n, includeIds) {
+      const el = document.createElement('span');
+      el.className = 'swash-review-summary';
+      const strong = document.createElement('strong');
+      strong.textContent = n.elements
+        ? n.elements.length + ' parts'
+        : n.area
+          ? 'Area in ' + named(n)
+          : n.quote
+            ? '“' + n.quote + '”'
+            : asked(n) + named(n);
+      el.append(strong);
+      if (n.quote || (includeIds && n.elements)) {
+        const rest = document.createElement('span');
+        rest.className = n.quote ? 'swash-review-summary-muted' : '';
+        rest.textContent = n.quote ? ' in ' + named(n) : ' ' + n.elements.join(', ');
+        el.append(rest);
+      }
+      return el;
+    }
+    function updateBox() {
+      if (!draft) return;
+      if (framed && draft.element) draft.shown = plainName(targetParts(draft)[0]) || draft.element;
+      const title = summary({ ...draft, request: undefined }, true);
+      chain.slice(level + 1).forEach((outer, i) => {
+        const link = document.createElement('button');
+        link.className = 'swash-review-link';
+        link.textContent = outer.name;
+        link.setAttribute('aria-label', 'Pick ' + outer.name);
+        link.onclick = () => {
+          moveTo(level + 1 + i);
+          note.focus();
+        };
+        title.append(', in ', link);
+      });
+      get('picked').replaceChildren(badge(draft, editing < 0 ? notes.length : editing), title);
+      updateAsk();
+      clearOfBox();
+      positionBox();
+    }
+    /** On a phone the box is a sheet at the bottom: a picked part it would cover moves up out of its way. */
+    function clearOfBox() {
+      if (!chain.length || innerWidth >= 700 || !box.matches(':popover-open')) return;
+      const r = selected[0].getBoundingClientRect(),
+        under = r.bottom - box.getBoundingClientRect().top + 16;
+      // Never so far that the part's top leaves the screen.
+      const by = Math.min(under, r.top - 8);
+      if (by > 0) scrollBy({ top: by, behavior: 'instant' });
+    }
+    function positionBox() {
+      if (!draft || !box.matches(':popover-open')) return;
+      box.classList.remove('swash-review-sheet');
+      if (innerWidth < 700) return;
+      // Handles can move words or an area anywhere in their part, so the box keeps clear of the whole part.
+      const rects =
+          draft.quote || draft.area
+            ? targetParts(draft).map((p) => p.getBoundingClientRect())
+            : targetRects(draft),
+        r = rects[0];
+      if (!r) return;
+      const w = box.offsetWidth,
+        h = box.offsetHeight,
+        g = 16;
+      const candidates = [
+        [r.right + g, r.top],
+        [r.left - w - g, r.top],
+        [r.left, r.bottom + g],
+        [r.left, r.top - h - g],
+        ...rects.flatMap((a) => [
+          [a.right + g, a.top],
+          [a.left - w - g, a.top],
+          [a.left, a.bottom + g],
+          [a.left, a.top - h - g],
+        ]),
+      ];
+      const valid = candidates.find(
+        ([x, y]) =>
+          x >= g &&
+          y >= g &&
+          x + w <= innerWidth - g &&
+          y + h <= innerHeight - g &&
+          rects.every(
+            (a) =>
+              x + w <= a.left - 12 ||
+              x >= a.right + 12 ||
+              y + h <= a.top - 12 ||
+              y >= a.bottom + 12,
+          ),
+      );
+      if (valid) {
+        box.style.left = valid[0] + 'px';
+        box.style.top = valid[1] + 'px';
+      } else box.classList.add('swash-review-sheet');
+    }
+    function choose(part) {
+      if (!part) {
+        message('This part has no name; click inside a marked part.');
+        return;
+      }
+      if (kind === 'several' || (draft && draft.elements)) {
+        const i = selected.indexOf(part);
+        if (i < 0) selected.push(part);
+        else if (!draft || selected.length > 2) selected.splice(i, 1);
+        syncParts();
+      } else {
+        setDraft({ element: id(part) }, [part]);
+      }
+    }
+    function targetParts(n) {
+      return (n.elements || [n.element])
+        .map((v) =>
+          Array.from(document.querySelectorAll('[data-swash-id]')).find((el) => id(el) === v),
+        )
+        .filter(Boolean);
+    }
+    function targetRects(n) {
+      const parts = targetParts(n);
+      if (!parts.length) return [];
+      if (n.quote && n.range) return Array.from(n.range.getClientRects());
+      if (n.area) {
+        const r = parts[0].getBoundingClientRect(),
+          a = n.area;
+        return [
+          {
+            left: r.left + (r.width * a.x) / 100,
+            top: r.top + (r.height * a.y) / 100,
+            right: r.left + (r.width * (a.x + a.width)) / 100,
+            bottom: r.top + (r.height * (a.y + a.height)) / 100,
+            width: (r.width * a.width) / 100,
+            height: (r.height * a.height) / 100,
+          },
+        ];
+      }
+      return parts.map((p) => p.getBoundingClientRect());
+    }
+    function ink(hex) {
+      const rgb = hex
+        .slice(1)
+        .match(/../g)
+        .map((v) => parseInt(v, 16) / 255)
+        .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      const l = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+      return 1.05 / (l + 0.05) >= (l + 0.05) / 0.059 ? '#ffffff' : '#18181b';
+    }
+    function drawMark(r, colour, cls) {
+      const el = document.createElement('div');
+      el.className = 'swash-review-mark ' + cls;
+      el.style.setProperty('--swash-review-mark-colour', colour);
+      Object.assign(el.style, {
+        left: r.left + 'px',
+        top: r.top + 'px',
+        width: r.width + 'px',
+        height: r.height + 'px',
+      });
+      layer.append(el);
+      return el;
+    }
+    function render() {
+      layer.replaceChildren();
+      const pins = [];
+      if (!hidden && !folded)
+        notes.forEach((n, i) => {
+          const shown = editing === i && draft ? draft : n;
+          const rs = targetRects(shown);
+          if (!rs.length) return;
+          const colour = colours[n.elements || n.area ? 1 : 0];
+          if (n.elements || n.area || n.quote)
+            rs.forEach((r) =>
+              drawMark(
+                r,
+                colour,
+                n.area ? 'swash-review-area' : n.quote ? 'swash-review-quote' : '',
+              ),
+            );
+          const r = rs[0],
+            size = innerWidth < 700 ? 44 : 32,
+            inset = (size - 24) / 2;
+          const startX = Math.max(inset, Math.min(innerWidth - 24 - inset, r.right - 12));
+          const startY = Math.max(inset, Math.min(innerHeight - 24 - inset, r.top - 12));
+          const offset = pinOffsets.get(n);
+          let x = offset
+              ? Math.max(
+                  inset,
+                  Math.min(innerWidth - 24 - inset, r.right - 12 + (offset.x * r.width) / 100),
+                )
+              : startX,
+            y = offset
+              ? Math.max(
+                  inset,
+                  Math.min(innerHeight - 24 - inset, r.top - 12 + (offset.y * r.height) / 100),
+                )
+              : startY;
+          const free = (a, b) =>
+            pins.every((p) => Math.abs(p.x - a) >= size || Math.abs(p.y - b) >= size);
+          const candidates = [[x, y]];
+          for (let row = startY; row <= innerHeight - 24 - inset; row += size)
+            for (let col = startX; col >= inset; col -= size) candidates.push([col, row]);
+          for (let row = inset; row <= innerHeight - 24 - inset; row += size)
+            for (let col = innerWidth - 24 - inset; col >= inset; col -= size)
+              candidates.push([col, row]);
+          if (!offset) [x, y] = candidates.find(([a, b]) => free(a, b)) || [x, y];
+          pins.push({ x, y });
+          const pin = document.createElement('button');
+          pin.className = 'swash-review-pin';
+          pin.dataset.swashReviewPin = String(i + 1);
+          pin.textContent = String(i + 1);
+          pin.setAttribute('aria-label', 'Edit note ' + (i + 1));
+          Object.assign(pin.style, {
+            left: x + 'px',
+            top: y + 'px',
+            background: colour,
+            color: ink(colour),
+          });
+          pin.onpointerdown = (e) => {
+            e.stopPropagation();
+            pinDrag = { n, i, x: e.clientX, y: e.clientY, left: x, top: y, moved: false };
+          };
+          pin.onclick = () => {
+            if (!pin.dataset.dragged) edit(i);
+          };
+          pin.onkeydown = (e) => {
+            const d = arrow(e, 8);
+            if (!d) return;
+            e.preventDefault();
+            movePin(n, r, x + d.x, y + d.y);
+            render();
+            layer.querySelector('[data-swash-review-pin="' + (i + 1) + '"]')?.focus();
+          };
+          if (editing !== i || !draft || (!draft.area && !draft.quote)) layer.append(pin);
+        });
+      if (kind === 'several' || (draft && draft.elements))
+        selected.forEach((part) => {
+          const mark = drawMark(part.getBoundingClientRect(), colours[1], '');
+          const label = document.createElement('span');
+          label.className = 'swash-review-hover-label';
+          label.textContent = id(part);
+          mark.append(label);
+        });
+      if (draft && box.matches(':popover-open')) {
+        // The part being asked about is outlined, so moving out or back in shows what is picked.
+        if (chain.length) drawMark(selected[0].getBoundingClientRect(), colours[0], '');
+        if (editing < 0 && (draft.quote || draft.area))
+          targetRects(draft).forEach((r) =>
+            drawMark(
+              r,
+              colours[draft.area ? 1 : 0],
+              draft.area ? 'swash-review-area' : 'swash-review-quote',
+            ),
+          );
+        drawHandles();
+      }
+      if (
+        wordHover &&
+        kind === 'words' &&
+        mode === 'comment' &&
+        !folded &&
+        !box.matches(':popover-open')
+      )
+        Array.from(wordHover.getClientRects()).forEach((r) =>
+          drawMark(r, colours[0], 'swash-review-quote'),
+        );
+      if (areaStart && areaStart.current) {
+        const a = areaBox(areaStart),
+          p = areaPart(areaStart, a);
+        drawMark(a, colours[1], 'swash-review-area');
+        if (p) drawPart(p, colours[1]);
+      }
+      if (
+        hover &&
+        (kind === 'part' || kind === 'several') &&
+        mode === 'comment' &&
+        !folded &&
+        !box.matches(':popover-open') &&
+        !selected.includes(hover)
+      ) {
+        const m = drawMark(hover.getBoundingClientRect(), colours[0], '');
+        const label = document.createElement('span');
+        label.className = 'swash-review-hover-label';
+        label.textContent = id(hover);
+        m.append(label);
+      }
+      if (drag && drag.active) drawZones();
+      if (box.matches(':popover-open')) positionBox();
+    }
+    function drawPart(part, colour) {
+      const mark = drawMark(part.getBoundingClientRect(), colour, '');
+      const label = document.createElement('span');
+      label.className = 'swash-review-hover-label';
+      label.textContent = id(part);
+      mark.append(label);
+    }
+    function edit(i) {
+      const n = notes[i];
+      draft = {
+        ...n,
+        area: n.area && { ...n.area },
+        elements: n.elements && [...n.elements],
+        range: n.range && n.range.cloneRange(),
+      };
+      editing = i;
+      selected = targetParts(n);
+      chain = framed && selected.length === 1 && !n.quote && !n.area ? chainOf(selected[0]) : [];
+      level = 0;
+      draft.request = n.request && { ...n.request };
+      if (!draft.request) delete draft.request;
+      markSelection();
+      note.value = n.note;
+      get('remove').hidden = false;
+      show(box);
+      if (draft.elements) updateTray();
+      updateBox();
+      note.focus();
+      render();
+    }
+    function update() {
+      get('count').textContent = notes.length;
+      get('count').hidden = framed && !notes.length;
+      get('open').textContent = 'Review (' + notes.length + ')';
+      get('save').disabled = !notes.length;
+      get('copy').disabled = !notes.length;
+      get('waiting').textContent = notes.length + ' waiting to save';
+      text.value =
+        'Swash review notes for ' +
+        artifact +
+        '\n\n' +
+        notes.map((n) => '[' + describe(n) + ' · ' + n.width + ' wide]\n' + n.note).join('\n\n');
+      const entries = get('entries');
+      entries.replaceChildren();
+      notes.forEach((n, i) => {
+        const b = document.createElement('button'),
+          content = document.createElement('span'),
+          words = document.createElement('span');
+        b.className = 'swash-review-entry';
+        content.className = 'swash-review-entry-content';
+        words.className = 'swash-review-entry-note';
+        words.textContent = n.note;
+        content.append(summary(n, true), words);
+        b.append(badge(n, i), content);
+        b.onclick = () => {
+          targetParts(n)[0]?.scrollIntoView({ block: 'center' });
+          hide(list);
+          edit(i);
+        };
+        entries.append(b);
+      });
+      render();
+      if (framed)
+        parent.postMessage(
+          {
+            swashNotes: notes.map(({ range, shown, name, ...note }) => ({
+              ...note,
+              // A request says which part in the words the person saw.
+              ...(note.request ? { name } : {}),
+              // A note put back on a page whose part has since gone keeps the selector it had.
+              selector:
+                targetParts(note)
+                  .map((part) => part.getAttribute('data-swash-selector'))
+                  .join(', ') || note.selector,
+            })),
+          },
+          '*',
+        );
+    }
+    function cancel() {
+      hide(box);
+      draft = null;
+      editing = -1;
+      selected = [];
+      wordHover = null;
+      wordStart = null;
+      areaStart = null;
+      markSelection();
+      hide(tray);
+      held?.play();
+      held = null;
+      render();
+      tellDraft();
+    }
+    /** The half-written note, which the review page keeps so that a reload doesn't lose it. */
+    function tellDraft() {
+      if (!framed) return;
+      const { range, shown, ...half } = draft || {};
+      const written = draft && note.value.trim();
+      const selector = draft && targetParts(draft)[0]?.getAttribute('data-swash-selector');
+      parent.postMessage(
+        { swashDraft: written ? { ...half, selector, note: note.value, editing } : null },
+        '*',
+      );
+    }
+    /** Puts back what a reload took: the notes with their pins, and the half-written one with its box open. */
+    function putBack({ notes: given, draft: half }) {
+      // A part is named by its words, so one whose words have changed is found by where it is instead.
+      const found = (n) => {
+        const at = targetParts(n)[0] || (n.selector && document.querySelector(n.selector));
+        return at && !n.elements ? { ...n, element: id(at), shown: plainName(at) || id(at) } : n;
+      };
+      for (const n of given) notes.push(found(n));
+      update();
+      if (!half) return;
+      const { note: words, editing: at, ...rest } = half;
+      const n = found(rest);
+      if (at >= 0 && notes[at]) edit(at);
+      else if (targetParts(n).length) setDraft(n, targetParts(n));
+      else return;
+      note.value = words;
+      updateBox();
+    }
+    get('add').onclick = () => {
+      if (!draft || get('add').disabled) return;
+      if (draft.request)
+        draft.name = [draft.shown, ...chain.slice(level + 1).map((outer) => outer.name)].join(
+          ', in ',
+        );
+      // A note on a moment of motion says which, in its own words: the saved file's format does not change.
+      const words = draft.moment ? draft.moment + '. ' + note.value : note.value;
+      delete draft.moment;
+      if (editing >= 0) {
+        const previous = notes[editing],
+          offset = pinOffsets.get(previous);
+        draft.note = words;
+        notes[editing] = draft;
+        if (offset) pinOffsets.set(draft, offset);
+      } else {
+        draft.width =
+          innerWidth - (innerWidth >= 700 && ['left', 'right'].includes(place.edge) ? 56 : 0);
+        draft.note = words;
+        notes.push(draft);
+      }
+      cancel();
+      update();
+    };
+    get('remove').onclick = () => {
+      if (editing >= 0) notes.splice(editing, 1);
+      cancel();
+      update();
+    };
+    get('cancel').onclick = cancel;
+    note.oninput = () => {
+      updateBox();
+      tellDraft();
+    };
+    note.onkeydown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        cancel();
+      } else if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        get('add').click();
+      }
+    };
+    for (const name of ['browse', 'comment'])
+      get(name).onclick = () => {
+        mode = name;
+        document.documentElement.dataset.swashReviewCursor = name === 'comment' ? kind : '';
+        get('browse').setAttribute('aria-pressed', name === 'browse');
+        get('comment').setAttribute('aria-pressed', name === 'comment');
+        get('picks').hidden = name === 'browse';
+        if (name === 'browse') {
+          hover = null;
+          cancel();
+        }
+        render();
+      };
+    for (const [name, value] of [
+      ['part', 'part'],
+      ['several', 'several'],
+      ['area', 'area'],
+      ['words', 'words'],
+    ])
+      get(name).onclick = () => {
+        kind = value;
+        hide(status);
+        hover = null;
+        document.documentElement.dataset.swashReviewCursor = kind;
+        for (const n of ['part', 'several', 'area', 'words'])
+          get(n).setAttribute('aria-pressed', n === name);
+        cancel();
+        if (kind === 'words') message('Select words on the page to note on them.');
+        if (kind === 'area') message('Drag a box over part of the page.');
+      };
+    get('hide-pins').onclick = () => {
+      hidden = !hidden;
+      get('hide-pins').setAttribute('aria-label', hidden ? 'Show pins' : 'Hide pins');
+      if (framed) get('hide-pins').textContent = hidden ? 'Show pins' : 'Hide pins';
+      render();
+    };
+    get('notes').onclick = () => {
+      if (list.matches(':popover-open')) hide(list);
+      else {
+        show(list);
+        positionAux(list);
+      }
+    };
+    get('close').onclick = () => {
+      folded = true;
+      get('bar').hidden = true;
+      get('open').hidden = false;
+      cancel();
+      hide(list);
+      hide(get('colours'));
+      hover = null;
+      render();
+    };
+    get('open').onclick = () => {
+      folded = false;
+      get('bar').hidden = false;
+      get('open').hidden = true;
+      render();
+    };
+    const pairs = [
+      ['Blue and teal', '#2563eb', '#0f766e'],
+      ['Red and ink', '#c2261b', '#1c1917'],
+      ['Pink and amber', '#be185d', '#b45309'],
+      ['Greys', '#18181b', '#71717a'],
+      ['Your own', null, null],
+    ];
+    function setColours(c) {
+      colours = c;
+      get('first').value = c[0];
+      get('second').value = c[1];
+      write('swash-review-colours', c);
+      update();
+      if (draft) updateBox();
+    }
+    pairs.forEach(([name, a, b]) => {
+      const button = document.createElement('button');
+      if (a)
+        for (const c of [a, b]) {
+          const s = document.createElement('span');
+          s.className = 'swash-review-swatch';
+          s.style.background = c;
+          button.append(s);
+        }
+      button.append(document.createTextNode(name));
+      button.onclick = () => {
+        if (a) setColours([a, b]);
+        else get('first').focus();
+      };
+      get('choices').append(button);
+    });
+    for (const n of ['first', 'second'])
+      get(n).oninput = () => setColours([get('first').value, get('second').value]);
+    setColours(colours);
+    get('tune').onclick = () => document.dispatchEvent(new CustomEvent('swash-tune-toggle'));
+    get('colour-button').onclick = () => {
+      const el = get('colours');
+      if (el.matches(':popover-open')) hide(el);
+      else {
+        show(el);
+        positionAux(el);
+      }
+    };
+    const menu = get('menu');
+    const menus = [
+      [menu, get('move')],
+      [get('colours'), get('colour-button')],
+      [list, get('notes')],
+    ];
+    let swallowClick = false;
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        const open = menus.filter(
+          ([m, opener]) =>
+            m.matches(':popover-open') && !m.contains(e.target) && !opener.contains(e.target),
+        );
+        if (!open.length) return;
+        open.forEach(([m]) => hide(m));
+        swallowClick = true;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      },
+      true,
+    );
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (!swallowClick) return;
+        swallowClick = false;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      },
+      true,
+    );
+    document.addEventListener('focusin', (e) => {
+      menus.forEach(([m, opener]) => {
+        if (m.matches(':popover-open') && !m.contains(e.target) && !opener.contains(e.target))
+          hide(m);
+      });
+    });
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key !== 'Escape') return;
+        hideTip();
+        if (box.matches(':popover-open') && box.contains(e.target)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          cancel();
+          return;
+        }
+        const active = menus.find(([m]) => m.matches(':popover-open'));
+        if (active) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          hide(active[0]);
+          active[1].focus();
+        }
+      },
+      true,
+    );
+    ['Float', 'Top', 'Right', 'Bottom', 'Left'].forEach((v) => {
+      const b = document.createElement('button');
+      b.setAttribute('role', 'menuitemradio');
+      b.textContent = v;
+      b.onclick = () => {
+        place = { edge: v.toLowerCase() };
+        write('swash-review-place', place);
+        hide(menu);
+        applyPlace();
+      };
+      menu.append(b);
+    });
+    function openMenu() {
+      Array.from(menu.children).forEach((b) =>
+        b.setAttribute('aria-checked', String(b.textContent.toLowerCase() === place.edge)),
+      );
+      show(menu);
+      positionAux(menu);
+      menu.querySelector('[aria-checked=true]')?.focus();
+    }
+    menu.onkeydown = (e) => {
+      const bs = Array.from(menu.children),
+        i = bs.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        hide(menu);
+        get('move').focus();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus();
+      }
+    };
+    function edgeAt(x, y) {
+      return y < 60
+        ? 'top'
+        : y > innerHeight - 60
+          ? 'bottom'
+          : x < 64
+            ? 'left'
+            : x > innerWidth - 64
+              ? 'right'
+              : 'float';
+    }
+    function drawZones() {
+      for (const edge of ['top', 'right', 'bottom', 'left']) {
+        const z = document.createElement('div');
+        z.className = 'swash-review-zone';
+        Object.assign(
+          z.style,
+          edge === 'top'
+            ? { left: '8px', right: '8px', top: '8px', height: '52px' }
+            : edge === 'bottom'
+              ? { left: '8px', right: '8px', bottom: '8px', height: '52px' }
+              : edge === 'left'
+                ? { left: '8px', top: '68px', bottom: '68px', width: '56px' }
+                : { right: '8px', top: '68px', bottom: '68px', width: '56px' },
+        );
+        layer.append(z);
+      }
+    }
+    function follow() {
+      const size = panel.getBoundingClientRect();
+      const width = panel.offsetWidth;
+      const height = panel.offsetHeight;
+      const room = (size.width - width) / 2 + 8;
+      panel.style.left =
+        Math.max(room, Math.min(drag.x - drag.offsetX, innerWidth - width - room)) + 'px';
+      panel.style.top =
+        Math.max(room, Math.min(drag.y - drag.offsetY, innerHeight - height - room)) + 'px';
+    }
+    function shape(edge) {
+      panel.dataset.place = edge;
+      if (edge === 'float') {
+        panel.classList.add('swash-review-dragging');
+        Object.assign(panel.style, { bottom: 'auto', right: 'auto', transform: '' });
+        follow();
+      } else {
+        panel.classList.remove('swash-review-dragging');
+        Object.assign(panel.style, { left: '', top: '', right: '', bottom: '', transform: '' });
+      }
+    }
+    function morph(edge) {
+      const from = panel.getBoundingClientRect();
+      for (const running of panel.getAnimations({ subtree: true })) running.cancel();
+      shape(edge);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const to = panel.getBoundingClientRect();
+      const end = edge === 'float' ? 'rotate(-2deg)' : 'none';
+      const start =
+        'translate(' +
+        (from.left - to.left) +
+        'px, ' +
+        (from.top - to.top) +
+        'px) ' +
+        'scale(' +
+        from.width / to.width +
+        ', ' +
+        from.height / to.height +
+        ')';
+      panel.animate(
+        [
+          { transform: start, transformOrigin: '0 0' },
+          { transform: end, transformOrigin: '0 0' },
+        ],
+        { duration: 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+      );
+      get('bar').animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], {
+        duration: 220,
+      });
+    }
+    function carry() {
+      if (!drag.carrying) {
+        drag.carrying = true;
+        const from = panel.getBoundingClientRect();
+        for (const side of ['Top', 'Right', 'Bottom', 'Left'])
+          document.documentElement.style['padding' + side] = '';
+        panel.dataset.place = 'float';
+        panel.classList.add('swash-review-dragging');
+        Object.assign(panel.style, { bottom: 'auto', right: 'auto', transform: 'none' });
+        const bar = panel.getBoundingClientRect();
+        const grip = get('move').getBoundingClientRect();
+        drag.offsetX = grip.left + grip.width / 2 - bar.left;
+        drag.offsetY = grip.top + grip.height / 2 - bar.top;
+        panel.style.transform = '';
+        drag.edge = 'float';
+        follow();
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const to = panel.getBoundingClientRect();
+          panel.animate(
+            [
+              {
+                transform:
+                  'translate(' + (from.left - to.left) + 'px, ' + (from.top - to.top) + 'px)',
+                transformOrigin: '0 0',
+              },
+              { transform: 'rotate(-2deg)', transformOrigin: '0 0' },
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+          );
+        }
+      }
+      const edge = edgeAt(drag.x, drag.y);
+      if (edge !== drag.edge) {
+        drag.edge = edge;
+        morph(edge);
+      } else if (edge === 'float') follow();
+    }
+    get('move').onpointerdown = (e) => {
+      drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, active: false };
+      get('move').setPointerCapture(e.pointerId);
+    };
+    get('move').onpointermove = (e) => {
+      if (!drag) return;
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) > 5) drag.active = true;
+      if (drag.active) carry();
+      render();
+    };
+    get('move').onpointerup = (e) => {
+      if (!drag) return;
+      if (drag.active) {
+        const edge = edgeAt(e.clientX, e.clientY);
+        const x = Math.round(parseFloat(panel.style.left));
+        const y = Math.round(parseFloat(panel.style.top));
+        place = edge === 'float' ? { edge, x, y } : { edge };
+        write('swash-review-place', place);
+        for (const running of panel.getAnimations({ subtree: true })) running.finish();
+        panel.classList.remove('swash-review-dragging');
+        drag = null;
+        applyPlace();
+      } else {
+        drag = null;
+        openMenu();
+      }
+    };
+    get('move').onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMenu();
+      }
+    };
+    document.querySelectorAll('[data-swash-id]').forEach((p) => {
+      if (p.tabIndex < 0) p.setAttribute('tabindex', '0');
+    });
+    const isPanel = (target) =>
+      target instanceof Element && !!target.closest('[id^="swash-review"], .swash-review-pin');
+    function wordAt(x, y) {
+      const caret = document.caretPositionFromPoint ? document.caretPositionFromPoint(x, y) : null;
+      const fallback =
+        !caret && document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null;
+      const node = caret ? caret.offsetNode : fallback && fallback.startContainer;
+      const offset = caret ? caret.offset : fallback && fallback.startOffset;
+      if (!node || node.nodeType !== Node.TEXT_NODE) return null;
+      const segments = new Intl.Segmenter(undefined, { granularity: 'word' }).segment(
+        node.textContent,
+      );
+      const word = Array.from(segments).find(
+        (s) => s.isWordLike && offset >= s.index && offset <= s.index + s.segment.length,
+      );
+      if (!word) return null;
+      const range = document.createRange();
+      range.setStart(node, word.index);
+      range.setEnd(node, word.index + word.segment.length);
+      const hit = Array.from(range.getClientRects()).some(
+        (r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom,
+      );
+      return hit ? range : null;
+    }
+    function wordRun(start, end) {
+      const range = document.createRange();
+      if (start.compareBoundaryPoints(Range.START_TO_START, end) <= 0) {
+        range.setStart(start.startContainer, start.startOffset);
+        range.setEnd(end.endContainer, end.endOffset);
+      } else {
+        range.setStart(end.startContainer, end.startOffset);
+        range.setEnd(start.endContainer, start.endOffset);
+      }
+      return range;
+    }
+    function arrow(e, amount) {
+      const dirs = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      const d = dirs[e.key];
+      return d ? { x: d[0] * amount, y: d[1] * amount } : null;
+    }
+    function movePin(n, r, x, y) {
+      pinOffsets.set(n, {
+        x: ((x - (r.right - 12)) * 100) / r.width,
+        y: ((y - (r.top - 12)) * 100) / r.height,
+      });
+    }
+    function changeArea(name, dx, dy, original) {
+      const a = original,
+        clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      let left = a.x,
+        top = a.y,
+        right = a.x + a.width,
+        bottom = a.y + a.height;
+      if (name === 'Move area') {
+        left = clamp(left + dx, 0, 100 - a.width);
+        top = clamp(top + dy, 0, 100 - a.height);
+        right = left + a.width;
+        bottom = top + a.height;
+      } else {
+        if (name.includes('left')) left = clamp(left + dx, 0, right - 1);
+        if (name.includes('right')) right = clamp(right + dx, left + 1, 100);
+        if (name.includes('top')) top = clamp(top + dy, 0, bottom - 1);
+        if (name.includes('bottom')) bottom = clamp(bottom + dy, top + 1, 100);
+      }
+      draft.area = { x: left, y: top, width: right - left, height: bottom - top };
+    }
+    function partWords(part) {
+      const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT),
+        words = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        for (const segment of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(
+          node.textContent,
+        )) {
+          if (!segment.isWordLike) continue;
+          const r = document.createRange();
+          r.setStart(node, segment.index);
+          r.setEnd(node, segment.index + segment.segment.length);
+          words.push(r);
+        }
+      }
+      return words;
+    }
+    function changeWords(name, word, step) {
+      const words = partWords(targetParts(draft)[0]);
+      let start = words.findIndex(
+        (w) => w.compareBoundaryPoints(Range.START_TO_START, draft.range) === 0,
+      );
+      let end = words.findIndex(
+        (w) => w.compareBoundaryPoints(Range.END_TO_END, draft.range) === 0,
+      );
+      if (start < 0 || end < 0) return;
+      const index = word
+        ? words.findIndex((w) => w.compareBoundaryPoints(Range.START_TO_START, word) === 0)
+        : (name.includes('start') ? start : end) + step;
+      if (index < 0) return;
+      if (name.includes('start')) start = Math.min(end, index);
+      else end = Math.max(start, Math.min(words.length - 1, index));
+      draft.range = wordRun(words[start], words[end]);
+      draft.quote = draft.range.toString();
+    }
+    function drawHandles() {
+      // Words put back after a reload have lost their place in the text, so they can't be widened.
+      if (!draft.area && !draft.range) return;
+      const rects = targetRects(draft);
+      if (!rects.length) return;
+      const make = (name, x, y, word) => {
+        const b = document.createElement('button');
+        b.className = 'swash-review-handle' + (word ? ' swash-review-word-handle' : '');
+        b.setAttribute('aria-label', name);
+        b.style.left = x - 12 + 'px';
+        b.style.top = y - 12 + 'px';
+        b.style.setProperty('--swash-review-handle-colour', colours[word ? 0 : 1]);
+        b.onpointerdown = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          handleDrag = { name, x: e.clientX, y: e.clientY, area: draft.area && { ...draft.area } };
+        };
+        b.onkeydown = (e) => {
+          const d = arrow(e, e.shiftKey && draft.area ? 10 : 1);
+          if (!d) return;
+          e.preventDefault();
+          if (draft.area) changeArea(name, d.x, d.y, { ...draft.area });
+          else changeWords(name, null, d.x || d.y);
+          updateBox();
+          render();
+          layer.querySelector('[aria-label="' + name + '"]')?.focus();
+        };
+        layer.append(b);
+      };
+      if (draft.area) {
+        const r = rects[0],
+          move = document.createElement('button');
+        move.className = 'swash-review-move-area';
+        move.setAttribute('aria-label', 'Move area');
+        Object.assign(move.style, {
+          left: r.left + 12 + 'px',
+          top: r.top + 12 + 'px',
+          width: Math.max(0, r.width - 24) + 'px',
+          height: Math.max(0, r.height - 24) + 'px',
+        });
+        move.onpointerdown = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          handleDrag = { name: 'Move area', x: e.clientX, y: e.clientY, area: { ...draft.area } };
+        };
+        move.onkeydown = (e) => {
+          const d = arrow(e, e.shiftKey ? 10 : 1);
+          if (!d) return;
+          e.preventDefault();
+          changeArea('Move area', d.x, d.y, { ...draft.area });
+          updateBox();
+          render();
+          layer.querySelector('[aria-label="Move area"]')?.focus();
+        };
+        layer.append(move);
+        for (const [name, x, y] of [
+          ['top left', 0, 0],
+          ['top', 0.5, 0],
+          ['top right', 1, 0],
+          ['right', 1, 0.5],
+          ['bottom right', 1, 1],
+          ['bottom', 0.5, 1],
+          ['bottom left', 0, 1],
+          ['left', 0, 0.5],
+        ])
+          make('Resize area from ' + name, r.left + r.width * x, r.top + r.height * y, false);
+      } else {
+        make('Move start of words', rects[0].left, rects[0].top + rects[0].height / 2, true);
+        const r = rects[rects.length - 1];
+        make('Move end of words', r.right, r.top + r.height / 2, true);
+      }
+    }
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        if (handleDrag && draft) {
+          if (draft.area) {
+            const r = targetParts(draft)[0].getBoundingClientRect();
+            changeArea(
+              handleDrag.name,
+              Math.round(((e.clientX - handleDrag.x) * 100) / r.width),
+              Math.round(((e.clientY - handleDrag.y) * 100) / r.height),
+              handleDrag.area,
+            );
+          } else {
+            const word = wordAt(e.clientX, e.clientY);
+            if (word && targetParts(draft)[0].contains(word.commonAncestorContainer))
+              changeWords(handleDrag.name, word, 0);
+          }
+          updateBox();
+          render();
+          e.stopImmediatePropagation();
+        } else if (pinDrag) {
+          const dx = e.clientX - pinDrag.x,
+            dy = e.clientY - pinDrag.y;
+          if (Math.hypot(dx, dy) > 5) pinDrag.moved = true;
+          if (pinDrag.moved) {
+            const r = targetRects(pinDrag.n)[0];
+            movePin(pinDrag.n, r, pinDrag.left + dx, pinDrag.top + dy);
+            render();
+          }
+          e.stopImmediatePropagation();
+        }
+      },
+      true,
+    );
+    document.addEventListener(
+      'pointerup',
+      (e) => {
+        if (handleDrag) {
+          handleDrag = null;
+          e.stopImmediatePropagation();
+        } else if (pinDrag) {
+          const p = pinDrag;
+          pinDrag = null;
+          if (!p.moved) edit(p.i);
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      },
+      true,
+    );
+    function areaBox(s) {
+      const x = Math.min(s.x, s.current.x),
+        y = Math.min(s.y, s.current.y);
+      return {
+        left: x,
+        top: y,
+        width: Math.abs(s.x - s.current.x),
+        height: Math.abs(s.y - s.current.y),
+      };
+    }
+    function areaPart(s, a) {
+      let p = s.part;
+      while (p) {
+        const r = p.getBoundingClientRect();
+        if (
+          a.left >= r.left &&
+          a.top >= r.top &&
+          a.left + a.width <= r.right &&
+          a.top + a.height <= r.bottom
+        )
+          break;
+        p = partOf(p.parentElement);
+      }
+      return p;
+    }
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        if (mode !== 'comment' || folded || box.matches(':popover-open') || isPanel(e.target))
+          return;
+        hover = kind === 'part' || kind === 'several' ? partOf(e.target) : null;
+        if (kind === 'words') {
+          const word = wordAt(e.clientX, e.clientY);
+          if (word) wordHover = wordStart ? wordRun(wordStart, word) : word;
+          else if (!wordStart) wordHover = null;
+        }
+        if (areaStart) areaStart.current = { x: e.clientX, y: e.clientY };
+        render();
+      },
+      true,
+    );
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (mode !== 'comment' || folded || box.matches(':popover-open') || isPanel(e.target))
+          return;
+        if (kind === 'area') {
+          e.preventDefault();
+          window.getSelection()?.removeAllRanges();
+          areaStart = { x: e.clientX, y: e.clientY, part: partOf(e.target) };
+        }
+        if (kind === 'words') {
+          e.preventDefault();
+          window.getSelection()?.removeAllRanges();
+          wordStart = wordAt(e.clientX, e.clientY);
+          wordHover = wordStart;
+          render();
+        }
+      },
+      true,
+    );
+    document.addEventListener(
+      'pointerup',
+      (e) => {
+        if (mode !== 'comment' || folded || box.matches(':popover-open') || isPanel(e.target))
+          return;
+        if (kind === 'area' && areaStart) {
+          const s = areaStart;
+          areaStart = null;
+          const x = Math.min(s.x, e.clientX),
+            y = Math.min(s.y, e.clientY),
+            w = Math.abs(s.x - e.clientX),
+            h = Math.abs(s.y - e.clientY);
+          if (Math.hypot(w, h) < 8) {
+            choose(s.part);
+            return;
+          }
+          const p = areaPart(s, { left: x, top: y, width: w, height: h });
+          if (!p) {
+            message('Draw the box inside one marked part.');
+            render();
+            return;
+          }
+          const r = p.getBoundingClientRect(),
+            a = {
+              x: Math.max(0, Math.round(((x - r.left) / r.width) * 100)),
+              y: Math.max(0, Math.round(((y - r.top) / r.height) * 100)),
+              width: Math.max(1, Math.round((w / r.width) * 100)),
+              height: Math.max(1, Math.round((h / r.height) * 100)),
+            };
+          a.width = Math.min(a.width, 100 - a.x);
+          a.height = Math.min(a.height, 100 - a.y);
+          setDraft({ element: id(p), area: a }, [p]);
+        } else if (kind === 'words' && wordStart) {
+          const end = wordAt(e.clientX, e.clientY);
+          const range = end ? wordRun(wordStart, end) : wordHover;
+          wordStart = null;
+          wordHover = null;
+          if (range) pickRange(range);
+        }
+      },
+      true,
+    );
+    function pickWords() {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+      pickRange(sel.getRangeAt(0).cloneRange());
+    }
+    function pickRange(range) {
+      const p = partOf(range.commonAncestorContainer);
+      if (!p) {
+        message('Select words inside one part.');
+        return;
+      }
+      setDraft({ element: id(p), quote: range.toString(), range }, [p]);
+    }
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (folded || isPanel(e.target)) return;
+        if (draft && draft.elements) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          choose(partOf(e.target));
+          return;
+        }
+        if (mode !== 'comment' || box.matches(':popover-open')) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (kind === 'part' || kind === 'several') choose(partOf(e.target));
+      },
+      true,
+    );
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (mode !== 'comment' || folded || isPanel(e.target) || !['Enter', ' '].includes(e.key))
+          return;
+        if (kind === 'words' && e.key === 'Enter') {
+          e.preventDefault();
+          pickWords();
+        } else if (kind === 'part' || kind === 'several') {
+          const p = partOf(e.target);
+          if (p) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            choose(p);
+          }
+        }
+      },
+      true,
+    );
+    addEventListener('scroll', render, true);
+    addEventListener('resize', applyPlace);
+    const observer = new ResizeObserver(render);
+    observer.observe(document.documentElement);
+    document.querySelectorAll('[data-swash-id]').forEach((p) => observer.observe(p));
+    get('copy').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(text.value);
+        message(
+          'Copied ' +
+            notes.length +
+            (notes.length === 1 ? ' note' : ' notes') +
+            '. Paste them into the chat.',
+        );
+      } catch {
+        text.hidden = false;
+        text.focus();
+        text.select();
+        message('Press Ctrl+C or Cmd+C to copy.');
+      }
+    };
+    get('save').addEventListener('click', async () => {
+      if (!notes.length) return;
+      const { saved, stamp } = swashNow();
+      const content =
+        JSON.stringify(
+          { artifact, saved, notes: notes.map(({ range, shown, ...note }) => note) },
+          null,
+          2,
+        ) + '\n';
+      const gone = await swashSave({
+        filename: 'review-' + artifact + '-' + stamp + '.json',
+        content,
+        what: notes.length + (notes.length === 1 ? ' note' : ' notes'),
+        depth: 3,
+        button: 'Save notes',
+        say: message,
+      });
+      if (!gone) return;
+      notes.length = 0;
+      update();
+    });
+    // Inside the review page (design/board/review.html), which holds Save and moves between pages: the panel
+    // keeps the pins, and tells the review page its notes.
+    if (framed) {
+      for (const name of ['move', 'colour-button', 'tune', 'save', 'close', 'copy'])
+        get(name).style.setProperty('display', 'none', 'important');
+      labelToolbar();
+      list.querySelector('p').textContent = 'Notes stay here until you save them, at the top.';
+      // A followed link would leave the frame on a page with no panel, and unsaved notes behind.
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href], area[href]');
+        if (!link || link.getAttribute('href').startsWith('#')) return;
+        e.preventDefault();
+        if (live) message("Links to other pages don't open here.");
+      });
+      document.addEventListener('submit', (e) => e.preventDefault());
+      // The review page keeps the place while the person flips between variations of a part.
+      addEventListener('scroll', () => parent.postMessage({ swashScroll: scrollY }, '*'));
+      addEventListener('message', (e) => {
+        if (e.source !== parent || !e.data) return;
+        if (e.data === 'swash-saved') {
+          notes.length = 0;
+          cancel();
+          update();
+        } else if (e.data.swashRestore) putBack(e.data.swashRestore);
+        else if (e.data.swashRemove !== undefined) {
+          const at = e.data.swashRemove;
+          notes.splice(at, 1);
+          if (editing === at) cancel();
+          else if (editing > at) editing -= 1;
+          update();
+        } else if (e.data.swashScrollTo !== undefined)
+          scrollTo({ top: e.data.swashScrollTo, behavior: 'instant' });
+        else if (e.data.swashFind) {
+          const part = document.querySelector(
+            '[data-swash-id="' + CSS.escape(e.data.swashFind) + '"]',
+          );
+          // Centered, a part taller than the frame would open partway down it.
+          const block = part?.getBoundingClientRect().height > innerHeight ? 'start' : 'center';
+          part?.scrollIntoView({ block, behavior: 'instant' });
+        }
+      });
+      // The pins stay on their parts as the page moves under them.
+      hearSliders(render);
+      stillOrLive();
+      parent.postMessage({ swashReady: true }, '*');
+      document.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.defaultPrevented || draft) return;
+        // In Live the arrows belong to the page.
+        if (live || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        // A field or a panel control keeps its arrows; a button left focused after its box closed does not.
+        const own = e.target.closest('input, textarea, select, [id^="swash-review"]');
+        if (own && own.checkVisibility()) return;
+        parent.postMessage({ swashKey: e.key }, '*');
+      });
+    }
+    /**
+     * Still holds everything where it lands, for marking up. Live lets it move, and can play it again or slowly. A
+     * deck plays through its own script, at #present.
+     */
+    function stillOrLive() {
+      const root = document.documentElement;
+      const stillness = document.createElement('style');
+      // A film being played draws each moment itself, so it is not held.
+      stillness.textContent =
+        ':root:not(.swash-film) *,:root:not(.swash-film) *::before,:root:not(.swash-film) *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}';
+      const sheets = JSON.parse(
+        document.getElementById('swash-review-sheets')?.textContent || '{}',
+      );
+      const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      // Animations a script made: a finished one is forgotten by the page, so it is kept here to play again.
+      const scripted = new Set(),
+        paused = new Set(),
+        // Videos that play by themselves, stopped for Still and started again in Live.
+        videos = new Set();
+      let slow = false,
+        anyway = false,
+        moved = null,
+        resume = -1;
+      const ours = (el) => !!el?.closest?.('[id^="swash-review"]');
+      const running = () => document.getAnimations().filter((a) => !ours(a.effect?.target));
+      const fromScript = (a) =>
+        !(window.CSSAnimation && a instanceof CSSAnimation) &&
+        !(window.CSSTransition && a instanceof CSSTransition);
+      const shown = () => document.querySelector('section.present-current');
+
+      const rulesOf = (list, found = []) => {
+        for (const rule of list) {
+          if (rule.media && /prefers-reduced-motion/.test(rule.media.mediaText)) found.push(rule);
+          if (rule.cssRules) rulesOf(rule.cssRules, found);
+        }
+        return found;
+      };
+      const calming = () =>
+        Array.from(document.styleSheets).flatMap((sheet) => {
+          try {
+            return rulesOf(sheet.cssRules);
+          } catch {
+            // A linked file's rules are closed to a page opened from disk; the writer sends their text.
+            return [];
+          }
+        });
+      /** Turns the device's wish for less motion off, for this page, as the person asked. */
+      function showAnyway() {
+        anyway = true;
+        for (const link of document.querySelectorAll('link[rel~="stylesheet"]')) {
+          const css = sheets[link.getAttribute('href')];
+          if (css === undefined || link.disabled) continue;
+          const style = document.createElement('style');
+          style.textContent = css.replace(
+            /url\(\s*(['"]?)(?![a-z]+:|\/|#)([^'")]+)\1\s*\)/gi,
+            (_, quote, path) => 'url("' + new URL(path, link.href).href + '")',
+          );
+          link.after(style);
+          link.disabled = true;
+        }
+        for (const rule of calming())
+          rule.media.mediaText = rule.media.mediaText
+            .replace(/\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/g, '(min-width: 0px)')
+            .replace(/\(\s*prefers-reduced-motion(\s*:\s*reduce)?\s*\)/g, '(max-width: 0px)');
+      }
+
+      /** What moves here, or on the slide that is up. Asked while nothing is held still. */
+      function motion() {
+        const within = shown() || document.body;
+        const styles = [within, ...within.querySelectorAll('*')]
+          .filter((el) => !ours(el))
+          .map((el) => getComputedStyle(el));
+        for (const animation of running()) if (fromScript(animation)) scripted.add(animation);
+        const appears = scripted.size > 0 || styles.some((s) => s.animationName !== 'none');
+        const builds = !!shown()?.querySelector('[data-build]');
+        const eases = styles.some((s) =>
+          s.transitionDuration.split(',').some((d) => parseFloat(d) > 0),
+        );
+        return { replay: appears || builds, slow: appears || eases };
+      }
+
+      let found = { replay: false, slow: false };
+      function report() {
+        const slide = shown();
+        if (slide) found = motion();
+        parent.postMessage(
+          {
+            swashMotion: {
+              ...found,
+              calm:
+                lessMotion.matches &&
+                !anyway &&
+                (calming().length > 0 || Object.keys(sheets).length > 0),
+              deck: slide ? { at: slides.indexOf(slide) + 1, of: slides.length } : null,
+            },
+          },
+          '*',
+        );
+      }
+
+      function view(wanted) {
+        const was = live;
+        live = wanted.live;
+        slow = live && wanted.slow;
+        if (wanted.anyway && !anyway) showAnyway();
+        root.classList.toggle('swash-live', live);
+        stillness.remove();
+        // A box with words in it stays open: switching is no reason to lose them.
+        if (was !== live && !note.value.trim()) cancel();
+        mode = live ? 'browse' : 'comment';
+        root.dataset.swashReviewCursor = live ? '' : kind;
+        hover = null;
+        if (slides.length && was !== live) {
+          // A deck starts playing at the slide the person was looking at.
+          if (live) resume = slides.findIndex((s) => s.getBoundingClientRect().bottom > 80);
+          location.replace(live ? '#present' : '#framed');
+        }
+        found = motion();
+        if (live) {
+          for (const animation of paused) animation.play();
+          paused.clear();
+          for (const video of videos) video.play().catch(() => {});
+          videos.clear();
+        } else {
+          document.head.append(stillness);
+          for (const animation of running().filter(fromScript)) {
+            if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+            else {
+              animation.pause();
+              paused.add(animation);
+            }
+          }
+          for (const video of document.querySelectorAll('video')) {
+            if (!video.paused || video.autoplay) videos.add(video);
+            video.pause();
+          }
+        }
+        pace();
+        render();
+        report();
+      }
+
+      let pacing = false;
+      function pace() {
+        for (const animation of running())
+          if (animation.playbackRate !== (slow ? 0.25 : 1))
+            animation.updatePlaybackRate(slow ? 0.25 : 1);
+        if (slow && !pacing) {
+          pacing = true;
+          requestAnimationFrame(() => {
+            pacing = false;
+            pace();
+          });
+        }
+      }
+
+      /** Restarts every CSS animation under `selector`: taking the name away and giving it back starts it over. */
+      function restart(selector) {
+        const none = document.createElement('style');
+        none.textContent = selector + '{animation:none!important}';
+        document.head.append(none);
+        void root.offsetWidth;
+        none.remove();
+      }
+      function replay() {
+        const slide = shown();
+        if (slide) {
+          const none = document.createElement('style');
+          none.textContent = '*{transition:none!important}';
+          document.head.append(none);
+          for (const build of slide.querySelectorAll('[data-build]'))
+            build.classList.remove('shown');
+          void root.offsetWidth;
+          none.remove();
+          restart(
+            '.present-current,.present-current *,.present-current *::before,.present-current *::after',
+          );
+        } else restart('*,*::before,*::after');
+        for (const animation of scripted) {
+          animation.cancel();
+          animation.play();
+        }
+        pace();
+        report();
+      }
+
+      const seconds = (ms) => Math.round(ms / 100) / 10 + ' s';
+      /** Pauses what is moving and opens a note on it that says the moment. */
+      function noteMoment() {
+        const timing = (a) => a.effect.getComputedTiming();
+        // The movement being watched is the newest one that ends; a loop only when nothing else moves.
+        const loops = (a) => (timing(a).iterations === Infinity ? 1 : 0);
+        const now = running()
+          .filter((a) => a.playState === 'running' && a.effect?.target)
+          .sort((a, b) => loops(a) - loops(b) || (b.startTime ?? 0) - (a.startTime ?? 0))[0];
+        const target = now ? now.effect.target : moved?.el;
+        // A box with no name that moves is called by the first named part it carries, not by all it sits in.
+        const part =
+          target &&
+          (target.matches('[data-swash-id]')
+            ? target
+            : target.querySelector('[data-swash-id]') || partOf(target));
+        const slide = shown() ? 'Slide ' + (slides.indexOf(shown()) + 1) + ', ' : '';
+        if (!part) return parent.postMessage({ swashWhole: slide + 'seen in Live' }, '*');
+        let when;
+        if (now) {
+          now.pause();
+          const { delay, duration, iterations } = timing(now);
+          const at = Math.max(0, now.currentTime - delay);
+          when =
+            'in motion, ' +
+            seconds(iterations === Infinity ? at % duration : at) +
+            ' into ' +
+            seconds(duration) +
+            ' of ';
+        } else when = 'just after it moved (' + seconds(moved.duration) + '), on ';
+        const moment = slide + when + (plainName(part) || 'Block');
+        setDraft({ element: id(part), moment: moment[0].toUpperCase() + moment.slice(1) }, [part]);
+        held = now || null;
+        chain = [];
+        updateBox();
+        note.placeholder = 'What about this moment?';
+      }
+      for (const type of ['animationstart', 'transitionrun'])
+        document.addEventListener(
+          type,
+          (e) => {
+            if (!live || ours(e.target)) return;
+            // Motion that only starts on a press or a hover is offered for Replay and Slow from then on.
+            found = { replay: found.replay || type === 'animationstart', slow: true };
+            report();
+            const style = getComputedStyle(e.target);
+            const times =
+              type === 'animationstart' ? style.animationDuration : style.transitionDuration;
+            moved = {
+              el: e.target,
+              duration: Math.max(...times.split(',').map(parseFloat)) * 1000,
+            };
+          },
+          true,
+        );
+
+      // The kit's standard controls answer in Live; in Still they are drawn in their states, to mark up.
+      if (artifact === 'kit:brand') {
+        const controls = document.querySelector('details.guide-tuning');
+        if (controls) {
+          controls.open = true;
+          controls.querySelector('summary').textContent = 'Controls';
+        }
+        document.addEventListener('click', (e) => {
+          if (!live) return;
+          const control = e.target.closest('.kit-theme [role="switch"], .kit-theme [role="tab"]');
+          if (!control) return;
+          if (control.getAttribute('role') === 'switch')
+            control.setAttribute('aria-checked', control.getAttribute('aria-checked') !== 'true');
+          else
+            for (const tab of control.parentElement.querySelectorAll('[role="tab"]'))
+              tab.setAttribute('aria-selected', tab === control);
+        });
+      }
+
+      // Added after the deck's own listeners, so these see what it did.
+      const press = (key) => dispatchEvent(new KeyboardEvent('keydown', { key }));
+      if (slides.length) {
+        // The deck asks for the whole screen on a key or a click; here it plays inside the review page.
+        root.requestFullscreen = undefined;
+        addEventListener('hashchange', () => {
+          // The deck's script opens on the last slide it saw; it has no way to be told one but its keys.
+          // A deck whose script did not run shows no slide as current, and there is nothing to turn.
+          if (live && resume >= 0 && shown()) {
+            press('Home');
+            // Bounded, so a script that stops answering its keys cannot hang the tab.
+            for (let n = 0; n < 500 && slides.indexOf(shown()) < resume; n++) press('ArrowRight');
+          }
+          report();
+        });
+        addEventListener('click', () => live && report());
+        addEventListener('keydown', () => live && report());
+      }
+      addEventListener('message', (e) => {
+        if (e.source !== parent || !e.data) return;
+        if (e.data.swashView) view(e.data.swashView);
+        else if (e.data.swashReplay) replay();
+        else if (e.data.swashMoment) noteMoment();
+        else if (e.data.swashStep) {
+          press(e.data.swashStep > 0 ? 'ArrowRight' : 'ArrowLeft');
+          report();
+        }
+      });
+    }
+    applyPlace();
+    update();
+  })();
+</script>

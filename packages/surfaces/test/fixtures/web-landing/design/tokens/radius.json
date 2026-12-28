@@ -1,0 +1,12 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      },
+      "$description": "Corners of fields and buttons."
+    }
+  }
+}

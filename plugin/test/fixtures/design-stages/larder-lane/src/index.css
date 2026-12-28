@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+/* The aesthetic's own tokens: a warm serif for the wordmark and view titles only (system faces, no request), and
+   the type steps from the type-scale tool (major second, 1rem body). */
+@theme {
+  --font-display: Georgia, 'Times New Roman', serif;
+  --text-xs: 0.79rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.889rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.266rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.602rem;
+  --text-2xl--line-height: 1.3;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-display);
+  --color-allergy: var(--allergy);
+  --color-allergy-tint: var(--allergy-tint);
+  --color-success: var(--success);
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Theme: Larder & Lane, painted tile (aesthetic `painted-tile`, at a touch), sector `hospitality`, medium
+ * `web-app`. From design/work/direction-painted-tile, chosen in design/decisions/direction-painted-tile.md.
+ * Colour reason: the brand's bottle green (the awning, locked in the brief) draws the structure where azulejo uses
+ * cobalt, with a lighter green wash and an ochre-yellow centre from painted-tile's polychrome version, on its milky
+ * glaze white; bookings, times and allergy notes stay dark ink on plain white, as hospitality protects them.
+ */
+:root {
+  --background: #f3f1ea;
+  --foreground: #17201c;
+  --card: #fdfbf6;
+  --card-foreground: #17201c;
+  --popover: #ffffff;
+  --popover-foreground: #17201c;
+  --primary: #24483a;
+  --primary-foreground: #ffffff;
+  --secondary: #e2ece6;
+  --secondary-foreground: #17201c;
+  --muted: #ebe9e0;
+  --muted-foreground: #4f5a55;
+  --accent: #e9c87a;
+  --accent-foreground: #17201c;
+  --destructive: #b3362f;
+  --border: #d8d6cc;
+  --input: #7b827d;
+  --ring: #24483a;
+  --chart-1: #5f7f72;
+  --chart-2: #24483a;
+  --chart-3: #e4e2d8;
+  --chart-4: #c98a2b;
+  --chart-5: #17201c;
+  --radius: 0.25rem;
+  --sidebar: #fdfbf6;
+  --sidebar-foreground: #17201c;
+  --sidebar-primary: #24483a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2ece6;
+  --sidebar-accent-foreground: #17201c;
+  --sidebar-border: #d8d6cc;
+  --sidebar-ring: #24483a;
+  --allergy: #8a4b0f;
+  --allergy-tint: #fbeedd;
+  --success: #2f7a3a;
+  --grout: #b9b4a6;
+}
+
+/* The same room after close: a dark green-black ground, the green lifted to read on it. The tiles stay glazed
+   white, as a tiled wall does at night. */
+.dark {
+  --background: #141b18;
+  --foreground: #eef0ea;
+  --card: #1c2521;
+  --card-foreground: #eef0ea;
+  --popover: #1c2521;
+  --popover-foreground: #eef0ea;
+  --primary: #8fc2a8;
+  --primary-foreground: #10201a;
+  --secondary: #26332d;
+  --secondary-foreground: #eef0ea;
+  --muted: #26332d;
+  --muted-foreground: #b9c2bc;
+  --accent: #d9b56f;
+  --accent-foreground: #141b18;
+  --destructive: #f08a7e;
+  --border: #34413b;
+  --input: #8d9892;
+  --ring: #8fc2a8;
+  --chart-1: #7fa08e;
+  --chart-2: #b9dcc8;
+  --chart-3: #2a3530;
+  --chart-4: #d9a75a;
+  --chart-5: #eef0ea;
+  --sidebar: #1c2521;
+  --sidebar-foreground: #eef0ea;
+  --sidebar-primary: #8fc2a8;
+  --sidebar-primary-foreground: #10201a;
+  --sidebar-accent: #26332d;
+  --sidebar-accent-foreground: #eef0ea;
+  --sidebar-border: #34413b;
+  --sidebar-ring: #8fc2a8;
+  --allergy: #f2b979;
+  --allergy-tint: #3d2b18;
+  --success: #8fd19a;
+  --grout: #4a5650;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* The tile border (TileBorder): one tile repeated along a row with its grout line showing, so each tile's corner
+   quarters meet their neighbours' as circles at the joints. The tile is a glazed object, so it keeps its own
+   colours in the dark theme. */
+@layer components {
+  .tile-border {
+    background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23f9f6ee%22%2F%3E%3Cg%20fill%3D%22%238fb0a2%22%3E%3Cpath%20d%3D%22M0%200%20h9%20a9%209%200%200%201%20-9%209z%22%2F%3E%3Cpath%20d%3D%22M40%200%20v9%20a9%209%200%200%201%20-9%20-9z%22%2F%3E%3Cpath%20d%3D%22M0%2040%20v-9%20a9%209%200%200%201%209%209z%22%2F%3E%3Cpath%20d%3D%22M40%2040%20h-9%20a9%209%200%200%201%209%20-9z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2324483a%22%3E%3Cpath%20d%3D%22M20%207%20C%2023%2013%2C%2023%2016%2C%2020%2019%20C%2017%2016%2C%2017%2013%2C%2020%207z%22%2F%3E%3Cpath%20d%3D%22M20%2033%20C%2017%2027%2C%2017%2024%2C%2020%2021%20C%2023%2024%2C%2023%2027%2C%2020%2033z%22%2F%3E%3Cpath%20d%3D%22M7%2020%20C%2013%2017%2C%2016%2017%2C%2019%2020%20C%2016%2023%2C%2013%2023%2C%207%2020z%22%2F%3E%3Cpath%20d%3D%22M33%2020%20C%2027%2023%2C%2024%2023%2C%2021%2020%20C%2024%2017%2C%2027%2017%2C%2033%2020z%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222.2%22%20fill%3D%22%23c98a2b%22%2F%3E%3Cpath%20d%3D%22M39.5%200V40M0%2039.5H40%22%20stroke%3D%22%23b9b4a6%22%2F%3E%3C%2Fsvg%3E');
+    background-size: 2.5rem 2.5rem;
+    background-repeat: repeat-x;
+    border-block: 1px solid var(--grout);
+  }
+}

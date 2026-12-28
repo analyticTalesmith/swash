@@ -1,0 +1,20 @@
+{
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "Buttons, inputs and badges: softened like a worn wooden edge (Scandinavian modern), not pill-round."
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Panels and the dialog. A control inside a panel with space-3 of padding keeps radius.control (panel less padding, never less than square)."
+    }
+  }
+}

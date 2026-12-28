@@ -1,0 +1,19 @@
+sources:
+  - id: reactflow-accessibility
+    url: https://reactflow.dev/learn/advanced-use/accessibility
+    title: Accessibility - React Flow
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'keyboard focus on nodes and edges, selection keys and moving nodes with arrow keys'
+  - id: reactflow-learn
+    url: https://reactflow.dev/learn
+    title: Quick Start - React Flow
+    licence: facts-only
+    read: 2026-12-11
+    informed: the node-and-edge canvas model with minimap and fit-view controls
+  - id: wikipedia-layered-graph-drawing
+    url: https://en.wikipedia.org/wiki/Layered_graph_drawing
+    title: Layered graph drawing
+    licence: quote
+    read: 2026-12-11
+    informed: crossing minimisation as the key goal of automatic layered layout

@@ -1,0 +1,25 @@
+sources:
+  - id: mdn-css-at-property
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property
+    title: '@property CSS at-rule'
+    licence: quote
+    read: 2026-12-11
+    informed: 'registering custom properties with syntax, inherits and an initial value'
+  - id: webdev-at-property
+    url: https://web.dev/articles/at-property
+    title: '@property: giving superpowers to CSS variables'
+    licence: quote
+    read: 2026-12-11
+    informed: 'registered custom properties as animatable, typed values with defaults'
+  - id: mdn-css-radial-gradient
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient
+    title: 'radial-gradient() CSS function'
+    licence: quote
+    read: 2026-12-11
+    informed: 'gradient position and colour-stop spacing that set the falloff'
+  - id: wikipedia-key-light
+    url: https://en.wikipedia.org/wiki/Key_light
+    title: 'Key light'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the off-axis directional key light as a real lighting convention'

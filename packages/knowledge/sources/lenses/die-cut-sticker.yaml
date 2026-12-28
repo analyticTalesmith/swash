@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-sticker
+    url: https://en.wikipedia.org/wiki/Sticker
+    title: Sticker
+    licence: quote
+    read: 2026-12-11
+    informed: 'what stickers are, their materials and finishes'
+  - id: wikipedia-die-cutting-web
+    url: https://en.wikipedia.org/wiki/Die_cutting_(web)
+    title: Die cutting (web)
+    licence: quote
+    read: 2026-12-11
+    informed: "die cutting along a shape's outline"
+  - id: shopify-kiss-cut-vs-die-cut
+    url: https://www.shopify.com/blog/kiss-cut-vs-die-cut
+    title: 'Kiss Cut vs. Die Cut Stickers: How To Choose the Right Option'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "die-cut stickers cut to the design's outline with a border, versus kiss-cut sheets"
+  - id: wikipedia-postage-stamp-separation
+    url: https://en.wikipedia.org/wiki/Postage_stamp_separation
+    title: Postage stamp separation
+    licence: quote
+    read: 2026-12-11
+    informed: the perforated edge of postage stamps (the stamp variant)

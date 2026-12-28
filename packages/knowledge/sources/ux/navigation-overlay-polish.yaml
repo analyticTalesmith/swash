@@ -1,0 +1,25 @@
+sources:
+  - id: apg-dialog-modal
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+    title: Dialog (Modal) Pattern
+    licence: quote
+    read: 2026-12-11
+    informed: 'initial focus, focus trap and returning focus for modal dialogs'
+  - id: apg-menu-button
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
+    title: Menu Button Pattern
+    licence: quote
+    read: 2026-12-11
+    informed: menu keyboard navigation and Escape returning focus to the trigger
+  - id: nng-tooltip-guidelines
+    url: https://www.nngroup.com/articles/tooltip-guidelines/
+    title: Tooltip Guidelines
+    licence: facts-only
+    read: 2026-12-11
+    informed: tooltips versus interactive popovers and hover delay
+  - id: nng-contextual-menus
+    url: https://www.nngroup.com/articles/contextual-menus/
+    title: 'Contextual Menus: Delivering Relevant Tools for Tasks'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'context menu triggers, placement and dismissal'

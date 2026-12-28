@@ -1,0 +1,25 @@
+sources:
+  - id: nng-microinteractions
+    url: https://www.nngroup.com/articles/microinteractions/
+    title: Microinteractions in User Experience
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'trigger, rules, feedback and loops and modes as the parts of a microinteraction'
+  - id: nng-form-design-placeholders
+    url: https://www.nngroup.com/articles/form-design-placeholders/
+    title: Placeholders in Form Fields Are Harmful
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'problems with in-field labels, behind the floating-label trade-offs'
+  - id: govuk-character-count
+    url: https://design-system.service.gov.uk/components/character-count/
+    title: Character count
+    licence: quote
+    read: 2026-12-11
+    informed: 'showing remaining characters only near the limit, with live announcements'
+  - id: nng-sticky-headers
+    url: https://www.nngroup.com/articles/sticky-headers/
+    title: 'Sticky Headers: 5 Ways to Make Them Better'
+    licence: facts-only
+    read: 2026-12-11
+    informed: sticky headers and showing a subtle change once they stick

@@ -1,0 +1,4 @@
+{
+  "media": ["web"],
+  "pages": [{ "id": "home", "title": "Home", "file": "index.html" }]
+}

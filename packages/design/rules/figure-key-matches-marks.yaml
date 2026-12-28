@@ -1,0 +1,9 @@
+id: figure-key-matches-marks
+tier: guard
+statement: Every entry in a figure's key has marks it matches, every series of marks has an entry, and no two entries look alike.
+guidance: Paint each key swatch exactly as its marks, and keep one entry per series; label directly instead when there are few series.
+why: A key that names a mark the figure does not draw, or leaves a series out, sends the reader to the wrong conclusion.
+params: {}
+detectors:
+  - { id: rendered-figure-key, kind: rendered, formats: [] }
+exceptions: with-reason

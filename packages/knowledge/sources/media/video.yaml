@@ -1,0 +1,19 @@
+sources:
+  - id: tversky-animation-can-it-facilitate
+    url: https://hci.stanford.edu/courses/cs448b/papers/Tversky_AnimationFacilitate_IJHCS02.pdf
+    title: 'Tversky, Morrison and Betrancourt, Animation: can it facilitate? (2002)'
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'motion should match what changes and be slow and clear enough to perceive; a sequence of still states is often as good as animation'
+  - id: google-ads-abcds
+    url: https://support.google.com/google-ads/answer/14783551?hl=en
+    title: About the ABCDs of effective video ads (Google Ads Help)
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'get to the point early, carry it with on-screen words, and ask for one clear action'
+  - id: wcag-three-flashes
+    url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+    title: 'Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold'
+    licence: quote
+    read: 2026-12-25
+    informed: the three flashes a second floor

@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-map-folding
+    url: https://en.wikipedia.org/wiki/Map_folding
+    title: Map folding
+    licence: quote
+    read: 2026-12-11
+    informed: how maps and leaflets are folded and where folds cross
+  - id: wikipedia-brochure
+    url: https://en.wikipedia.org/wiki/Brochure
+    title: Brochure
+    licence: quote
+    read: 2026-12-11
+    informed: folded brochure and leaflet formats and their panels
+  - id: nps-conserve-o-gram-13-2
+    url: https://home.nps.gov/articles/000/conserve-o-gram-13-2-flatten-folded-rolled-paper.htm
+    title: 'Conserve O Gram 13/2: How to Flatten Folded or Rolled Paper Collections'
+    licence: facts-only
+    read: 2026-12-11
+    informed: fold lines as weak points that wear and break in paper
+  - id: alaska-lam-condition-reporting-paper
+    url: https://lam.alaska.gov/condition-reporting/paper
+    title: Paper - Condition Reporting
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'fold marks, creases and losses as recorded damage on paper'

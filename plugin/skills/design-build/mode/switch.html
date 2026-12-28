@@ -1,0 +1,34 @@
+<!-- The mode switch, only when the person or the brief asks for one. Place it where the page's controls go and
+     style the buttons from the system's tokens and component entries. Pair it with init.js in the head. -->
+<div data-theme-switch role="group" aria-label="Colour mode">
+  <button type="button" data-theme-choice="system">System</button>
+  <button type="button" data-theme-choice="light">Light</button>
+  <button type="button" data-theme-choice="dark">Dark</button>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('[data-theme-switch] [data-theme-choice]');
+    function show() {
+      var current = root.dataset.theme || 'system';
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.themeChoice === current));
+      });
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var choice = button.dataset.themeChoice;
+        try {
+          if (choice === 'system') localStorage.removeItem('theme');
+          else localStorage.setItem('theme', choice);
+        } catch (error) {
+          // The choice still applies for this visit.
+        }
+        if (choice === 'system') delete root.dataset.theme;
+        else root.dataset.theme = choice;
+        show();
+      });
+    });
+    show();
+  })();
+</script>

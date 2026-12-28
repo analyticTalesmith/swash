@@ -1,0 +1,25 @@
+sources:
+  - id: mdn-css-background-clip
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip
+    title: background-clip
+    licence: quote
+    read: 2026-12-11
+    informed: 'painting text with a gradient via background-clip: text'
+  - id: csstricks-gradient-text
+    url: https://css-tricks.com/snippets/css/gradient-text/
+    title: Gradient Text
+    licence: facts-only
+    read: 2026-12-11
+    informed: the gradient-filled text technique
+  - id: mdn-prefers-reduced-motion
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+    title: 'prefers-reduced-motion CSS media feature'
+    licence: quote
+    read: 2026-12-11
+    informed: stopping the sweep for reduced motion
+  - id: mdn-css-keyframes
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes
+    title: '@keyframes'
+    licence: quote
+    read: 2026-12-11
+    informed: the keyframe animation that moves the band

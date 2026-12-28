@@ -1,0 +1,54 @@
+{
+  "space": {
+    "$type": "dimension",
+    "tight": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "Between a label, its field and its help text."
+    },
+    "row": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Between settings in a group."
+    },
+    "group": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$description": "Between groups, and above the danger zone."
+    },
+    "control-block": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "Vertical padding inside fields and buttons."
+    },
+    "control-inline": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Horizontal padding inside fields and buttons."
+    },
+    "save-actions": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Between Save and Cancel."
+    },
+    "page": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Between the screen edge and the content, on every width; not between settings or groups."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+sources:
+  - id: tldraw-snapping
+    url: https://tldraw.dev/sdk-features/snapping
+    title: Snapping
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'bounds, handle and gap snapping and a screen-space snap threshold'
+  - id: github-perfect-freehand
+    url: https://github.com/steveruizok/perfect-freehand
+    title: 'perfect-freehand: Draw perfect pressure-sensitive freehand lines'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'pressure-simulated, smoothed freehand strokes'
+  - id: figma-how-figmas-multiplayer-technology-works
+    url: https://www.figma.com/blog/how-figmas-multiplayer-technology-works/
+    title: How Figma’s multiplayer technology works
+    licence: facts-only
+    read: 2026-12-11
+    informed: undo scoped to the local user in a multiplayer editor

@@ -1,0 +1,19 @@
+sources:
+  - id: govuk-check-answers
+    url: https://design-system.service.gov.uk/patterns/check-answers/
+    title: 'Check answers'
+    licence: quote
+    read: 2026-12-11
+    informed: 'one review step before the person commits'
+  - id: govuk-confirmation-pages
+    url: https://design-system.service.gov.uk/patterns/confirmation-pages/
+    title: 'Confirmation pages'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the receipt page with a reference and what happens next'
+  - id: wikipedia-mobile-payment
+    url: https://en.wikipedia.org/wiki/Mobile_payment
+    title: 'Mobile payment'
+    licence: quote
+    read: 2026-12-11
+    informed: 'peer-to-peer mobile transfers and confirming with biometrics or a PIN'

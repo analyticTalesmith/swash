@@ -1,0 +1,27 @@
+id: direction-painted-tile
+goal: The host answers "can I seat them, and who is coming?" at a glance and acts in a tap.
+order: ordered
+children:
+  - id: frame
+    goal: Keep the restaurant's name, tonight's date and the add action in one place on every screen.
+    weight: frame
+  - id: night
+    goal: Hold the whole night in time order, each half hour headed by how full it is, so seating and capacity read together.
+    weight: lead
+    order: ordered
+    form: a list grouped by half hour, each group headed by its covers against 40 seats
+    why: the host's two questions share one axis, time; putting capacity on each group's head answers both in one scan
+    rejected: [a separate chart above a table, a time grid]
+    children:
+      - id: slot-1900
+        goal: Say how full 19:00 is and who arrives in it.
+      - id: slot-1930
+        goal: Say how full 19:30 is and who arrives in it.
+  - id: detail
+    goal: Show the selected booking whole, its note and phone, with its actions, while the list keeps its place.
+    weight: support
+    form: a side panel beside the list, its own view on a phone
+  - id: add-panel
+    goal: Take a walk-in or a phoned booking without leaving the list.
+    aside: true
+    form: a panel over the list

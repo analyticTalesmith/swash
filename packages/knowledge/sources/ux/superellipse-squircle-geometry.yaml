@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-superellipse
+    url: https://en.wikipedia.org/wiki/Superellipse
+    title: 'Superellipse'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the superellipse curve and how its exponent differs from a circle'
+  - id: wikipedia-squircle
+    url: https://en.wikipedia.org/wiki/Squircle
+    title: 'Squircle'
+    licence: quote
+    read: 2026-12-11
+    informed: 'squircle shapes and continuous-curvature corners such as app icons'
+  - id: mdn-css-corner-shape
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape
+    title: 'corner-shape CSS property'
+    licence: quote
+    read: 2026-12-11
+    informed: 'corner-shape: squircle paired with border-radius'

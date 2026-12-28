@@ -1,0 +1,25 @@
+sources:
+  - id: butterick-summary-of-key-rules
+    url: https://practicaltypography.com/summary-of-key-rules.html
+    title: 'Summary of key rules'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'body point size, line spacing, line length, curly quotes, bold or italic, all caps and paragraph spacing'
+  - id: butterick-point-size
+    url: https://practicaltypography.com/point-size.html
+    title: 'Point size'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'different body sizes for print and for screens'
+  - id: tufte-css
+    url: https://edwardtufte.github.io/tufte-css/
+    title: 'Tufte CSS'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'margin notes beside the text, numbered figures with captions and code in long-form pages'
+  - id: wikipedia-line-length
+    url: https://en.wikipedia.org/wiki/Line_length
+    title: 'Line length'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the range of characters per line and why wide measures read poorly'

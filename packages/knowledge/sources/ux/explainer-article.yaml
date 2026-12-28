@@ -1,0 +1,25 @@
+sources:
+  - id: distill-communicating-with-interactive-articles
+    url: https://distill.pub/2020/communicating-with-interactive-articles/
+    title: Communicating with Interactive Articles
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'interactive articles: figures introduced by text, controls with the figure, and progressive examples'
+  - id: worrydream-explorable-explanations
+    url: https://worrydream.com/ExplorableExplanations/
+    title: Explorable Explanations
+    licence: facts-only
+    read: 2026-12-11
+    informed: readers learning by changing a working example in the text
+  - id: redblobgames-making-of-line-drawing
+    url: https://www.redblobgames.com/making-of/line-drawing/
+    title: 'Making of: Line drawing tutorial'
+    licence: facts-only
+    read: 2026-12-11
+    informed: building an explainer as a sequence of figures that change one thing at a time
+  - id: wikipedia-explorable-explanation
+    url: https://en.wikipedia.org/wiki/Explorable_explanation
+    title: Explorable explanation
+    licence: quote
+    read: 2026-12-11
+    informed: the explorable explanation genre and its examples

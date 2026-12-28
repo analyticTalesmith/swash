@@ -1,0 +1,14 @@
+{
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": ["Alfa Slab One", "Cambria", "Georgia", "serif"],
+      "$description": "Short headings, seed names and the wordmark. Never body text, forms or numbers people act on."
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": ["Public Sans Variable", "Arial", "sans-serif"],
+      "$description": "Everything people read or act on."
+    }
+  }
+}

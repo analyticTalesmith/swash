@@ -1,0 +1,17 @@
+id: pill-badge-justified
+family: named-defaults
+tier: style
+budgetPer: page
+statement: A pill or badge that states nothing about an item, such as one beside a logo, on a hero or on a section, is a common default of generated design; it needs a reason.
+guidance: 'Use a pill or badge where it says something that can change or that a person filters by: a status, a count, a tag or filter chip, a selected option. Anywhere else, record a reason from the brand, the aesthetic, the sector or the brief before building, or leave it out.'
+why: Plain builds of social images, decks and pages put a small rounded label such as "Now launching" or "New" on the page as decoration, so without a reason it reads as no choice at all.
+params:
+  maximum: 0
+  maximumWords: 3
+  maximumHeight: 64
+  pillRadiusShare: 0.5
+  maximumBadgeFontSize: 16
+  maximumBadgeHeightPerFontSize: 2
+detectors:
+  - { id: rendered-pill-badge, kind: rendered, formats: [] }
+exceptions: with-reason

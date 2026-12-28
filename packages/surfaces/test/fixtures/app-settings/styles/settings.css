@@ -1,0 +1,288 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--font-regular);
+  line-height: var(--font-body-line-height);
+  color: var(--color-foreground);
+  background: var(--color-background);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: var(--line-focus-width) solid var(--color-focus);
+  outline-offset: var(--line-focus-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Page */
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-group) var(--space-page);
+}
+.page-head {
+  display: grid;
+  gap: var(--space-tight);
+}
+.page-head h1 {
+  font-size: var(--text-title);
+  line-height: var(--font-heading-line-height);
+}
+.page-head p {
+  max-width: 62ch;
+}
+
+/* Settings group */
+.changes {
+  display: grid;
+  gap: var(--space-group);
+  margin-top: var(--space-group);
+}
+.settings-group {
+  display: grid;
+  gap: var(--space-tight);
+  align-content: start;
+}
+.settings-group h2,
+.danger-zone h2 {
+  font-size: var(--text-heading);
+  line-height: var(--font-heading-line-height);
+  font-weight: var(--font-strong);
+}
+.panel {
+  display: grid;
+  gap: var(--space-row);
+  padding: var(--space-row);
+  background: var(--color-surface);
+  border: var(--line-border) solid var(--color-divider);
+  border-radius: var(--radius-panel);
+}
+.help {
+  font-size: var(--text-help);
+  color: var(--color-muted);
+}
+
+/* Text field */
+.text-field {
+  display: grid;
+  gap: var(--space-tight);
+}
+.label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
+  font-weight: var(--font-strong);
+}
+.changed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-tight);
+  font-size: var(--text-help);
+  font-weight: var(--font-regular);
+  color: var(--color-action);
+}
+.changed::before {
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.text-field input,
+.confirm input {
+  width: 100%;
+  padding: var(--space-control-block) var(--space-control-inline);
+  background: var(--color-background);
+  border: var(--line-border) solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+.text-field input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+.reason {
+  font-size: var(--text-help);
+  font-weight: var(--font-strong);
+  color: var(--color-danger);
+}
+
+/* Buttons */
+.button {
+  padding: var(--space-control-block) var(--space-control-inline);
+  border: var(--line-border) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  font-weight: var(--font-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button.primary {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-on-action);
+}
+.button.danger {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+.button.danger-primary {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-danger);
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+/* Save bar */
+.save-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight) var(--space-row);
+  padding: var(--space-control-block) var(--space-control-inline);
+  background: var(--color-background);
+  border: var(--line-border) solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+.save-actions {
+  display: flex;
+  gap: var(--space-save-actions);
+}
+
+/* Switch */
+.switch-setting + .switch-setting {
+  padding-top: var(--space-row);
+  border-top: var(--line-border) solid var(--color-divider);
+}
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-row);
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: 3.25rem;
+  height: 2rem;
+  padding: 0;
+  border: var(--line-focus-width) solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-background);
+  cursor: pointer;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+.switch[aria-checked='true'] {
+  background: var(--color-action);
+  border-color: var(--color-action);
+}
+.switch[aria-checked='true']::after {
+  left: 1.4375rem;
+  background: var(--color-background);
+}
+.switch-failed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tight);
+  margin-top: var(--space-tight);
+  font-size: var(--text-help);
+  color: var(--color-danger);
+  font-weight: var(--font-strong);
+}
+
+/* Danger zone */
+.danger-zone {
+  display: grid;
+  gap: var(--space-tight);
+  margin-top: var(--space-group);
+}
+.danger-zone h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
+  color: var(--color-danger);
+}
+.danger-zone h2 svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+.danger-zone .panel {
+  border-color: var(--color-danger);
+}
+.danger-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight) var(--space-row);
+}
+.danger-row + .danger-row {
+  padding-top: var(--space-row);
+  border-top: var(--line-border) solid var(--color-divider);
+}
+.danger-row > p {
+  font-weight: var(--font-strong);
+}
+.confirm {
+  flex-basis: 100%;
+  display: grid;
+  gap: var(--space-tight);
+}
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-save-actions);
+}
+
+@media (min-width: 48rem) {
+  .changes {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Scan staged files for secrets and private data before they ever reach a commit.
+# Files go to secretlint in batches of 50: one long argument list breaks on Windows (cmd.exe line limit).
+git diff --cached --name-only --diff-filter=ACM -z | xargs -0 -r -n 50 npx --no-install secretlint || {
+  echo "pre-commit: secretlint failed (a possible secret, or the scan could not run). Fix it before committing." >&2
+  exit 1
+}
+node tools/private-scan.mjs --staged || {
+  echo "pre-commit: the private-data scan refused this commit." >&2
+  exit 1
+}

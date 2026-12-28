@@ -1,0 +1,9 @@
+id: token-variable-known
+tier: guard
+statement: Token variables in code exist in the design.
+guidance: Keep code and the design in agreement.
+why: Shared names make the system reliable as it changes.
+params: {}
+detectors:
+  - { id: token-variable, kind: static, formats: [css, html, jsx] }
+exceptions: with-reason

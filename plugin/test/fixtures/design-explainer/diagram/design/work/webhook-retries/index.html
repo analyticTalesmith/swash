@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>How a webhook is delivered and retried</title>
+    <!-- medium explainer-image; aesthetic cyanotype-blueprint; sector work-tools. Colour reason: one Prussian blue and white, as the aesthetic is; categories are drawn by line style (solid, dashed) and the key says which; light blue only for secondary words, 6.6:1 on the blue. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+      }
+      svg {
+        display: none;
+      }
+      @media (min-aspect-ratio: 3/2) {
+        svg[data-canvas='landscape'] {
+          display: block;
+        }
+      }
+      @media (max-aspect-ratio: 3/4) {
+        svg[data-canvas='tall'] {
+          display: block;
+        }
+      }
+      @media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 3/2) {
+        svg[data-canvas='square'] {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      data-figure="webhook-landscape"
+      data-canvas="landscape"
+      width="1600"
+      height="900"
+      viewBox="0 0 1600 900"
+      style="background: #123a6b; color: #fff"
+    >
+      <title>A failed webhook is retried five times, then set aside</title>
+      <desc>
+        A failed webhook goes from your app to a queue, to a delivery worker and out to the customer
+        server. If the server does not reply 2xx, a retry timer puts it back in the queue; after the
+        fifth retry it goes to the dead-letter list.
+      </desc>
+      <style>
+        text {
+          fill: currentColor;
+          font-family: 'Bahnschrift', 'DIN Alternate', 'Arial Narrow', Arial, sans-serif;
+          letter-spacing: 0.06em;
+        }
+        .h {
+          font-size: 48px;
+          text-transform: uppercase;
+          font-weight: 600;
+        }
+        .t {
+          font-size: 26px;
+          font-weight: 600;
+        }
+        .d {
+          font-size: 24px;
+          fill: #a9c8ee;
+        }
+      </style>
+      <defs>
+        <pattern id="grid-landscape" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0 H0 V40" fill="none" stroke="#2c5a96" stroke-width="1" />
+        </pattern>
+        <radialGradient id="dev-landscape" cx="50%" cy="50%" r="70%">
+          <stop offset="0" stop-color="#1d4f8d" stop-opacity=".7" />
+          <stop offset="1" stop-color="#0a2a52" stop-opacity=".8" />
+        </radialGradient>
+        <marker
+          id="arrow-landscape"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto"
+        >
+          <path d="M0 0 L10 5 L0 10 z" fill="#fff" />
+        </marker>
+      </defs>
+      <rect width="1600" height="900" fill="url(#dev-landscape)" />
+      <rect width="1600" height="900" fill="url(#grid-landscape)" opacity=".55" />
+      <rect x="30" y="30" width="1540" height="840" fill="none" stroke="#fff" stroke-width="3" />
+      <path d="M50 60 H70 M60 50 V70" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M1530 60 H1550 M1540 50 V70" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M50 840 H70 M60 830 V850" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M1530 840 H1550 M1540 830 V850" stroke="#a9c8ee" stroke-width="2" />
+      <text class="h" x="80" y="100">A failed webhook is retried five times,</text>
+      <text class="h" x="80" y="154">then set aside</text>
+      <text class="d" x="80" y="206">
+        Read from your app, left to right. A solid line is the first try; a dashed line is a retry.
+      </text>
+      <rect
+        data-node="app"
+        x="80"
+        y="280"
+        width="310"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="app" x="98" y="332">YOUR APP</text>
+      <text class="d" data-label-for="app" x="98" y="372">sends an event</text>
+      <rect
+        data-node="queue"
+        x="457"
+        y="280"
+        width="310"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="queue" x="475" y="332">QUEUE</text>
+      <text class="d" data-label-for="queue" x="475" y="372">holds events in order</text>
+      <rect
+        data-node="worker"
+        x="833"
+        y="280"
+        width="310"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="worker" x="851" y="332">DELIVERY WORKER</text>
+      <text class="d" data-label-for="worker" x="851" y="372">posts to the endpoint</text>
+      <rect
+        data-node="endpoint"
+        x="1210"
+        y="280"
+        width="310"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="5"
+      />
+      <text class="t" data-label-for="endpoint" x="1228" y="332">CUSTOMER SERVER</text>
+      <text class="d" data-label-for="endpoint" x="1228" y="372">replies with 2xx</text>
+      <rect
+        data-node="timer"
+        x="833"
+        y="540"
+        width="310"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="timer" x="851" y="592">RETRY TIMER</text>
+      <text class="d" data-label-for="timer" x="851" y="632">waits, then longer</text>
+      <rect
+        data-node="dead"
+        x="1210"
+        y="540"
+        width="310"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="dead" x="1228" y="592">DEAD-LETTER LIST</text>
+      <text class="d" data-label-for="dead" x="1228" y="632">after the fifth retry</text>
+      <path
+        data-connector=""
+        data-from="app"
+        data-to="queue"
+        data-series="first"
+        d="M390 340 H457"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-landscape)"
+      />
+      <path
+        data-connector=""
+        data-from="queue"
+        data-to="worker"
+        data-series="first"
+        d="M767 340 H833"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-landscape)"
+      />
+      <path
+        data-connector=""
+        data-from="worker"
+        data-to="endpoint"
+        data-series="first"
+        d="M1143 340 H1210"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-landscape)"
+      />
+      <path
+        data-connector=""
+        data-from="worker"
+        data-to="timer"
+        data-series="retry"
+        d="M988 400 V540"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-landscape)"
+      />
+      <path
+        data-connector=""
+        data-from="timer"
+        data-to="queue"
+        data-series="retry"
+        d="M833 600 H612 V400"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-landscape)"
+      />
+      <path
+        data-connector=""
+        data-from="timer"
+        data-to="dead"
+        data-series="retry"
+        d="M1143 600 H1210"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-landscape)"
+      />
+      <path data-key="first" d="M80 730 H160" fill="none" stroke="#fff" stroke-width="4" />
+      <text class="d" x="184" y="738">first try</text>
+      <path
+        data-key="retry"
+        d="M80 780 H160"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+      />
+      <text class="d" x="184" y="788">retry, after a reply that is not 2xx</text>
+      <rect
+        data-node="block"
+        x="1160"
+        y="730"
+        width="360"
+        height="100"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2"
+      />
+      <path d="M1160 780 H1520" stroke="#fff" stroke-width="2" />
+      <text class="t" data-label-for="block" x="1176" y="766">WEBHOOK DELIVERY</text>
+      <text class="d" data-label-for="block" x="1176" y="816">NOT TO SCALE</text>
+    </svg>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      data-figure="webhook-square"
+      data-canvas="square"
+      width="1200"
+      height="1200"
+      viewBox="0 0 1200 1200"
+      style="background: #123a6b; color: #fff"
+    >
+      <title>A failed webhook is retried five times, then set aside</title>
+      <desc>
+        A failed webhook goes from your app to a queue, to a delivery worker and out to the customer
+        server. If the server does not reply 2xx, a retry timer puts it back in the queue; after the
+        fifth retry it goes to the dead-letter list.
+      </desc>
+      <style>
+        text {
+          fill: currentColor;
+          font-family: 'Bahnschrift', 'DIN Alternate', 'Arial Narrow', Arial, sans-serif;
+          letter-spacing: 0.06em;
+        }
+        .h {
+          font-size: 48px;
+          text-transform: uppercase;
+          font-weight: 600;
+        }
+        .t {
+          font-size: 26px;
+          font-weight: 600;
+        }
+        .d {
+          font-size: 24px;
+          fill: #a9c8ee;
+        }
+      </style>
+      <defs>
+        <pattern id="grid-square" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0 H0 V40" fill="none" stroke="#2c5a96" stroke-width="1" />
+        </pattern>
+        <radialGradient id="dev-square" cx="50%" cy="50%" r="70%">
+          <stop offset="0" stop-color="#1d4f8d" stop-opacity=".7" />
+          <stop offset="1" stop-color="#0a2a52" stop-opacity=".8" />
+        </radialGradient>
+        <marker
+          id="arrow-square"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto"
+        >
+          <path d="M0 0 L10 5 L0 10 z" fill="#fff" />
+        </marker>
+      </defs>
+      <rect width="1200" height="1200" fill="url(#dev-square)" />
+      <rect width="1200" height="1200" fill="url(#grid-square)" opacity=".55" />
+      <rect x="30" y="30" width="1140" height="1140" fill="none" stroke="#fff" stroke-width="3" />
+      <path d="M50 60 H70 M60 50 V70" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M1130 60 H1150 M1140 50 V70" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M50 1140 H70 M60 1130 V1150" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M1130 1140 H1150 M1140 1130 V1150" stroke="#a9c8ee" stroke-width="2" />
+      <text class="h" x="100" y="110">A failed webhook is retried</text>
+      <text class="h" x="100" y="164">five times, then set aside</text>
+      <text class="d" x="100" y="216">Read from your app. A solid line is the first try;</text>
+      <text class="d" x="100" y="250">a dashed line is a retry.</text>
+      <rect
+        data-node="app"
+        x="100"
+        y="360"
+        width="300"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="app" x="118" y="412">YOUR APP</text>
+      <text class="d" data-label-for="app" x="118" y="452">sends an event</text>
+      <rect
+        data-node="queue"
+        x="450"
+        y="360"
+        width="300"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="queue" x="468" y="412">QUEUE</text>
+      <text class="d" data-label-for="queue" x="468" y="452">holds events in order</text>
+      <rect
+        data-node="worker"
+        x="800"
+        y="360"
+        width="300"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="worker" x="818" y="412">DELIVERY WORKER</text>
+      <text class="d" data-label-for="worker" x="818" y="452">posts to the endpoint</text>
+      <rect
+        data-node="endpoint"
+        x="800"
+        y="620"
+        width="300"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="5"
+      />
+      <text class="t" data-label-for="endpoint" x="818" y="672">CUSTOMER SERVER</text>
+      <text class="d" data-label-for="endpoint" x="818" y="712">replies with 2xx</text>
+      <rect
+        data-node="timer"
+        x="450"
+        y="620"
+        width="300"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="timer" x="468" y="672">RETRY TIMER</text>
+      <text class="d" data-label-for="timer" x="468" y="712">waits, then longer</text>
+      <rect
+        data-node="dead"
+        x="100"
+        y="620"
+        width="300"
+        height="120"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="dead" x="118" y="672">DEAD-LETTER LIST</text>
+      <text class="d" data-label-for="dead" x="118" y="712">after the fifth retry</text>
+      <path
+        data-connector=""
+        data-from="app"
+        data-to="queue"
+        data-series="first"
+        d="M400 420 H450"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-square)"
+      />
+      <path
+        data-connector=""
+        data-from="queue"
+        data-to="worker"
+        data-series="first"
+        d="M750 420 H800"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-square)"
+      />
+      <path
+        data-connector=""
+        data-from="worker"
+        data-to="endpoint"
+        data-series="first"
+        d="M1020 480 V620"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-square)"
+      />
+      <path
+        data-connector=""
+        data-from="worker"
+        data-to="timer"
+        data-series="retry"
+        d="M840 480 V550 H700 V620"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-square)"
+      />
+      <path
+        data-connector=""
+        data-from="timer"
+        data-to="queue"
+        data-series="retry"
+        d="M500 620 V480"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-square)"
+      />
+      <path
+        data-connector=""
+        data-from="timer"
+        data-to="dead"
+        data-series="retry"
+        d="M450 680 H400"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-square)"
+      />
+      <path data-key="first" d="M100 900 H180" fill="none" stroke="#fff" stroke-width="4" />
+      <text class="d" x="204" y="908">first try</text>
+      <path
+        data-key="retry"
+        d="M100 950 H180"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+      />
+      <text class="d" x="204" y="958">retry, after a reply that is not 2xx</text>
+      <rect
+        data-node="block"
+        x="740"
+        y="1040"
+        width="360"
+        height="100"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2"
+      />
+      <path d="M740 1090 H1100" stroke="#fff" stroke-width="2" />
+      <text class="t" data-label-for="block" x="756" y="1076">WEBHOOK DELIVERY</text>
+      <text class="d" data-label-for="block" x="756" y="1126">NOT TO SCALE</text>
+    </svg>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      data-figure="webhook-tall"
+      data-canvas="tall"
+      width="720"
+      height="1280"
+      viewBox="0 0 720 1280"
+      style="background: #123a6b; color: #fff"
+    >
+      <title>A failed webhook is retried five times, then set aside</title>
+      <desc>
+        A failed webhook goes from your app to a queue, to a delivery worker and out to the customer
+        server. If the server does not reply 2xx, a retry timer puts it back in the queue; after the
+        fifth retry it goes to the dead-letter list.
+      </desc>
+      <style>
+        text {
+          fill: currentColor;
+          font-family: 'Bahnschrift', 'DIN Alternate', 'Arial Narrow', Arial, sans-serif;
+          letter-spacing: 0.06em;
+        }
+        .h {
+          font-size: 40px;
+          text-transform: uppercase;
+          font-weight: 600;
+        }
+        .t {
+          font-size: 26px;
+          font-weight: 600;
+        }
+        .d {
+          font-size: 24px;
+          fill: #a9c8ee;
+        }
+      </style>
+      <defs>
+        <pattern id="grid-tall" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0 H0 V40" fill="none" stroke="#2c5a96" stroke-width="1" />
+        </pattern>
+        <radialGradient id="dev-tall" cx="50%" cy="50%" r="70%">
+          <stop offset="0" stop-color="#1d4f8d" stop-opacity=".7" />
+          <stop offset="1" stop-color="#0a2a52" stop-opacity=".8" />
+        </radialGradient>
+        <marker
+          id="arrow-tall"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto"
+        >
+          <path d="M0 0 L10 5 L0 10 z" fill="#fff" />
+        </marker>
+      </defs>
+      <rect width="720" height="1280" fill="url(#dev-tall)" />
+      <rect width="720" height="1280" fill="url(#grid-tall)" opacity=".55" />
+      <rect x="30" y="30" width="660" height="1220" fill="none" stroke="#fff" stroke-width="3" />
+      <path d="M50 60 H70 M60 50 V70" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M650 60 H670 M660 50 V70" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M50 1220 H70 M60 1210 V1230" stroke="#a9c8ee" stroke-width="2" />
+      <path d="M650 1220 H670 M660 1210 V1230" stroke="#a9c8ee" stroke-width="2" />
+      <text class="h" x="50" y="112">A failed webhook is</text>
+      <text class="h" x="50" y="160">retried five times,</text>
+      <text class="h" x="50" y="208">then set aside</text>
+      <text class="d" x="50" y="268">Read down the page, from your app.</text>
+      <text class="d" x="50" y="302">A solid line is the first try;</text>
+      <text class="d" x="50" y="336">a dashed line is a retry.</text>
+      <rect
+        data-node="app"
+        x="50"
+        y="390"
+        width="290"
+        height="116"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="app" x="68" y="442">YOUR APP</text>
+      <text class="d" data-label-for="app" x="68" y="482">sends an event</text>
+      <rect
+        data-node="queue"
+        x="50"
+        y="560"
+        width="290"
+        height="116"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="queue" x="68" y="612">QUEUE</text>
+      <text class="d" data-label-for="queue" x="68" y="652">holds events in order</text>
+      <rect
+        data-node="worker"
+        x="50"
+        y="730"
+        width="290"
+        height="116"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="worker" x="68" y="782">DELIVERY WORKER</text>
+      <text class="d" data-label-for="worker" x="68" y="822">posts to the endpoint</text>
+      <rect
+        data-node="endpoint"
+        x="50"
+        y="900"
+        width="290"
+        height="116"
+        fill="none"
+        stroke="#fff"
+        stroke-width="5"
+      />
+      <text class="t" data-label-for="endpoint" x="68" y="952">CUSTOMER SERVER</text>
+      <text class="d" data-label-for="endpoint" x="68" y="992">replies with 2xx</text>
+      <rect
+        data-node="timer"
+        x="380"
+        y="730"
+        width="290"
+        height="116"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="timer" x="398" y="782">RETRY TIMER</text>
+      <text class="d" data-label-for="timer" x="398" y="822">waits, then longer</text>
+      <rect
+        data-node="dead"
+        x="380"
+        y="900"
+        width="290"
+        height="116"
+        fill="none"
+        stroke="#fff"
+        stroke-width="3"
+      />
+      <text class="t" data-label-for="dead" x="398" y="952">DEAD-LETTER LIST</text>
+      <text class="d" data-label-for="dead" x="398" y="992">after the fifth retry</text>
+      <path
+        data-connector=""
+        data-from="app"
+        data-to="queue"
+        data-series="first"
+        d="M195 506 V560"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-tall)"
+      />
+      <path
+        data-connector=""
+        data-from="queue"
+        data-to="worker"
+        data-series="first"
+        d="M195 676 V730"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-tall)"
+      />
+      <path
+        data-connector=""
+        data-from="worker"
+        data-to="endpoint"
+        data-series="first"
+        d="M195 846 V900"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        marker-end="url(#arrow-tall)"
+      />
+      <path
+        data-connector=""
+        data-from="worker"
+        data-to="timer"
+        data-series="retry"
+        d="M340 788 H380"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-tall)"
+      />
+      <path
+        data-connector=""
+        data-from="timer"
+        data-to="queue"
+        data-series="retry"
+        d="M525 730 V618 H340"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-tall)"
+      />
+      <path
+        data-connector=""
+        data-from="timer"
+        data-to="dead"
+        data-series="retry"
+        d="M525 846 V900"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+        marker-end="url(#arrow-tall)"
+      />
+      <path data-key="first" d="M50 1060 H130" fill="none" stroke="#fff" stroke-width="4" />
+      <text class="d" x="154" y="1068">first try</text>
+      <path
+        data-key="retry"
+        d="M50 1110 H130"
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-dasharray="14 10"
+      />
+      <text class="d" x="154" y="1118">retry, after a reply that is not 2xx</text>
+      <rect
+        data-node="block"
+        x="326"
+        y="1150"
+        width="320"
+        height="90"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2"
+      />
+      <path d="M326 1195 H646" stroke="#fff" stroke-width="2" />
+      <text class="t" data-label-for="block" x="342" y="1186">WEBHOOK DELIVERY</text>
+      <text class="d" data-label-for="block" x="342" y="1226">NOT TO SCALE</text>
+    </svg>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+id: thumbnail-text-minimum
+tier: guard
+statement: In an image made to be glanced at in a feed, its headline is no smaller than the minimum size once the image is shrunk to a thumbnail.
+guidance: Set the headline (the element marked data-headline) large enough that it is still the minimum size when the whole canvas is drawn at the thumbnail width; cut words rather than shrink them, because a headline that cannot be read small does not stop anyone scrolling.
+why: A feed shows an image small, in a grid or among many others, and only a headline that survives that size lands its message; a size that reads on the canvas can be unreadable in the thumbnail.
+params:
+  thumbnailWidthPx: 240
+  minimumPx: 12
+detectors:
+  - { id: rendered-thumbnail-text-minimum, kind: rendered, formats: [] }
+exceptions: with-reason

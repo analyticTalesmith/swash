@@ -1,0 +1,31 @@
+sources:
+  - id: hootsuite-social-media-image-sizes-guide
+    url: https://blog.hootsuite.com/social-media-image-sizes-guide/
+    title: Social media image sizes for all networks
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'square, portrait, story and link-preview canvas sizes, and cropping in previews'
+  - id: sproutsocial-social-media-image-sizes-guide
+    url: https://sproutsocial.com/insights/social-media-image-sizes-guide/
+    title: The Ultimate Social Media Image Sizes Guide
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'a version per canvas rather than one stretched image, the safe areas under platform interface in stories (about 14% top and bottom), the 3:4 profile grid crop, and carousels that share one aspect ratio'
+  - id: ogp-open-graph-protocol
+    url: https://ogp.me/
+    title: The Open Graph protocol
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the link-preview image shown when a page is shared'
+  - id: nng-designing-effective-carousels
+    url: https://www.nngroup.com/articles/designing-effective-carousels/
+    title: 'Carousel Usability: Effective UI for Content Overload'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'the first frame carrying a carousel, since few people swipe on'
+  - id: wikipedia-infographic
+    url: https://en.wikipedia.org/wiki/Infographic
+    title: Infographic
+    licence: quote
+    read: 2026-12-11
+    informed: 'an infographic as one clear figure with labelled values'

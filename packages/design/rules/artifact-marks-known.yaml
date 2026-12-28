@@ -1,0 +1,9 @@
+id: artifact-marks-known
+tier: guard
+statement: Artifact marks name known elements and design entries.
+guidance: Give each element a unique id and use known components and tokens.
+why: Known marks let checks and feedback point to the right elements.
+params: {}
+detectors:
+  - { id: artifact-marks, kind: static, formats: [artifact] }
+exceptions: with-reason

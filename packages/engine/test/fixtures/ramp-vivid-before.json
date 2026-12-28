@@ -1,0 +1,2460 @@
+[
+  {
+    "input": { "color": "#3048c9", "style": "Brand-default" },
+    "output": {
+      "anchor": {
+        "stop": 500,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.6354099816408301,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.96, "c": 0.018768310546875, "h": 268.8181181847385 },
+          "hex": "#ecf2ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9167960740235045, "c": 0.03973388671875, "h": 268.8181181847385 },
+          "hex": "#d8e3ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8303882220705133, "c": 0.0838623046875, "h": 268.8181181847385 },
+          "hex": "#b1c6ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7151777527998586, "c": 0.147430419921875, "h": 268.8181181847385 },
+          "hex": "#7d9dff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5999672835292036, "c": 0.216552734375, "h": 268.8181181847385 },
+          "hex": "#4d6fff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.470355505599717, "c": 0.30072021484375, "h": 268.8181181847385 },
+          "hex": "#2b16ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.40973563570505467, "c": 0.2713623046875, "h": 268.8181181847385 },
+          "hex": "#2200d9",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.3551777527998585, "c": 0.2352294921875, "h": 268.8181181847385 },
+          "hex": "#1a00b3",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.31274384387359483, "c": 0.207122802734375, "h": 268.8181181847385 },
+          "hex": "#140097",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.264247947957865, "c": 0.17498779296875, "h": 268.8181181847385 },
+          "hex": "#0e0078",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.24, "c": 0.158935546875, "h": 268.8181181847385 },
+          "hex": "#0b0069",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#3048c9", "style": "Editorial" },
+    "output": {
+      "anchor": {
+        "stop": 500,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.12644788504311175,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.92, "c": 0.03250274658203125, "h": 271.8181181847385 },
+          "hex": "#dde4fb",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8771767148190207, "c": 0.056707763671874994, "h": 270.8181181847385 },
+          "hex": "#c8d5fd",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7808243231618173, "c": 0.110595703125, "h": 269.8181181847385 },
+          "hex": "#9cb4ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.6844719315046136, "c": 0.17357940673828126, "h": 268.8181181847385 },
+          "hex": "#7092ff",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5774137185521653, "c": 0.2538177490234375, "h": 268.8181181847385 },
+          "hex": "#4565ff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.470355505599717, "c": 0.33079223632812504, "h": 268.8181181847385 },
+          "hex": "#2b16ff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.37776662919978776, "c": 0.27520141601562503, "h": 268.8181181847385 },
+          "hex": "#1e00c3",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2851777527998585, "c": 0.19831695556640627, "h": 268.8181181847385 },
+          "hex": "#110085",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.20184776403992216, "c": 0.1348876953125, "h": 267.8181181847385 },
+          "hex": "#050052",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.11851777527998592, "c": 0.07592926025390624, "h": 266.8181181847385 },
+          "hex": "#010122",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.05787200927734375, "h": 265.8181181847385 },
+          "hex": "#000117",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#3048c9", "style": "Photographic" },
+    "output": {
+      "anchor": {
+        "stop": 500,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.12582440956564556,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.008288574218749999, "h": 273.8181181847385 },
+          "hex": "#eceef4",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9180237003733145, "c": 0.023529052734375, "h": 271.8181181847385 },
+          "hex": "#dee3f4",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8434123345777149, "c": 0.06549835205078125, "h": 269.8181181847385 },
+          "hex": "#bbcaf7",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7048483695287442, "c": 0.14574127197265624, "h": 268.8181181847385 },
+          "hex": "#7b9afa",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.555625637937545, "c": 0.244598388671875, "h": 268.8181181847385 },
+          "hex": "#3d5aff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.470355505599717, "c": 0.30072021484375, "h": 268.8181181847385 },
+          "hex": "#2b16ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.39562563793754507, "c": 0.26202392578125, "h": 268.8181181847385 },
+          "hex": "#2000cf",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.26484836952874424, "c": 0.16661529541015624, "h": 268.8181181847385 },
+          "hex": "#0d0774",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.1434123345777149, "c": 0.07666015625, "h": 267.8181181847385 },
+          "hex": "#020429",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.07802370037331452, "c": 0.029222106933593752, "h": 265.8181181847385 },
+          "hex": "#000108",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.00838623046875, "h": 263.8181181847385 },
+          "hex": "#000001",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#3048c9", "style": "Vintage" },
+    "output": {
+      "anchor": {
+        "stop": 500,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.12644788504311175,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.92, "c": 0.013714599609375, "h": 280.8181181847385 },
+          "hex": "#e3e4ee",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8771767148190207, "c": 0.036328124999999996, "h": 277.8181181847385 },
+          "hex": "#d0d5ef",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7808243231618173, "c": 0.094732666015625, "h": 274.8181181847385 },
+          "hex": "#a5b3f5",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.6844719315046136, "c": 0.15751190185546873, "h": 271.8181181847385 },
+          "hex": "#7891fa",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5774137185521653, "c": 0.230743408203125, "h": 268.8181181847385 },
+          "hex": "#4565ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.470355505599717, "c": 0.30072021484375, "h": 268.8181181847385 },
+          "hex": "#2b16ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.37776662919978776, "c": 0.25726318359375, "h": 265.8181181847385 },
+          "hex": "#0f00c7",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2851777527998585, "c": 0.1341156005859375, "h": 262.8181181847385 },
+          "hex": "#02206b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.20184776403992216, "c": 0.0652099609375, "h": 259.8181181847385 },
+          "hex": "#041533",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.11851777527998592, "c": 0.022961425781250003, "h": 256.8181181847385 },
+          "hex": "#02060e",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.00948486328125, "h": 253.81811818473852 },
+          "hex": "#020306",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#3048c9", "style": "High-contrast" },
+    "output": {
+      "anchor": {
+        "stop": 500,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.13504714115684482,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.0235595703125, "h": 268.8181181847385 },
+          "hex": "#e8eeff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8967061672888574, "c": 0.04974365234375, "h": 268.8181181847385 },
+          "hex": "#cfdcff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7901185018665724, "c": 0.10546875, "h": 268.8181181847385 },
+          "hex": "#9fb8ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.6835308364442871, "c": 0.165313720703125, "h": 268.8181181847385 },
+          "hex": "#7091ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5769431710220021, "c": 0.230743408203125, "h": 268.8181181847385 },
+          "hex": "#4565ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.470355505599717, "c": 0.30072021484375, "h": 268.8181181847385 },
+          "hex": "#2b16ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.37694317102200214, "c": 0.2496337890625, "h": 268.8181181847385 },
+          "hex": "#1d00c2",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2835308364442872, "c": 0.187774658203125, "h": 268.8181181847385 },
+          "hex": "#100084",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.19011850186657236, "c": 0.12591552734375, "h": 268.8181181847385 },
+          "hex": "#05004b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.09670616728885739, "c": 0.06402587890625, "h": 268.8181181847385 },
+          "hex": "#010018",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.033111572265625, "h": 268.8181181847385 },
+          "hex": "#000004",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#3048c9", "style": "Brand-pop" },
+    "output": {
+      "anchor": {
+        "stop": 500,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.12582440956564556,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.0200775146484375, "h": 271.8181181847385 },
+          "hex": "#e9eefd",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9180237003733145, "c": 0.037225341796875, "h": 270.8181181847385 },
+          "hex": "#dae3fe",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8434123345777149, "c": 0.077056884765625, "h": 269.8181181847385 },
+          "hex": "#b8caff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7048483695287442, "c": 0.16108245849609376, "h": 268.8181181847385 },
+          "hex": "#7999ff",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.555625637937545, "c": 0.2690582275390625, "h": 268.8181181847385 },
+          "hex": "#3d5aff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.470355505599717, "c": 0.33079223632812504, "h": 268.8181181847385 },
+          "hex": "#2b16ff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.39562563793754507, "c": 0.288226318359375, "h": 268.8181181847385 },
+          "hex": "#2000cf",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.26484836952874424, "c": 0.18415374755859376, "h": 268.8181181847385 },
+          "hex": "#0e0078",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.1434123345777149, "c": 0.0958251953125, "h": 267.8181181847385 },
+          "hex": "#020031",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.07802370037331452, "c": 0.049981689453125, "h": 266.8181181847385 },
+          "hex": "#00000f",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.02892303466796875, "h": 265.8181181847385 },
+          "hex": "#000003",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#6b7385", "style": "Brand-default" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.6671416436354303,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.96, "c": 0.018768310546875, "h": 266.4114538462384 },
+          "hex": "#ecf2ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9114207047693867, "c": 0.042388916015625, "h": 266.4114538462384 },
+          "hex": "#d5e2ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8142621143081598, "c": 0.092437744140625, "h": 266.4114538462384 },
+          "hex": "#a7c1ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.6847173270265241, "c": 0.165130615234375, "h": 266.4114538462384 },
+          "hex": "#6a93ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5551725397448882, "c": 0.2447509765625, "h": 266.4114538462384 },
+          "hex": "#325cff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.49482035128310115, "c": 0.284149169921875, "h": 266.4114538462384 },
+          "hex": "#1f37ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4277623641033377, "c": 0.2896728515625, "h": 266.4114538462384 },
+          "hex": "#1800ea",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.36741017564155054, "c": 0.248809814453125, "h": 266.4114538462384 },
+          "hex": "#1100bf",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.3204695846157162, "c": 0.217010498046875, "h": 266.4114538462384 },
+          "hex": "#0c009f",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.2668231948719054, "c": 0.180694580078125, "h": 266.4114538462384 },
+          "hex": "#07007b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.24, "c": 0.162506103515625, "h": 266.4114538462384 },
+          "hex": "#05006a",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#6b7385", "style": "Editorial" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.19180549556655954,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.92, "c": 0.03245086669921875, "h": 269.4114538462384 },
+          "hex": "#dce4fb",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.874396567468111, "c": 0.05795440673828125, "h": 268.4114538462384 },
+          "hex": "#c5d5fd",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7717888442713609, "c": 0.115478515625, "h": 267.4114538462384 },
+          "hex": "#94b2ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.6691811210746106, "c": 0.1830322265625, "h": 266.4114538462384 },
+          "hex": "#638dff",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5551725397448882, "c": 0.26922607421875, "h": 266.4114538462384 },
+          "hex": "#325cff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.4641380317959106, "c": 0.33515625000000004, "h": 266.4114538462384 },
+          "hex": "#1b14ff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.37310352384693296, "c": 0.27792053222656254, "h": 266.4114538462384 },
+          "hex": "#1200c3",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2820690158979553, "c": 0.20055999755859377, "h": 266.4114538462384 },
+          "hex": "#090085",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.20013795874387535, "c": 0.1368408203125, "h": 265.4114538462384 },
+          "hex": "#020052",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.11820690158979552, "c": 0.07752380371093749, "h": 264.4114538462384 },
+          "hex": "#000123",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.04482421875, "h": 263.4114538462384 },
+          "hex": "#000212",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#6b7385", "style": "Photographic" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.10426014033699395,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.0082672119140625, "h": 271.4114538462384 },
+          "hex": "#eceef4",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9179869626820181, "c": 0.023492431640625, "h": 269.4114538462384 },
+          "hex": "#dde4f4",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8432898756067265, "c": 0.06549835205078125, "h": 267.4114538462384 },
+          "hex": "#b9cbf7",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.704566713895471, "c": 0.14585723876953124, "h": 266.4114538462384 },
+          "hex": "#769bfa",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5551725397448882, "c": 0.2447509765625, "h": 266.4114538462384 },
+          "hex": "#325cff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.47892008091547117, "c": 0.29473876953125, "h": 266.4114538462384 },
+          "hex": "#1c29ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.40266762208605406, "c": 0.272674560546875, "h": 266.4114538462384 },
+          "hex": "#1500d8",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.26922581913457416, "c": 0.1731964111328125, "h": 266.4114538462384 },
+          "hex": "#070778",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.14531557353677138, "c": 0.0794677734375, "h": 265.4114538462384 },
+          "hex": "#01042b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.07859467206103143, "c": 0.022793579101562503, "h": 263.4114538462384 },
+          "hex": "#000106",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.0066558837890625, "h": 261.4114538462384 },
+          "hex": "#000001",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#6b7385", "style": "Vintage" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.19180549556655954,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.92, "c": 0.01358642578125, "h": 278.4114538462384 },
+          "hex": "#e2e4ee",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.874396567468111, "c": 0.03695068359375, "h": 275.4114538462384 },
+          "hex": "#ced4ef",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7717888442713609, "c": 0.09854583740234375, "h": 272.4114538462384 },
+          "hex": "#9fb1f4",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.6691811210746106, "c": 0.165716552734375, "h": 269.4114538462384 },
+          "hex": "#6d8cfa",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5551725397448882, "c": 0.2447509765625, "h": 266.4114538462384 },
+          "hex": "#325cff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.4641380317959106, "c": 0.3046875, "h": 266.4114538462384 },
+          "hex": "#1b14ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.37310352384693296, "c": 0.196746826171875, "h": 263.4114538462384 },
+          "hex": "#002ca6",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2820690158979553, "c": 0.11182098388671874, "h": 260.4114538462384 },
+          "hex": "#02245f",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.20013795874387535, "c": 0.057788085937500004, "h": 257.4114538462384 },
+          "hex": "#041530",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.11820690158979552, "c": 0.0209808349609375, "h": 254.41145384623837 },
+          "hex": "#02060d",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.0088165283203125, "h": 251.41145384623837 },
+          "hex": "#020305",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#6b7385", "style": "High-contrast" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.20434335778628857,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.0235595703125, "h": 266.4114538462384 },
+          "hex": "#e7efff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8935960771064126, "c": 0.051300048828125, "h": 266.4114538462384 },
+          "hex": "#ccdcff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7807882313192379, "c": 0.11053466796875, "h": 266.4114538462384 },
+          "hex": "#97b6ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.667980385532063, "c": 0.175018310546875, "h": 266.4114538462384 },
+          "hex": "#638dff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5551725397448882, "c": 0.2447509765625, "h": 266.4114538462384 },
+          "hex": "#325cff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.4633229870639995, "c": 0.30523681640625, "h": 266.4114538462384 },
+          "hex": "#1b12ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.37147343438311076, "c": 0.251556396484375, "h": 266.4114538462384 },
+          "hex": "#1200c2",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2796238817022219, "c": 0.189361572265625, "h": 266.4114538462384 },
+          "hex": "#080084",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.18777432902133318, "c": 0.12713623046875, "h": 266.4114538462384 },
+          "hex": "#03004a",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.09592477634044438, "c": 0.06494140625, "h": 266.4114538462384 },
+          "hex": "#000018",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.033843994140625, "h": 266.4114538462384 },
+          "hex": "#000004",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#6b7385", "style": "Brand-pop" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.10426014033699395,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.020025634765624998, "h": 269.4114538462384 },
+          "hex": "#e9eefd",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9179869626820181, "c": 0.03719635009765625, "h": 268.4114538462384 },
+          "hex": "#d9e4fe",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8432898756067265, "c": 0.077056884765625, "h": 267.4114538462384 },
+          "hex": "#b5cbff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.704566713895471, "c": 0.16121063232421876, "h": 266.4114538462384 },
+          "hex": "#739bff",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5551725397448882, "c": 0.26922607421875, "h": 266.4114538462384 },
+          "hex": "#325cff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.47892008091547117, "c": 0.32421264648437503, "h": 266.4114538462384 },
+          "hex": "#1c29ff",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.40266762208605406, "c": 0.2999420166015625, "h": 266.4114538462384 },
+          "hex": "#1500d8",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.26922581913457416, "c": 0.1914276123046875, "h": 266.4114538462384 },
+          "hex": "#08007d",
+          "gamut": "out-of-P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.14531557353677138, "c": 0.099334716796875, "h": 265.4114538462384 },
+          "hex": "#010033",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.07859467206103143, "c": 0.0515472412109375, "h": 264.4114538462384 },
+          "hex": "#00000f",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.022412109375, "h": 263.4114538462384 },
+          "hex": "#000002",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#eee7db", "style": "Brand-default" },
+    "output": {
+      "anchor": {
+        "stop": 50,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.13872518590101196,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.9301844376570959, "c": 0.066864013671875, "h": 81.3304206523884 },
+          "hex": "#ffe4b6",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.901426752754717, "c": 0.095733642578125, "h": 81.3304206523884 },
+          "hex": "#ffd994",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8439113829499589, "c": 0.156158447265625, "h": 81.3304206523884 },
+          "hex": "#ffc03c",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7672242232102817, "c": 0.1583251953125, "h": 81.3304206523884 },
+          "hex": "#e6a700",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6905370634706043, "c": 0.142486572265625, "h": 81.3304206523884 },
+          "hex": "#c89100",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.6042640087634673, "c": 0.12469482421875, "h": 81.3304206523884 },
+          "hex": "#a77800",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.5084050590888707, "c": 0.10491943359375, "h": 81.3304206523884 },
+          "hex": "#845e00",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.4221320043817336, "c": 0.08709716796875, "h": 81.3304206523884 },
+          "hex": "#664800",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.3550307396095159, "c": 0.0732421875, "h": 81.3304206523884 },
+          "hex": "#4f3700",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.2783435798698387, "c": 0.05743408203125, "h": 81.3304206523884 },
+          "hex": "#372500",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.24, "c": 0.049530029296875, "h": 81.3304206523884 },
+          "hex": "#2b1c00",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#eee7db", "style": "Editorial" },
+    "output": {
+      "anchor": {
+        "stop": 50,
+        "mode": "auto",
+        "lmaxNudge": 0.010184437657095868,
+        "lminNudge": 0,
+        "interiorReshape": 0.04471216532383551,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.9301844376570959, "c": 0.06204833984375, "h": 84.3304206523884 },
+          "hex": "#fce5b9",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8896876358201644, "c": 0.10822601318359375, "h": 83.3304206523884 },
+          "hex": "#fdd585",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7985698316870685, "c": 0.1644287109375, "h": 82.3304206523884 },
+          "hex": "#f1b100",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7074520275539725, "c": 0.1532958984375, "h": 81.3304206523884 },
+          "hex": "#ce9500",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6062100229616438, "c": 0.13760070800781252, "h": 81.3304206523884 },
+          "hex": "#a87900",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.504968018369315, "c": 0.114605712890625, "h": 81.3304206523884 },
+          "hex": "#835d00",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.40372601377698625, "c": 0.09164428710937501, "h": 81.3304206523884 },
+          "hex": "#5f4300",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.30248400918465745, "c": 0.06552886962890625, "h": 81.3304206523884 },
+          "hex": "#3e2a00",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.21136620505156167, "c": 0.043731689453125, "h": 80.3304206523884 },
+          "hex": "#231600",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.12024840091846578, "c": 0.02368621826171875, "h": 79.3304206523884 },
+          "hex": "#0a0500",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.017691040039062498, "h": 78.3304206523884 },
+          "hex": "#060300",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#eee7db", "style": "Photographic" },
+    "output": {
+      "anchor": {
+        "stop": 50,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.08917003054306828,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.9301844376570959, "c": 0.027258300781249998, "h": 86.3304206523884 },
+          "hex": "#f0e7d4",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9008449564018595, "c": 0.062969970703125, "h": 84.3304206523884 },
+          "hex": "#f2dcaf",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8323861668063075, "c": 0.14567871093749998, "h": 82.3304206523884 },
+          "hex": "#f7be48",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7052484147002825, "c": 0.13826141357421876, "h": 81.3304206523884 },
+          "hex": "#cb961d",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5683308355091787, "c": 0.117279052734375, "h": 81.3304206523884 },
+          "hex": "#9a6e00",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.490092218828548, "c": 0.10113525390625, "h": 81.3304206523884 },
+          "hex": "#7d5900",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4118536021479171, "c": 0.084991455078125, "h": 81.3304206523884 },
+          "hex": "#624500",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2749360229568134, "c": 0.05389556884765625, "h": 81.3304206523884 },
+          "hex": "#352402",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.14779827085078845, "c": 0.024462890625, "h": 80.3304206523884 },
+          "hex": "#100902",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.07933948125523649, "c": 0.00908050537109375, "h": 78.3304206523884 },
+          "hex": "#020201",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.0031402587890624997, "h": 76.3304206523884 },
+          "hex": "#010000",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#eee7db", "style": "Vintage" },
+    "output": {
+      "anchor": {
+        "stop": 50,
+        "mode": "auto",
+        "lmaxNudge": 0.010184437657095868,
+        "lminNudge": 0,
+        "interiorReshape": 0.04471216532383551,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.9301844376570959, "c": 0.035845947265625, "h": 93.3304206523884 },
+          "hex": "#f0e8ce",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8896876358201644, "c": 0.0861328125, "h": 90.3304206523884 },
+          "hex": "#f0d998",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7985698316870685, "c": 0.1387786865234375, "h": 87.3304206523884 },
+          "hex": "#e3b744",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7074520275539725, "c": 0.13785552978515625, "h": 84.3304206523884 },
+          "hex": "#c9981e",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6062100229616438, "c": 0.125091552734375, "h": 81.3304206523884 },
+          "hex": "#a87900",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.504968018369315, "c": 0.10418701171875, "h": 81.3304206523884 },
+          "hex": "#835d00",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.40372601377698625, "c": 0.08404541015625, "h": 78.3304206523884 },
+          "hex": "#614200",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.30248400918465745, "c": 0.060505676269531246, "h": 75.3304206523884 },
+          "hex": "#402903",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.21136620505156167, "c": 0.0361328125, "h": 72.3304206523884 },
+          "hex": "#231605",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.12024840091846578, "c": 0.01438446044921875, "h": 69.3304206523884 },
+          "hex": "#090502",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.0066558837890625, "h": 66.3304206523884 },
+          "hex": "#040302",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#eee7db", "style": "High-contrast" },
+    "output": {
+      "anchor": {
+        "stop": 50,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.08917003054306802,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.9301844376570959, "c": 0.066864013671875, "h": 81.3304206523884 },
+          "hex": "#ffe4b6",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8812853022317018, "c": 0.116485595703125, "h": 81.3304206523884 },
+          "hex": "#ffd07b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7834870313809134, "c": 0.16168212890625, "h": 81.3304206523884 },
+          "hex": "#ecac00",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.6856887605301248, "c": 0.141510009765625, "h": 81.3304206523884 },
+          "hex": "#c68f00",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5878904896793364, "c": 0.121307373046875, "h": 81.3304206523884 },
+          "hex": "#a17400",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.490092218828548, "c": 0.10113525390625, "h": 81.3304206523884 },
+          "hex": "#7d5900",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.3922939479777596, "c": 0.0809326171875, "h": 81.3304206523884 },
+          "hex": "#5b4000",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2944956771269711, "c": 0.060760498046875, "h": 81.3304206523884 },
+          "hex": "#3c2900",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.1966974062761827, "c": 0.04058837890625, "h": 81.3304206523884 },
+          "hex": "#1e1300",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.09889913542539419, "c": 0.0203857421875, "h": 81.3304206523884 },
+          "hex": "#060300",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.01031494140625, "h": 81.3304206523884 },
+          "hex": "#010000",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#eee7db", "style": "Brand-pop" },
+    "output": {
+      "anchor": {
+        "stop": 50,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.08917003054306828,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.9301844376570959, "c": 0.06204833984375, "h": 84.3304206523884 },
+          "hex": "#fce5b9",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9008449564018595, "c": 0.0967742919921875, "h": 83.3304206523884 },
+          "hex": "#fdd993",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8323861668063075, "c": 0.17138671875, "h": 82.3304206523884 },
+          "hex": "#febb00",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7052484147002825, "c": 0.15281524658203124, "h": 81.3304206523884 },
+          "hex": "#cd9500",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.5683308355091787, "c": 0.1290069580078125, "h": 81.3304206523884 },
+          "hex": "#9a6e00",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.490092218828548, "c": 0.111248779296875, "h": 81.3304206523884 },
+          "hex": "#7d5900",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4118536021479171, "c": 0.09349060058593751, "h": 81.3304206523884 },
+          "hex": "#624500",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.2749360229568134, "c": 0.05956878662109375, "h": 81.3304206523884 },
+          "hex": "#362400",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.14779827085078845, "c": 0.03057861328125, "h": 80.3304206523884 },
+          "hex": "#110900",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.07933948125523649, "c": 0.01562652587890625, "h": 79.3304206523884 },
+          "hex": "#030100",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.008845520019531249, "h": 78.3304206523884 },
+          "hex": "#010000",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "dusty rose", "style": "Brand-default" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.39111479828896994,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.96, "c": 0.019927978515625, "h": 13.517424846187225 },
+          "hex": "#ffedee",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9191078043533983, "c": 0.041778564453125, "h": 13.517424846187225 },
+          "hex": "#ffdadc",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8373234130601946, "c": 0.09088134765625, "h": 13.517424846187225 },
+          "hex": "#ffb2b8",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.72827755800259, "c": 0.170623779296875, "h": 13.517424846187225 },
+          "hex": "#ff7387",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6192317029449852, "c": 0.2474365234375, "h": 13.517424846187225 },
+          "hex": "#f60058",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5466128662108392, "c": 0.21844482421875, "h": 13.517424846187225 },
+          "hex": "#d00049",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.46592526983956567, "c": 0.186187744140625, "h": 13.517424846187225 },
+          "hex": "#a8003a",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.3933064331054196, "c": 0.15716552734375, "h": 13.517424846187225 },
+          "hex": "#85002c",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.33682511564552814, "c": 0.13458251953125, "h": 13.517424846187225 },
+          "hex": "#6b0022",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.27227503854850943, "c": 0.108795166015625, "h": 13.517424846187225 },
+          "hex": "#4f0017",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.24, "c": 0.09588623046875, "h": 13.517424846187225 },
+          "hex": "#410011",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "dusty rose", "style": "Editorial" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.08228764897585564,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.92, "c": 0.03483734130859375, "h": 16.517424846187225 },
+          "hex": "#fbdcdc",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8824039628681232, "c": 0.05940399169921875, "h": 15.517424846187225 },
+          "hex": "#fdc9cb",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7978128793214003, "c": 0.1173095703125, "h": 14.517424846187225 },
+          "hex": "#ff9da5",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7132217957746774, "c": 0.19235687255859377, "h": 13.517424846187225 },
+          "hex": "#ff6980",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6192317029449852, "c": 0.27218017578125003, "h": 13.517424846187225 },
+          "hex": "#f60058",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5153853623559882, "c": 0.22655944824218752, "h": 13.517424846187225 },
+          "hex": "#c10043",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.41153902176699114, "c": 0.18090515136718752, "h": 13.517424846187225 },
+          "hex": "#8e002f",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.3076926811779941, "c": 0.12910308837890624, "h": 13.517424846187225 },
+          "hex": "#5e001d",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.2142309746478967, "c": 0.085601806640625, "h": 12.517424846187225 },
+          "hex": "#37000e",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.12076926811779942, "c": 0.045835876464843744, "h": 11.517424846187225 },
+          "hex": "#130003",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.0339813232421875, "h": 10.517424846187225 },
+          "hex": "#0b0102",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "dusty rose", "style": "Photographic" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.16474914520752348,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.00870513916015625, "h": 18.517424846187225 },
+          "hex": "#f4ecec",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9231809488874313, "c": 0.02354736328125, "h": 16.517424846187225 },
+          "hex": "#f5e0e0",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8606031629581041, "c": 0.06451263427734374, "h": 14.517424846187225 },
+          "hex": "#f9c1c4",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7443872748036394, "c": 0.149713134765625, "h": 13.517424846187225 },
+          "hex": "#fb8190",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6192317029449852, "c": 0.2474365234375, "h": 13.517424846187225 },
+          "hex": "#f60058",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5333099364627233, "c": 0.213104248046875, "h": 13.517424846187225 },
+          "hex": "#ca0047",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4473881699804614, "c": 0.17877197265625, "h": 13.517424846187225 },
+          "hex": "#9f0036",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.29702507863650307, "c": 0.11274871826171874, "h": 13.517424846187225 },
+          "hex": "#58051c",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.1574022081028274, "c": 0.050317382812500006, "h": 12.517424846187225 },
+          "hex": "#1d0307",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.08222066243084825, "c": 0.01807708740234375, "h": 10.517424846187225 },
+          "hex": "#050101",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.0059967041015625, "h": 8.517424846187225 },
+          "hex": "#010000",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "dusty rose", "style": "Vintage" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.08228764897585564,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.92, "c": 0.01428070068359375, "h": 25.517424846187225 },
+          "hex": "#eee1e0",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.8824039628681232, "c": 0.03720703125, "h": 22.517424846187225 },
+          "hex": "#f0cfcd",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.7978128793214003, "c": 0.09870147705078125, "h": 19.517424846187225 },
+          "hex": "#f6a3a3",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7132217957746774, "c": 0.17252960205078124, "h": 16.517424846187225 },
+          "hex": "#fb6e7c",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6192317029449852, "c": 0.2474365234375, "h": 13.517424846187225 },
+          "hex": "#f60058",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5153853623559882, "c": 0.205963134765625, "h": 13.517424846187225 },
+          "hex": "#c10043",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.41153902176699114, "c": 0.164520263671875, "h": 10.517424846187225 },
+          "hex": "#8d0035",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.3076926811779941, "c": 0.11709747314453124, "h": 7.517424846187225 },
+          "hex": "#5c0525",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.2142309746478967, "c": 0.068896484375, "h": 4.517424846187225 },
+          "hex": "#310715",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.12076926811779942, "c": 0.02683868408203125, "h": 1.5174248461872253 },
+          "hex": "#0e0305",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.1, "c": 0.012194824218749999, "h": 358.51742484618717 },
+          "hex": "#060203",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "dusty rose", "style": "High-contrast" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.08766659394402357,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.025115966796875, "h": 13.517424846187225 },
+          "hex": "#ffe8e9",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9027473861349979, "c": 0.050994873046875, "h": 13.517424846187225 },
+          "hex": "#ffd2d5",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8082421584049937, "c": 0.1103515625, "h": 13.517424846187225 },
+          "hex": "#ffa2ab",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7137369306749894, "c": 0.182769775390625, "h": 13.517424846187225 },
+          "hex": "#ff6981",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6192317029449852, "c": 0.2474365234375, "h": 13.517424846187225 },
+          "hex": "#f60058",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5157350296822606, "c": 0.206085205078125, "h": 13.517424846187225 },
+          "hex": "#c10043",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4122383564195361, "c": 0.164459228515625, "h": 13.517424846187225 },
+          "hex": "#8e0030",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.30874168315681144, "c": 0.123382568359375, "h": 13.517424846187225 },
+          "hex": "#5f001d",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.2052450098940869, "c": 0.082000732421875, "h": 13.517424846187225 },
+          "hex": "#33000c",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.10174833663136229, "c": 0.0406494140625, "h": 13.517424846187225 },
+          "hex": "#0d0001",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.01995849609375, "h": 13.517424846187225 },
+          "hex": "#020000",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "dusty rose", "style": "Brand-pop" },
+    "output": {
+      "anchor": {
+        "stop": 400,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.16474914520752348,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.95, "c": 0.021192932128906248, "h": 16.517424846187225 },
+          "hex": "#fde9e9",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9231809488874313, "c": 0.03737030029296875, "h": 15.517424846187225 },
+          "hex": "#fedcdd",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8606031629581041, "c": 0.075897216796875, "h": 14.517424846187225 },
+          "hex": "#ffbdc2",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7443872748036394, "c": 0.165472412109375, "h": 13.517424846187225 },
+          "hex": "#ff7e8f",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6192317029449852, "c": 0.27218017578125003, "h": 13.517424846187225 },
+          "hex": "#f60058",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5333099364627233, "c": 0.2344146728515625, "h": 13.517424846187225 },
+          "hex": "#ca0047",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4473881699804614, "c": 0.196649169921875, "h": 13.517424846187225 },
+          "hex": "#9f0036",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.29702507863650307, "c": 0.12461700439453126, "h": 13.517424846187225 },
+          "hex": "#5a001b",
+          "gamut": "P3",
+          "clampedToSrgb": true
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.1574022081028274, "c": 0.062896728515625, "h": 12.517424846187225 },
+          "hex": "#210006",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.08222066243084825, "c": 0.031195068359374998, "h": 11.517424846187225 },
+          "hex": "#070001",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.05, "c": 0.01699066162109375, "h": 10.517424846187225 },
+          "hex": "#010000",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": { "color": "#3b5268", "stops": 19 },
+    "output": {
+      "anchor": {
+        "stop": 600,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.3863126648864083,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.96, "c": 0.01995849609375, "h": 247.83890238579784 },
+          "hex": "#e8f3ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9238024706167957, "c": 0.03857421875, "h": 247.83890238579784 },
+          "hex": "#d2e9ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 150,
+          "oklch": { "l": 0.8891131716245579, "c": 0.056915283203125, "h": 247.83890238579784 },
+          "hex": "#bddfff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8514074118503867, "c": 0.077362060546875, "h": 247.83890238579784 },
+          "hex": "#a6d3ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 250,
+          "oklch": { "l": 0.8046522697304145, "c": 0.103546142578125, "h": 247.83890238579784 },
+          "hex": "#88c5ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7548806668285084, "c": 0.1324462890625, "h": 247.83890238579784 },
+          "hex": "#65b6ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 350,
+          "oklch": { "l": 0.7073714095130526, "c": 0.160980224609375, "h": 247.83890238579784 },
+          "hex": "#3ca7ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6583539218066299, "c": 0.176513671875, "h": 247.83890238579784 },
+          "hex": "#0096f7",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 450,
+          "oklch": { "l": 0.6055658581227901, "c": 0.162384033203125, "h": 247.83890238579784 },
+          "hex": "#0086dd",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5497613336570166, "c": 0.14739990234375, "h": 247.83890238579784 },
+          "hex": "#0075c2",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 550,
+          "oklch": { "l": 0.48644402349429766, "c": 0.13043212890625, "h": 247.83890238579784 },
+          "hex": "#0063a5",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4291029023796687, "c": 0.11505126953125, "h": 247.83890238579784 },
+          "hex": "#00528b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 650,
+          "oklch": { "l": 0.39412494539207, "c": 0.105682373046875, "h": 247.83890238579784 },
+          "hex": "#00497b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.36831982661477514, "c": 0.0987548828125, "h": 247.83890238579784 },
+          "hex": "#004270",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 750,
+          "oklch": { "l": 0.3442598591245048, "c": 0.09228515625, "h": 247.83890238579784 },
+          "hex": "#003b66",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.321044101019858, "c": 0.0860595703125, "h": 247.83890238579784 },
+          "hex": "#00355c",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 850,
+          "oklch": { "l": 0.294451505372717, "c": 0.078948974609375, "h": 247.83890238579784 },
+          "hex": "#002e51",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.26701470033995267, "c": 0.07159423828125, "h": 247.83890238579784 },
+          "hex": "#002746",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.24, "c": 0.0643310546875, "h": 247.83890238579784 },
+          "hex": "#00213c",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "color": "#2563eb",
+      "format": { "format": "css-variables", "space": "hex", "name": "brand" }
+    },
+    "output": {
+      "anchor": {
+        "stop": 500,
+        "mode": "auto",
+        "lmaxNudge": 0,
+        "lminNudge": 0,
+        "interiorReshape": 0.31357786818732936,
+        "pinClamped": false
+      },
+      "stops": [
+        {
+          "stop": 50,
+          "oklch": { "l": 0.96, "c": 0.018829345703125, "h": 262.8809187139399 },
+          "hex": "#ebf2ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 100,
+          "oklch": { "l": 0.9234837993121846, "c": 0.03656005859375, "h": 262.8809187139399 },
+          "hex": "#d9e6ff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 200,
+          "oklch": { "l": 0.8504513979365537, "c": 0.073577880859375, "h": 262.8809187139399 },
+          "hex": "#b5cfff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 300,
+          "oklch": { "l": 0.7530748627690458, "c": 0.126251220703125, "h": 262.8809187139399 },
+          "hex": "#84aeff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 400,
+          "oklch": { "l": 0.6556983276015379, "c": 0.182830810546875, "h": 262.8809187139399 },
+          "hex": "#528bff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 500,
+          "oklch": { "l": 0.5461497255380916, "c": 0.251129150390625, "h": 262.8809187139399 },
+          "hex": "#115cff",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 600,
+          "oklch": { "l": 0.4655840082912254, "c": 0.23187255859375, "h": 262.8809187139399 },
+          "hex": "#0044d8",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 700,
+          "oklch": { "l": 0.3930748627690458, "c": 0.195770263671875, "h": 262.8809187139399 },
+          "hex": "#0034ac",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 800,
+          "oklch": { "l": 0.3366788606962394, "c": 0.16766357421875, "h": 262.8809187139399 },
+          "hex": "#00298b",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 900,
+          "oklch": { "l": 0.2722262868987465, "c": 0.13555908203125, "h": 262.8809187139399 },
+          "hex": "#001c68",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        },
+        {
+          "stop": 950,
+          "oklch": { "l": 0.24, "c": 0.1195068359375, "h": 262.8809187139399 },
+          "hex": "#001656",
+          "gamut": "sRGB",
+          "clampedToSrgb": false
+        }
+      ],
+      "exports": [
+        {
+          "format": "css-variables",
+          "space": "hex",
+          "content": ":root {\n  --ref-color-brand-50: #ebf2ff;\n  --ref-color-brand-100: #d9e6ff;\n  --ref-color-brand-200: #b5cfff;\n  --ref-color-brand-300: #84aeff;\n  --ref-color-brand-400: #528bff;\n  --ref-color-brand-500: #115cff;\n  --ref-color-brand-600: #0044d8;\n  --ref-color-brand-700: #0034ac;\n  --ref-color-brand-800: #00298b;\n  --ref-color-brand-900: #001c68;\n  --ref-color-brand-950: #001656;\n}"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,13 @@
+sources:
+  - id: wikipedia-flowchart
+    url: https://en.wikipedia.org/wiki/Flowchart
+    title: Flowchart
+    licence: facts-only
+    read: 2026-12-13
+    informed: 'a process drawn with a clear start and end, decisions drawn as decisions, and one direction of flow'
+  - id: wikipedia-infographic
+    url: https://en.wikipedia.org/wiki/Infographic
+    title: Infographic
+    licence: facts-only
+    read: 2026-12-13
+    informed: 'an infographic as visuals, facts and an insight; showing the data without distorting it; decoration that loses the information'

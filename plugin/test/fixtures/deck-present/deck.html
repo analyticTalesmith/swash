@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- A five-slide test deck for presenting and exporting (specs/features/present-and-export-a-deck.feature). It is
+     written by hand to the structure the design-deck skill asks for. The test puts the skill's present.js where
+     the DECK-SCRIPT marker is, and an inline figure where the FIGURE marker is, as a design-deck run would. -->
+<html lang="en" data-reading="talk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Harbour quarter</title>
+    <style>
+      :root {
+        --ground: #0b1d3a;
+        --ink: #f4f1ea;
+        --muted: #9fb3c8;
+        --accent: #f2a900;
+        --accent-two: #3fb6a8;
+        --font-head: 'Fraunces', Georgia, serif;
+        --font-body: 'Inter', Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #000;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+      .slide {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        padding: 144px;
+        background: var(--ground);
+        overflow: hidden;
+        break-after: page;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font-family: var(--font-head);
+        font-weight: 700;
+      }
+      h1 {
+        font-size: 160px;
+      }
+      h2 {
+        font-size: 96px;
+      }
+      p {
+        margin: 0;
+      }
+      .lead {
+        margin-top: 48px;
+        font-size: 56px;
+        color: var(--muted);
+        max-width: 1200px;
+      }
+      .bar {
+        position: absolute;
+        left: 144px;
+        bottom: 144px;
+        width: 480px;
+        height: 24px;
+        background: var(--accent);
+      }
+      .key {
+        font-family: var(--font-head);
+        font-size: 360px;
+        color: var(--accent-two);
+        line-height: 1;
+      }
+      .step {
+        font-size: 64px;
+        margin-top: 24px;
+      }
+      .chip {
+        display: inline-block;
+        margin-top: 48px;
+        padding: 24px 72px;
+        background: var(--accent);
+        color: var(--ground);
+        font-size: 56px;
+      }
+      .notes {
+        display: none;
+      }
+      @page {
+        size: 1920px 1080px;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <section class="slide" data-swash-id="title" aria-label="Harbour quarter">
+        <h1>Harbour quarter</h1>
+        <p class="lead">Three things changed in the yard this quarter.</p>
+        <div class="bar"></div>
+        <aside class="notes" hidden>
+          Welcome everyone. Name the quarter, then the three changes.
+        </aside>
+      </section>
+      <section class="slide" data-swash-id="berths" aria-label="Berths">
+        <h2>Berths filled faster</h2>
+        <p class="key">38%</p>
+        <p class="lead">fewer idle days between ships</p>
+        <aside class="notes" hidden>Pause on the number. The old average was sixteen days.</aside>
+      </section>
+      <section class="slide" data-swash-id="steps" aria-label="How a ship moves">
+        <h2>One ship, three moves</h2>
+        <p class="step" data-build>1. The pilot boards</p>
+        <p class="step" data-build>2. The tugs take the line</p>
+        <p class="step" data-build>3. The crane starts</p>
+        <aside class="notes" hidden>Reveal the three moves one at a time.</aside>
+      </section>
+      <section class="slide" data-swash-id="figure" aria-label="Idle days">
+        <h2>Idle days, by month</h2>
+        <!--FIGURE-->
+        <p class="lead">Source: yard log, July to September.</p>
+        <aside class="notes" hidden>Read the source aloud before the next slide.</aside>
+      </section>
+      <section class="slide" data-swash-id="ask" aria-label="The ask">
+        <h2>Fund the second crane</h2>
+        <p class="lead">One decision today: approve the order.</p>
+        <p class="chip">Approve</p>
+        <aside class="notes" hidden>Say the amount once, then stop.</aside>
+      </section>
+    </main>
+    <!--DECK-SCRIPT-->
+  </body>
+</html>

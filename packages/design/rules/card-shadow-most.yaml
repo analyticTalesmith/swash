@@ -1,0 +1,14 @@
+id: card-shadow-most
+family: named-defaults
+tier: style
+budgetPer: page
+statement: "Shadows on most of a page's cards are a common default of generated design; they need a reason."
+guidance: Give a card a shadow when it floats above other content, such as a menu or a dialog, or when a reason calls for more, and record it; otherwise separate cards with space, borders or background.
+why: Soft shadows on every card are a common default of generated design and flatten the depth they were meant to show.
+params:
+  maximum: 0
+  maximumShare: 0.5
+  minimumCards: 3
+detectors:
+  - { id: rendered-card-shadow-share, kind: rendered, formats: [] }
+exceptions: with-reason

@@ -1,0 +1,14 @@
+{
+  "font": {
+    "text": {
+      "$type": "fontFamily",
+      "$value": ["Geist Variable", "system-ui", "sans-serif"],
+      "$description": "Every word in the app, the protected zones first. Geist is already hosted by the project, so no request; a plain grotesk the hospitality sector asks for in times, sizes and allergens."
+    },
+    "numeric": {
+      "$type": "fontFamily",
+      "$value": ["Geist Variable", "system-ui", "sans-serif"],
+      "$description": "Times, covers and party sizes, set with tabular figures so columns line up."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+sources:
+  - id: cloudflare-realtimekit-display-active-speakers
+    url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/display-active-speakers/
+    title: 'Display active speakers'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'active-speaker data driving which tiles are promoted'
+  - id: pexip-changing-layout
+    url: https://docs.pexip.com/admin/changing_layout.htm
+    title: 'Conference layouts and speaker names'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'speaker and grid layouts and switching layout for presentations'
+  - id: webex-change-video-layout
+    url: https://help.webex.com/article/n4f1ptt/Webex-Teams-Switch-Between-Grid-and-Active-Speaker-Layout-During-a-Meeting
+    title: 'Change your video layout during a meeting'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'grid versus active-speaker views and the visible tile cap'
+  - id: wikipedia-zoom-fatigue
+    url: https://en.wikipedia.org/wiki/Zoom_fatigue
+    title: 'Zoom fatigue'
+    licence: quote
+    read: 2026-12-11
+    informed: 'the cost of constant self-view, behind the hide-self-view control'

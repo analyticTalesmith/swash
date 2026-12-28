@@ -1,0 +1,25 @@
+sources:
+  - id: smashing-designing-better-pricing-page
+    url: https://www.smashingmagazine.com/2022/07/designing-better-pricing-page/
+    title: 'Designing Effective Pricing Plans UX'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'showing real prices, the feature comparison matrix and how buyers scan plans'
+  - id: smashing-pricing-tables-showcase-examples-and-best-practices
+    url: https://www.smashingmagazine.com/2008/10/pricing-tables-showcase-examples-and-best-practices/
+    title: 'Pricing Tables: Examples And Best Practices'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'tier columns, a highlighted recommended plan and cutting unneeded cells'
+  - id: nng-comparison-tables
+    url: https://www.nngroup.com/articles/comparison-tables/
+    title: 'Comparison Tables for Products, Services, and Features'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'structuring a comparison table for scanning, with consistent rows and markers'
+  - id: logrocket-designing-pricing-page
+    url: https://blog.logrocket.com/ux-design/designing-pricing-page/
+    title: 'Designing your pricing page with data-driven decisions'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'pricing page order and the cost of hiding prices behind contact-sales'

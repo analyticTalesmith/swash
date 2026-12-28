@@ -1,0 +1,19 @@
+sources:
+  - id: nng-mobile-tables
+    url: https://www.nngroup.com/articles/mobile-tables/
+    title: 'Mobile Tables: Comparisons and Other Data Tables'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "showing a row's key values first on phones and disclosing the rest"
+  - id: csstricks-responsive-data-tables
+    url: https://css-tricks.com/responsive-data-tables/
+    title: 'Responsive Data Tables'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'collapsing table rows into stacked blocks at narrow widths'
+  - id: wcag-reflow
+    url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+    title: 'Understanding Success Criterion 1.4.10: Reflow'
+    licence: quote
+    read: 2026-12-11
+    informed: 'avoiding horizontal scroll at narrow widths'

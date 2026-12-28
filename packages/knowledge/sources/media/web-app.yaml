@@ -1,0 +1,19 @@
+sources:
+  - id: nng-data-tables
+    url: https://www.nngroup.com/articles/data-tables/
+    title: 'Data Tables: Four Major User Tasks'
+    licence: facts-only
+    read: 2026-12-12
+    informed: 'tables for data people compare, sorting and sticky headers'
+  - id: nng-dashboards-preattentive
+    url: https://www.nngroup.com/articles/dashboards-preattentive/
+    title: 'Dashboards: Making Charts and Graphs Easier to Understand'
+    licence: facts-only
+    read: 2026-12-12
+    informed: 'charts that show values by length and position so they read at a glance, without 3D or pie distortion'
+  - id: nng-empty-state-interface-design
+    url: https://www.nngroup.com/articles/empty-state-interface-design/
+    title: 'Designing Empty States in Complex Applications: 3 Guidelines'
+    licence: facts-only
+    read: 2026-12-12
+    informed: 'every view in its empty, loading and failed states'

@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-kanban-board
+    url: https://en.wikipedia.org/wiki/Kanban_board
+    title: Kanban board
+    licence: quote
+    read: 2026-12-11
+    informed: columns as workflow states and cards moving between them
+  - id: atlassian-kanban-boards
+    url: https://www.atlassian.com/agile/kanban/boards
+    title: 'What is a kanban board?'
+    licence: facts-only
+    read: 2026-12-11
+    informed: kanban boards for issue tracking and moving cards across status columns
+  - id: github-about-projects
+    url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+    title: About Projects
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'boards over issues with status, assignee and label fields, and custom fields where no native priority exists'
+  - id: atlassian-what-are-priority-levels-in-jira-service-management
+    url: https://support.atlassian.com/jira-service-management-cloud/docs/what-are-priority-levels-in-jira-service-management/
+    title: 'What are priority levels in Jira Service Management?'
+    licence: facts-only
+    read: 2026-12-11
+    informed: ticket priority as a small configurable scale of levels

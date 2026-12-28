@@ -1,0 +1,11 @@
+id: folds-stay-whole
+tier: guard
+statement: On a printed piece, no cut runs along a fold.
+guidance: Cut a flap on its free sides only, and end each cut where the fold starts. Draw an outline around the whole sheet, not around each panel.
+why: The cutter follows every cut line, so one drawn over a fold takes the flap off the box, and on screen the two lines look like one.
+params:
+  apartIn: 0.02
+  alongIn: 0.25
+detectors:
+  - { id: rendered-folds-stay-whole, kind: rendered, formats: [] }
+exceptions: with-reason

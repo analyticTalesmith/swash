@@ -1,0 +1,19 @@
+sources:
+  - id: nng-aesthetic-minimalist-design
+    url: https://www.nngroup.com/articles/aesthetic-minimalist-design/
+    title: 'Aesthetic and Minimalist Design (Usability Heuristic #8)'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "removing elements that do not support the user's goal"
+  - id: wikipedia-inverted-pyramid-journalism
+    url: https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)
+    title: 'Inverted pyramid (journalism)'
+    licence: quote
+    read: 2026-12-11
+    informed: 'putting the most important information first'
+  - id: nng-table-of-contents
+    url: https://www.nngroup.com/articles/table-of-contents/
+    title: 'Table of Contents: The Ultimate Design Guide'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'when a page is long enough to need a table of contents'

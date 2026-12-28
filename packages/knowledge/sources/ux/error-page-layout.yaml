@@ -1,0 +1,25 @@
+sources:
+  - id: govuk-page-not-found-pages
+    url: https://design-system.service.gov.uk/patterns/page-not-found-pages/
+    title: Page not found pages
+    licence: quote
+    read: 2026-12-11
+    informed: plain-language 404 content with no blame and a few useful next steps
+  - id: cms-404-page-guidance
+    url: https://design.cms.gov/patterns/404-page-guidance/
+    title: '404 Page Guidance'
+    licence: facts-only
+    read: 2026-12-11
+    informed: '404 page content, recovery links and keeping the layout simple'
+  - id: nng-error-message-guidelines
+    url: https://www.nngroup.com/articles/error-message-guidelines/
+    title: Error-Message Guidelines
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'error messages in plain language, without codes or blame, with a way forward'
+  - id: codinghorror-creating-user-friendly-404-pages
+    url: https://blog.codinghorror.com/creating-user-friendly-404-pages/
+    title: Creating User Friendly 404 Pages
+    licence: facts-only
+    read: 2026-12-11
+    informed: friendly 404 pages with search and links instead of a dead end

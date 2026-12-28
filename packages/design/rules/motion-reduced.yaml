@@ -1,0 +1,10 @@
+id: motion-reduced
+tier: floor
+statement: Motion that moves things on the page has a reduced-motion version.
+guidance: Provide a reduced-motion version for motion that moves things.
+why: Motion that slides, zooms or scrolls on its own can make people with vestibular disorders dizzy or ill; they ask their system to reduce motion, and the page should listen.
+params: {}
+stricter: {}
+detectors:
+  - { id: css-motion-unguarded, kind: static, formats: [css, html] }
+exceptions: never

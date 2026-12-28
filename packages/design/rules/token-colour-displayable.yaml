@@ -1,0 +1,9 @@
+id: token-colour-displayable
+tier: guard
+statement: Colour tokens are displayable on screens.
+guidance: Choose a colour inside sRGB.
+why: Screens cannot show colours outside their range as specified.
+params: {}
+detectors:
+  - { id: token-colour-range, kind: static, formats: [design-tokens] }
+exceptions: with-reason

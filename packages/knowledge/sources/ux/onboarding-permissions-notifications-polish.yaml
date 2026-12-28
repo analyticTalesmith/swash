@@ -1,0 +1,25 @@
+sources:
+  - id: nng-progressive-disclosure
+    url: https://www.nngroup.com/articles/progressive-disclosure/
+    title: Progressive Disclosure
+    licence: facts-only
+    read: 2026-12-11
+    informed: limiting disclosure to two levels and deferring advanced options
+  - id: nng-mobile-app-onboarding
+    url: https://www.nngroup.com/articles/mobile-app-onboarding/
+    title: 'Mobile-App Onboarding: An Analysis of Components and Techniques'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'coach marks and tours as a last resort, skippable steps and value before sign-up'
+  - id: android-requesting
+    url: https://developer.android.com/training/permissions/requesting?hl=en
+    title: Request runtime permissions
+    licence: quote
+    read: 2026-12-11
+    informed: asking for a permission in context at the moment it is needed and explaining why
+  - id: github-repository-roles-for-an-organization
+    url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+    title: Repository roles for an organization
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'an ordered set of permission tiers (read, triage, write, maintain, admin) and least privilege'

@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-punk-zine
+    url: https://en.wikipedia.org/wiki/Punk_zine
+    title: Punk zine
+    licence: quote
+    read: 2026-12-11
+    informed: 'cut-and-paste, photocopied punk publications and their DIY look'
+  - id: wikipedia-flyer-pamphlet
+    url: https://en.wikipedia.org/wiki/Flyer_(pamphlet)
+    title: Flyer (pamphlet)
+    licence: quote
+    read: 2026-12-11
+    informed: what a flyer is and how cheaply flyers were reproduced and distributed
+  - id: jstordaily-xerox-and-roll
+    url: https://daily.jstor.org/xerox-and-roll-the-corporate-machine-and-the-making-of-punk/
+    title: 'Xerox and Roll: The Corporate Machine and the Making of Punk'
+    licence: facts-only
+    read: 2026-12-11
+    informed: the photocopier as the tool behind punk flyers and their gritty reproduction
+  - id: vam-riot-grrrl-zines
+    url: https://www.vam.ac.uk/articles/punk-rock-feminism-riot-grrrl-zines
+    title: 'Punk rock feminism: riot grrrl zines'
+    licence: facts-only
+    read: 2026-12-11
+    informed: '1990s riot grrrl zines: collage, paste-up and photocopied pages'

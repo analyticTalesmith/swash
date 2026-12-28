@@ -1,0 +1,25 @@
+sources:
+  - id: nng-theory-user-delight
+    url: https://www.nngroup.com/articles/theory-user-delight/
+    title: 'A Theory of User Delight: Why Usability Is the Foundation for Delightful Experiences'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'delight sitting on top of something that works, and surface delight that fails without usability'
+  - id: nng-tone-of-voice-dimensions
+    url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+    title: The Four Dimensions of Tone of Voice
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'funny and casual tone, and when humour is wrong'
+  - id: mailchimp-voice-and-tone
+    url: https://styleguide.mailchimp.com/voice-and-tone/
+    title: Voice and Tone
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'humour kept out of serious moments such as errors, while staying clear'
+  - id: wikipedia-gamification
+    url: https://en.wikipedia.org/wiki/Gamification
+    title: Gamification
+    licence: quote
+    read: 2026-12-11
+    informed: 'game-like rewards in consumer and learning products'

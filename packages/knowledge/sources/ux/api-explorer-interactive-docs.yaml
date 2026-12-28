@@ -1,0 +1,25 @@
+sources:
+  - id: mdn-cors
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+    title: Cross-Origin Resource Sharing (CORS)
+    licence: quote
+    read: 2026-12-11
+    informed: preflight OPTIONS request and the Access-Control-Allow-Origin and -Credentials headers a direct browser request needs
+  - id: smartbear-cors-requirements-for-try-it-out
+    url: https://support.smartbear.com/swagger/docs/studio/edit-apis/cors-requirements-for-try-it-out/
+    title: 'CORS Requirements for "Try It Out"'
+    licence: facts-only
+    read: 2026-12-11
+    informed: try-it-out requests sent from the browser need the target API to support CORS
+  - id: bump-releasing-cors-proxy-opensource
+    url: https://bump.sh/blog/releasing-cors-proxy-opensource/
+    title: 'CORS-ing the Boundaries: How We Built a Secure Open-Source Proxy Solution for Our API Explorer'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'routing explorer requests through a docs-platform proxy, and the credential exposure that brings'
+  - id: swagger-swagger-ui-configuration
+    url: https://swagger.io/docs/open-source-tools/swagger-ui/usage/configuration/
+    title: 'Configuration | Swagger Docs'
+    licence: facts-only
+    read: 2026-12-11
+    informed: try-it-out mode toggle and generated request snippets in Swagger UI

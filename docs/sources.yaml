@@ -1,0 +1,53 @@
+# Design records, architecture views, runbooks and the test strategy. Our own writing, built on published methods that
+# are named, not quoted: the C4 model, STRIDE, Nygard's decision records, the OWASP LLM list, the testing trophy and
+# honeycomb, and the RFCs the server's metadata follows. Docs/sources.md also records outside articles read for
+# library entries; those carry their own registers.
+sources:
+  - id: c4-model
+    url: https://c4model.com/
+    title: The C4 model for visualising software architecture
+    licence: facts-only
+    read: 2026-12-19
+    informed: architecture/c4.md
+  - id: nygard-documenting-architecture-decisions
+    url: https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+    title: Documenting Architecture Decisions
+    licence: facts-only
+    read: 2026-12-19
+    informed: the shape of docs/adr/
+  - id: microsoft-stride-threats
+    url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+    title: Microsoft Threat Modeling Tool threats (STRIDE)
+    licence: facts-only
+    read: 2026-12-19
+    informed: architecture/trust-boundaries.md
+  - id: owasp-llm-top-10
+    url: https://genai.owasp.org/llm-top-10/
+    title: OWASP Top 10 for LLM Applications
+    licence: facts-only
+    read: 2026-12-19
+    informed: "trust-boundaries.md: risks specific to an MCP server"
+  - id: rfc-8414
+    url: https://www.rfc-editor.org/rfc/rfc8414
+    title: "RFC 8414: OAuth 2.0 Authorization Server Metadata"
+    licence: facts-only
+    read: 2026-12-19
+    informed: architecture/c4.md metadata endpoints
+  - id: rfc-9728
+    url: https://www.rfc-editor.org/rfc/rfc9728
+    title: "RFC 9728: OAuth 2.0 Protected Resource Metadata"
+    licence: facts-only
+    read: 2026-12-19
+    informed: architecture/c4.md metadata endpoints
+  - id: dodds-testing-trophy
+    url: https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications
+    title: The Testing Trophy and Testing Classifications
+    licence: facts-only
+    read: 2026-12-19
+    informed: testing/strategy.md
+  - id: spotify-testing-of-microservices
+    url: https://engineering.atspotify.com/2018/01/testing-of-microservices
+    title: Testing of Microservices (the honeycomb)
+    licence: facts-only
+    read: 2026-12-19
+    informed: testing/strategy.md

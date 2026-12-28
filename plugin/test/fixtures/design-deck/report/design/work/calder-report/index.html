@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en-GB" data-reading="alone">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Port of Calder: annual report 2026</title>
+    <!--
+      Deck type: report, to be read alone (nine slides, one finding to a slide, the conclusion first).
+      Entries used: medium `deck`, ux `slide-presentation-design`, aesthetic `harbor-industrial`, sector `public-services`.
+      Colour reason: no brand colours given, so the aesthetic's colour character: sea-fog greys that sit close together
+      (fog, slate and wet asphalt) with one buoy-orange signal used rarely, on the figure each slide is about; the sector
+      (public services) asks for plain, high-contrast figures, so every number is in ink on a flat ground. Slide ground
+      changes across the deck (fog, slate, asphalt) while margins, type, the logo corner and the folio stay put.
+      Sample content: every figure is invented for this run and marked data-swash-sample.
+    -->
+    <style>
+      :root {
+        /* Colour, by role: three grounds, each with its own ink, and one signal. */
+        --fog: #d7dcde;
+        --fog-ink: #172127;
+        --fog-ink-soft: #3b4a52;
+        --fog-mark: #5f727b;
+        --slate: #2b3a42;
+        --asphalt: #1b2429;
+        --dark-ink: #eef2f3;
+        --dark-ink-soft: #b9c6cc;
+        --dark-mark: #8fa2ab;
+        --signal: #ff7a45;
+        --signal-on-fog: #b3330a;
+        --container-red: #8f4a40;
+        --container-blue: #46687f;
+        --container-green: #5c7a66;
+        --container-brown: #7d6350;
+        --surround: #0c1013;
+        /* Type: the type-scale tool at a perfect fourth for reading on a laptop, scaled up for the 1920 canvas. */
+        --step-note: 1.625rem;
+        --step-0: 2rem;
+        --step-1: 2.5rem;
+        --step-2: 3.25rem;
+        --step-3: 4.5rem;
+        --step-4: 6rem;
+        --step-numeral: 17rem;
+        --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        --font-stencil:
+          Stencil, 'Bahnschrift SemiBold Condensed', 'Arial Narrow', Impact, sans-serif;
+        /* Space, by role. */
+        --space-hair: 2px;
+        --space-gap: 24px;
+        --space-block: 48px;
+        --space-margin: 120px;
+        --space-top: 168px;
+        --space-foot: 144px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font-size: 16px;
+        background: var(--surround);
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-variant-numeric: tabular-nums;
+      }
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .slide {
+        /* Fit the window in CSS, not in script: a check that resizes the window then reads the page at once would see the old size. */
+        zoom: min(calc(100vw / 1920px), calc(100vh / 1080px));
+        flex: none;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        scroll-snap-align: center;
+        overflow: hidden;
+        padding: var(--space-top) var(--space-margin) var(--space-foot);
+        font-size: var(--step-0);
+        line-height: 1.35;
+        display: flex;
+        flex-direction: column;
+        background: var(--ground);
+        color: var(--ink);
+      }
+      .fog {
+        --ground: var(--fog);
+        --ink: var(--fog-ink);
+        --ink-soft: var(--fog-ink-soft);
+        --mark: var(--fog-mark);
+        --accent: var(--signal-on-fog);
+        --line: var(--fog-ink);
+      }
+      .slate {
+        --ground: var(--slate);
+        --ink: var(--dark-ink);
+        --ink-soft: var(--dark-ink-soft);
+        --mark: var(--dark-mark);
+        --accent: var(--signal);
+        --line: var(--dark-ink);
+      }
+      .asphalt {
+        --ground: var(--asphalt);
+        --ink: var(--dark-ink);
+        --ink-soft: var(--dark-ink-soft);
+        --mark: var(--dark-mark);
+        --accent: var(--signal);
+        --line: var(--dark-ink);
+      }
+
+      /* The frame, the same on every slide: running head with the logo corner, and the folio. */
+      .runhead {
+        position: absolute;
+        top: 56px;
+        left: var(--space-margin);
+        right: var(--space-margin);
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: var(--space-hair) solid var(--line);
+        padding-bottom: 20px;
+        box-sizing: content-box;
+      }
+      .runhead p {
+        margin: 0;
+        font-family: var(--font-stencil);
+        font-size: var(--step-note);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .mark {
+        display: grid;
+        grid-template-columns: repeat(3, 28px);
+        gap: 4px;
+      }
+      .mark i {
+        display: block;
+        width: 28px;
+        height: 20px;
+        background: var(--ink);
+      }
+      .mark i:nth-child(2) {
+        background: var(--accent);
+      }
+      .folio {
+        position: absolute;
+        right: var(--space-margin);
+        bottom: 56px;
+        margin: 0;
+        font-family: var(--font-stencil);
+        font-size: var(--step-1);
+        letter-spacing: 0.12em;
+        color: var(--ink);
+      }
+      .bay {
+        position: absolute;
+        left: var(--space-margin);
+        bottom: 56px;
+        margin: 0;
+        font-family: var(--font-stencil);
+        font-size: var(--step-note);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      ul {
+        margin: 0;
+      }
+      .stencil {
+        font-family: var(--font-stencil);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
+      .sentence {
+        font-size: var(--step-3);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        max-width: 24ch;
+      }
+      .lead {
+        font-size: var(--step-1);
+        line-height: 1.3;
+      }
+      .soft {
+        color: var(--ink-soft);
+      }
+      .note {
+        font-size: var(--step-note);
+        line-height: 1.35;
+        color: var(--ink-soft);
+      }
+      .source {
+        font-size: var(--step-note);
+        line-height: 1.3;
+        color: var(--ink-soft);
+        border-top: var(--space-hair) solid var(--mark);
+        padding-top: 14px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-block);
+      }
+      .split {
+        display: flex;
+        gap: 96px;
+        align-items: flex-start;
+        flex: 1;
+      }
+
+      /* 1. Cover */
+      .hazard {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 40px;
+        background: repeating-linear-gradient(
+          -45deg,
+          var(--signal) 0 36px,
+          var(--asphalt) 36px 72px
+        );
+      }
+      .cut {
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          #000 0 46%,
+          transparent 46% 50%,
+          #000 50% 100%
+        );
+        mask-image: linear-gradient(to bottom, #000 0 46%, transparent 46% 50%, #000 50% 100%);
+      }
+      .cover-title {
+        font-weight: 800;
+        font-size: var(--step-4);
+        line-height: 1;
+        margin-top: 24px;
+      }
+      .cover-year {
+        font-weight: 800;
+        font-size: var(--step-numeral);
+        line-height: 0.85;
+        color: var(--accent);
+        margin-top: 8px;
+      }
+      .yard {
+        position: absolute;
+        right: var(--space-margin);
+        top: 168px;
+        display: grid;
+        grid-template-columns: repeat(3, 150px);
+        gap: 6px;
+      }
+      .yard i {
+        display: block;
+        width: 150px;
+        height: 66px;
+        background-image: repeating-linear-gradient(
+          90deg,
+          rgb(0 0 0 / 0.16) 0 5px,
+          transparent 5px 14px
+        );
+      }
+      .yard .a {
+        background-color: var(--container-red);
+      }
+      .yard .b {
+        background-color: var(--container-blue);
+      }
+      .yard .c {
+        background-color: var(--container-green);
+      }
+      .yard .d {
+        background-color: var(--container-brown);
+      }
+
+      /* 2. Summary */
+      .findings {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .finding {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        align-items: center;
+        background: color-mix(in srgb, var(--fog-ink) 8%, var(--fog));
+        border: var(--space-hair) solid var(--fog-ink);
+      }
+      .finding .id {
+        font-family: var(--font-stencil);
+        font-size: var(--step-1);
+        letter-spacing: 0.12em;
+        padding: 0 28px;
+        border-right: var(--space-hair) solid var(--fog-ink);
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+      }
+      .finding p {
+        padding: 20px 32px;
+        font-size: var(--step-1);
+        line-height: 1.2;
+        font-weight: 600;
+      }
+      .means {
+        border-left: 10px solid var(--signal-on-fog);
+        padding-left: 32px;
+        font-size: var(--step-1);
+        line-height: 1.3;
+        max-width: 52ch;
+      }
+
+      /* Charts, drawn from the numbers: columns from zero, each labelled with its value and year. */
+      .chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 48px;
+        height: 440px;
+        border-bottom: 4px solid var(--line);
+        padding: 0 24px;
+        width: 1060px;
+        flex: none;
+      }
+      .col {
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: stretch;
+        height: 100%;
+        position: relative;
+      }
+      .col .v {
+        font-size: var(--step-1);
+        font-weight: 700;
+        text-align: center;
+        padding-bottom: 12px;
+      }
+      .col .bar {
+        background: var(--mark);
+      }
+      .col.now .bar {
+        background: var(--accent);
+      }
+      .col.now .v {
+        font-weight: 800;
+      }
+      .years {
+        display: flex;
+        gap: 48px;
+        padding: 14px 24px 0;
+        width: 1060px;
+        flex: none;
+      }
+      .years span {
+        width: 150px;
+        text-align: center;
+        font-size: var(--step-0);
+        font-weight: 600;
+      }
+      .years span:last-child {
+        font-weight: 800;
+      }
+      .aside {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        flex: 1;
+      }
+      .aside .lead {
+        max-width: 24ch;
+      }
+
+      /* 5. Key figure */
+      .keyfig {
+        display: flex;
+        align-items: baseline;
+        gap: 40px;
+      }
+      .keyfig .numeral {
+        font-size: 14rem;
+        line-height: 0.85;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+      }
+      .keyfig .unit {
+        font-size: var(--step-3);
+        font-weight: 400;
+        line-height: 1.05;
+      }
+      .versus {
+        display: flex;
+        gap: 48px;
+        align-items: center;
+      }
+      .versus .was {
+        font-size: var(--step-2);
+        font-weight: 700;
+      }
+
+      /* 6. Table */
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: var(--step-1);
+      }
+      caption {
+        text-align: left;
+        padding-bottom: 12px;
+        font-size: var(--step-note);
+        color: var(--ink-soft);
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 5px 24px;
+        border-bottom: var(--space-hair) solid var(--mark);
+      }
+      th {
+        font-family: var(--font-stencil);
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: var(--step-0);
+        border-bottom: 4px solid var(--line);
+      }
+      td.n,
+      th.n {
+        text-align: right;
+      }
+      tr.total th,
+      tr.total td {
+        border-top: 4px solid var(--line);
+        border-bottom: none;
+        font-weight: 800;
+      }
+      td.up {
+        font-weight: 800;
+      }
+
+      /* 7. Next year */
+      .plans {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .plan {
+        display: grid;
+        grid-template-columns: 1fr 440px;
+        gap: 48px;
+        border: var(--space-hair) solid var(--ink);
+        padding: 24px 36px;
+        align-items: center;
+      }
+      .plan h3 {
+        font-size: var(--step-1);
+        line-height: 1.15;
+        font-weight: 700;
+      }
+      .plan p {
+        font-size: var(--step-0);
+        line-height: 1.3;
+        color: var(--ink-soft);
+      }
+      .plan .when {
+        font-family: var(--font-stencil);
+        font-size: var(--step-1);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        text-align: right;
+      }
+
+      /* 8. Method */
+      .terms {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 64px;
+      }
+      .terms div {
+        border-top: 4px solid var(--line);
+        padding-top: 18px;
+      }
+      .terms h3 {
+        font-family: var(--font-stencil);
+        font-weight: 400;
+        font-size: var(--step-0);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .terms p {
+        font-size: var(--step-0);
+        line-height: 1.35;
+        margin-top: 8px;
+        color: var(--ink-soft);
+      }
+
+      /* 9. Contact */
+      .reach {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .reach p {
+        font-size: var(--step-2);
+        line-height: 1.2;
+      }
+      .reach .stencil {
+        font-size: var(--step-note);
+        color: var(--ink-soft);
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .notes {
+        display: none;
+      }
+      @page {
+        size: 1920px 1080px;
+        margin: 0;
+      }
+      @media print {
+        html,
+        body {
+          background: none;
+          overflow: visible;
+          height: auto;
+        }
+        .deck {
+          display: block;
+        }
+        .slide {
+          zoom: 1;
+          break-after: page;
+        }
+        .slide:last-child {
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <!-- 1. Name the report and state its conclusion -->
+      <section class="slide asphalt" data-swash-id="cover" aria-label="Cover">
+        <header class="runhead">
+          <p>Port of Calder</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="yard" aria-hidden="true">
+          <i class="a"></i><i class="b"></i><i class="c"></i> <i class="d"></i><i class="a"></i
+          ><i class="b"></i> <i class="c"></i><i class="d"></i><i class="a"></i>
+        </div>
+        <h1 class="stencil cover-title cut">Annual report</h1>
+        <p
+          class="stencil cover-year cut"
+          data-swash-sample="figure"
+          data-swash-needs="the reporting year"
+        >
+          2026
+        </p>
+        <p
+          class="sentence"
+          style="margin-top: auto; margin-bottom: 48px; font-size: var(--step-2); max-width: 30ch"
+        >
+          A busier port, a safer one, and one ship in five now on shore power.
+        </p>
+        <div class="hazard" aria-hidden="true"></div>
+        <aside class="notes" hidden>
+          The cover states the conclusion, so a reader who stops here still has it.
+        </aside>
+      </section>
+
+      <!-- 2. Give the conclusion and what it means, before any evidence -->
+      <section class="slide fog" data-swash-id="summary" aria-label="The year in brief">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 40px; flex: 1">
+          <h2 class="sentence" style="max-width: 26ch">
+            In 2026 the port handled more cargo with fewer injuries and cleaner berths.
+          </h2>
+          <div
+            class="findings"
+            data-swash-sample="figure"
+            data-swash-needs="the year's measured results, from the pages that follow"
+          >
+            <div class="finding">
+              <span class="id">Bay 1</span>
+              <p>Cargo rose 8% to 6.4 million tonnes.</p>
+            </div>
+            <div class="finding">
+              <span class="id">Bay 2</span>
+              <p>Lost-time injuries fell by a third, from 21 to 14.</p>
+            </div>
+            <div class="finding">
+              <span class="id">Bay 3</span>
+              <p>One berth call in five used shore power, up from one in twenty.</p>
+            </div>
+          </div>
+          <p class="means">
+            <strong>What it means:</strong> growth did not cost safety, and 2027 puts quay repair
+            first.
+          </p>
+        </div>
+        <p class="bay">The year in brief</p>
+        <p class="folio">02 / 09</p>
+      </section>
+
+      <!-- 3. Finding 1: cargo -->
+      <section class="slide fog" data-swash-id="cargo" aria-label="Cargo handled">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 28px; flex: 1">
+          <h2 class="sentence" style="max-width: 34ch">
+            Cargo grew 8% to 6.4 million tonnes, the biggest year in five.
+          </h2>
+          <div class="split" style="gap: 80px; align-items: flex-end">
+            <figure
+              data-swash-sample="figure"
+              data-swash-needs="the terminal records for cargo handled, 2022 to 2026"
+            >
+              <div
+                class="chart"
+                role="img"
+                aria-label="Cargo handled, million tonnes: 5.3 in 2022, 5.5 in 2023, 5.7 in 2024, 5.9 in 2025, 6.4 in 2026"
+              >
+                <div class="col" style="--v: 0.83">
+                  <span class="v">5.3</span><span class="bar" style="height: 273px"></span>
+                </div>
+                <div class="col" style="--v: 0.86">
+                  <span class="v">5.5</span><span class="bar" style="height: 284px"></span>
+                </div>
+                <div class="col">
+                  <span class="v">5.7</span><span class="bar" style="height: 294px"></span>
+                </div>
+                <div class="col">
+                  <span class="v">5.9</span><span class="bar" style="height: 304px"></span>
+                </div>
+                <div class="col now">
+                  <span class="v">6.4</span><span class="bar" style="height: 330px"></span>
+                </div>
+              </div>
+              <div class="years">
+                <span>2022</span><span>2023</span><span>2024</span><span>2025</span
+                ><span>2026</span>
+              </div>
+            </figure>
+            <div class="aside">
+              <p class="lead">
+                Cargo handled, million tonnes a year, all terminals. Columns start at zero.
+              </p>
+              <p class="note">
+                Container volume rose 14%; bulk cargo was flat. The new cranes at Berth 4 came into
+                use in March.
+              </p>
+            </div>
+          </div>
+          <p class="source" style="margin-top: auto">
+            Source: Port of Calder terminal records, 2022 to 2026. Sample data.
+          </p>
+        </div>
+        <p class="bay">Bay 1 / Cargo</p>
+        <p class="folio">03 / 09</p>
+      </section>
+
+      <!-- 4. Finding 2: safety -->
+      <section class="slide slate" data-swash-id="safety" aria-label="Lost-time injuries">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 28px; flex: 1">
+          <h2 class="sentence" style="max-width: 34ch">
+            Lost-time injuries fell by a third once night shifts had a second supervisor.
+          </h2>
+          <div class="split" style="gap: 80px; align-items: flex-end">
+            <figure
+              data-swash-sample="figure"
+              data-swash-needs="the safety log for lost-time injuries, 2022 to 2026"
+            >
+              <div
+                class="chart"
+                role="img"
+                aria-label="Lost-time injuries: 27 in 2022, 25 in 2023, 21 in 2024, 21 in 2025, 14 in 2026"
+              >
+                <div class="col">
+                  <span class="v">27</span><span class="bar" style="height: 330px"></span>
+                </div>
+                <div class="col">
+                  <span class="v">25</span><span class="bar" style="height: 306px"></span>
+                </div>
+                <div class="col">
+                  <span class="v">21</span><span class="bar" style="height: 257px"></span>
+                </div>
+                <div class="col">
+                  <span class="v">21</span><span class="bar" style="height: 257px"></span>
+                </div>
+                <div class="col now">
+                  <span class="v">14</span><span class="bar" style="height: 171px"></span>
+                </div>
+              </div>
+              <div class="years">
+                <span>2022</span><span>2023</span><span>2024</span><span>2025</span
+                ><span>2026</span>
+              </div>
+            </figure>
+            <div class="aside">
+              <p class="lead">
+                Injuries that kept someone from their next shift, a year. Columns start at zero.
+              </p>
+              <p class="note">
+                The second night supervisor started in January 2026. Near-miss reports rose over the
+                same year, which is what we asked for.
+              </p>
+            </div>
+          </div>
+          <p class="source" style="margin-top: auto">
+            Source: Port of Calder safety log, 2022 to 2026. Sample data.
+          </p>
+        </div>
+        <p class="bay">Bay 2 / Safety</p>
+        <p class="folio">04 / 09</p>
+      </section>
+
+      <!-- 5. Finding 3: shore power, one number with its comparison -->
+      <section class="slide asphalt" data-swash-id="shore" aria-label="Shore power">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 28px; flex: 1">
+          <h2 class="sentence" style="max-width: 34ch">
+            One berth call in five now runs on shore power, with the ship's engines off.
+          </h2>
+          <div
+            class="keyfig"
+            data-swash-sample="figure"
+            data-swash-needs="shore-power connections as a share of berth calls, 2025 and 2026, from the berth log"
+          >
+            <span class="numeral">1 in 5</span>
+            <span class="unit">berth calls</span>
+          </div>
+          <div class="versus">
+            <span class="was soft">up from 1 in 20 in 2025</span>
+          </div>
+          <p class="lead" style="max-width: 40ch">
+            That is four times as many calls with the engines off, and the quiet is noticeable from
+            the town side of the harbour.
+          </p>
+          <p class="source" style="margin-top: auto">
+            Source: Port of Calder berth log, 2025 and 2026. A call counts when the ship drew shore
+            power for an hour or more. Sample data.
+          </p>
+        </div>
+        <p class="bay">Bay 3 / Shore power</p>
+        <p class="folio">05 / 09</p>
+      </section>
+
+      <!-- 6. Where the money went -->
+      <section class="slide fog" data-swash-id="money" aria-label="Where the money went">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 28px; flex: 1">
+          <h2 class="sentence" style="max-width: 34ch">
+            Most of the £74.0m went on running the port; shore power grew fastest.
+          </h2>
+          <table
+            data-swash-sample="figure"
+            data-swash-needs="the audited outturn by area, 2026 and 2025"
+          >
+            <caption>
+              Spend by area, £ million. Change is against 2025.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col" class="n">2026</th>
+                <th scope="col" class="n">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th
+                  scope="row"
+                  style="
+                    font-family: var(--font-body);
+                    text-transform: none;
+                    letter-spacing: 0;
+                    font-weight: 600;
+                    font-size: var(--step-1);
+                    border-bottom: var(--space-hair) solid var(--mark);
+                  "
+                >
+                  Operations
+                </th>
+                <td class="n">41.5</td>
+                <td class="n">+2.0</td>
+              </tr>
+              <tr>
+                <th
+                  scope="row"
+                  style="
+                    font-family: var(--font-body);
+                    text-transform: none;
+                    letter-spacing: 0;
+                    font-weight: 600;
+                    font-size: var(--step-1);
+                    border-bottom: var(--space-hair) solid var(--mark);
+                  "
+                >
+                  Dredging
+                </th>
+                <td class="n">12.4</td>
+                <td class="n">+0.6</td>
+              </tr>
+              <tr>
+                <th
+                  scope="row"
+                  style="
+                    font-family: var(--font-body);
+                    text-transform: none;
+                    letter-spacing: 0;
+                    font-weight: 600;
+                    font-size: var(--step-1);
+                    border-bottom: var(--space-hair) solid var(--mark);
+                  "
+                >
+                  Quay repair
+                </th>
+                <td class="n">9.1</td>
+                <td class="n">−1.2</td>
+              </tr>
+              <tr>
+                <th
+                  scope="row"
+                  style="
+                    font-family: var(--font-body);
+                    text-transform: none;
+                    letter-spacing: 0;
+                    font-weight: 600;
+                    font-size: var(--step-1);
+                    border-bottom: var(--space-hair) solid var(--mark);
+                  "
+                >
+                  Shore power
+                </th>
+                <td class="n">7.8</td>
+                <td class="n up">+5.4</td>
+              </tr>
+              <tr>
+                <th
+                  scope="row"
+                  style="
+                    font-family: var(--font-body);
+                    text-transform: none;
+                    letter-spacing: 0;
+                    font-weight: 600;
+                    font-size: var(--step-1);
+                    border-bottom: var(--space-hair) solid var(--mark);
+                  "
+                >
+                  Safety and training
+                </th>
+                <td class="n">3.2</td>
+                <td class="n">+1.1</td>
+              </tr>
+              <tr class="total">
+                <th
+                  scope="row"
+                  style="
+                    font-family: var(--font-body);
+                    text-transform: none;
+                    letter-spacing: 0;
+                    font-weight: 800;
+                    font-size: var(--step-1);
+                    border-bottom: none;
+                  "
+                >
+                  Total
+                </th>
+                <td class="n">74.0</td>
+                <td class="n">+7.9</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="source" style="margin-top: auto">
+            Source: Port of Calder audited accounts, 2026. Rounded to £0.1m. Sample data.
+          </p>
+        </div>
+        <p class="bay">The money</p>
+        <p class="folio">06 / 09</p>
+      </section>
+
+      <!-- 7. What happens next, and who answers for it -->
+      <section class="slide slate" data-swash-id="next" aria-label="What happens in 2027">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 36px; flex: 1">
+          <h2 class="sentence" style="max-width: 30ch">
+            In 2027 quay repair comes first, then more berths on shore power.
+          </h2>
+          <div
+            class="plans"
+            data-swash-sample="figure"
+            data-swash-needs="the commitments, dates and owners agreed by the board"
+          >
+            <div class="plan">
+              <div>
+                <h3>Relay the quay at Berths 2 and 3</h3>
+                <p>Behind plan this year; the money is now set aside.</p>
+              </div>
+              <p class="when">By September</p>
+            </div>
+            <div class="plan">
+              <div>
+                <h3>Connect Berths 5 and 6 to shore power</h3>
+                <p>Reaches the container ships that call most often.</p>
+              </div>
+              <p class="when">By December</p>
+            </div>
+            <div class="plan">
+              <div>
+                <h3>Keep a second supervisor on every night shift</h3>
+                <p>Reported to the board each quarter.</p>
+              </div>
+              <p class="when">All year</p>
+            </div>
+          </div>
+        </div>
+        <div class="hazard" aria-hidden="true" style="height: 24px"></div>
+        <p class="bay">What happens next</p>
+        <p class="folio">07 / 09</p>
+      </section>
+
+      <!-- 8. For those who check: how the figures were made -->
+      <section class="slide fog" data-swash-id="method" aria-label="How the figures were made">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 36px; flex: 1">
+          <h2 class="sentence" style="max-width: 30ch">
+            How these figures were made, for anyone who wants to check them.
+          </h2>
+          <div class="terms">
+            <div>
+              <h3>Cargo handled</h3>
+              <p>Tonnes lifted onto or off a ship at any terminal in the calendar year.</p>
+            </div>
+            <div>
+              <h3>Lost-time injury</h3>
+              <p>
+                An injury that kept the person from their next shift, counted on the day it
+                happened.
+              </p>
+            </div>
+            <div>
+              <h3>Shore-power call</h3>
+              <p>
+                A ship that connected and drew power for an hour or more, as a share of all berth
+                calls.
+              </p>
+            </div>
+            <div>
+              <h3>Spend</h3>
+              <p>
+                Audited outturn for the financial year, rounded to the nearest £0.1m, with no
+                allocation of shared costs.
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="bay">Method</p>
+        <p class="folio">08 / 09</p>
+      </section>
+
+      <!-- 9. Where to go next -->
+      <section class="slide asphalt" data-swash-id="reach" aria-label="Where to find the data">
+        <header class="runhead">
+          <p>Port of Calder / Annual report 2026</p>
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="stack" style="gap: 56px; flex: 1">
+          <h2 class="sentence" style="max-width: 24ch">Where to find the data and who to ask.</h2>
+          <div class="reach">
+            <p><span class="stencil">Data tables</span>calder-port.example/report-2026</p>
+            <p><span class="stencil">Questions</span>calder-port.example/contact</p>
+            <p><span class="stencil">Next report</span>March 2028</p>
+          </div>
+        </div>
+        <div class="hazard" aria-hidden="true"></div>
+        <p class="folio" style="bottom: 72px">09 / 09</p>
+      </section>
+    </main>
+  </body>
+</html>

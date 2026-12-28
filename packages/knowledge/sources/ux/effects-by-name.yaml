@@ -1,0 +1,19 @@
+sources:
+  - id: mdn-css-backdrop-filter
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
+    title: backdrop-filter
+    licence: quote
+    read: 2026-12-11
+    informed: backdrop-filter for glass and frosted effects
+  - id: mdn-css-mask-image
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image
+    title: mask-image
+    licence: quote
+    read: 2026-12-11
+    informed: masks and inline SVG images for textures and ornaments
+  - id: mdn-css-keyframes
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes
+    title: '@keyframes'
+    licence: quote
+    read: 2026-12-11
+    informed: keyframe animations for entrance and cursor effects

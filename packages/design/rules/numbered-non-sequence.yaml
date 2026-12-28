@@ -1,0 +1,12 @@
+id: numbered-non-sequence
+family: named-defaults
+tier: style
+budgetPer: page
+statement: Number labels on items that are not a real sequence are a common default of generated design; they need a reason.
+guidance: Number things when the order matters, such as steps, and put them in an ordered list. Numbers on anything else need a reason, recorded before building.
+why: Numbers on features or cards that have no order suggest a sequence that is not there, and are a common default of generated design.
+params:
+  maximum: 0
+detectors:
+  - { id: html-number-label, kind: static, formats: [html] }
+exceptions: with-reason

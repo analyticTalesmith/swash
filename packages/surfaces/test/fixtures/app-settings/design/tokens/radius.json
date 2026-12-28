@@ -1,0 +1,19 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      },
+      "$description": "Corners of fields and buttons."
+    },
+    "panel": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Corners of settings group panels."
+    }
+  }
+}

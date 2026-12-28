@@ -1,0 +1,19 @@
+sources:
+  - id: w3c-annotation-model
+    url: https://www.w3.org/TR/annotation-model/
+    title: Web Annotation Data Model
+    licence: quote
+    read: 2026-12-11
+    informed: 'text-quote selectors with prefix and suffix, annotation bodies and replies'
+  - id: hypothesis-fuzzy-anchoring
+    url: https://web.hypothes.is/blog/fuzzy-anchoring/
+    title: Fuzzy Anchoring
+    licence: facts-only
+    read: 2026-12-11
+    informed: anchoring by quoted text with a fuzzy fallback when the document changes
+  - id: adobe-add-comments
+    url: https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/add-comments.html
+    title: Add comments in callouts in Acrobat
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'markup on a PDF synced with a comments list, replies and status'

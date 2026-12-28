@@ -1,0 +1,10 @@
+id: fits-the-canvas
+tier: guard
+statement: On a fixed canvas, such as a slide or a social image, all the content sits inside the canvas.
+guidance: Size the artifact to the canvas exactly and design inside it; cut, shrink or split what does not fit rather than letting it scroll or run past an edge.
+why: A slide or an image is shown whole at one size, so content past its edge is cut off or never seen, and nobody scrolls a slide.
+params:
+  canvases: []
+detectors:
+  - { id: rendered-fits-canvas, kind: rendered, formats: [] }
+exceptions: with-reason

@@ -1,0 +1,25 @@
+sources:
+  - id: ably-collaborative-ux-best-practices
+    url: https://ably.com/blog/collaborative-ux-best-practices
+    title: 'Collaboration is futile without these UX best-practices'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'avatar stacks, live cursors with names, and field locking versus live edits'
+  - id: liveblocks-presence
+    url: https://liveblocks.io/docs/use-cases/presence
+    title: 'Presence'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'presence data, avatar stacks and live cursors and how presence leaves on disconnect'
+  - id: figma-how-figmas-multiplayer-technology-works
+    url: https://www.figma.com/blog/how-figmas-multiplayer-technology-works/
+    title: 'How Figma’s multiplayer technology works'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'concurrent editing without locks, resolved per property'
+  - id: webdev-offline-ux-design-guidelines
+    url: https://web.dev/articles/offline-ux-design-guidelines?hl=en
+    title: 'Offline UX design guidelines'
+    licence: quote
+    read: 2026-12-11
+    informed: 'telling people when the connection is lost and when it is back'

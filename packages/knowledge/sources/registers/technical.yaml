@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-monospaced-font
+    url: https://en.wikipedia.org/wiki/Monospaced_font
+    title: Monospaced font
+    licence: quote
+    read: 2026-12-11
+    informed: 'monospace for code and identifiers, and aligned columns'
+  - id: mdn-css-font-variant-numeric
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric
+    title: font-variant-numeric
+    licence: quote
+    read: 2026-12-11
+    informed: 'tabular figures so numbers line up in columns'
+  - id: nng-dashboards-preattentive
+    url: https://www.nngroup.com/articles/dashboards-preattentive/
+    title: 'Dashboards: Making Charts and Graphs Easier to Understand'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'dense dashboards for experts and colour reserved for meaning'
+  - id: primer-content
+    url: https://primer.style/product/getting-started/foundations/content/
+    title: Content
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'exact, plain wording in a developer tool'

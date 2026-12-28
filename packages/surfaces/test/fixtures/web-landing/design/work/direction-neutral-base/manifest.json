@@ -1,0 +1,9 @@
+{
+  "id": "direction-neutral-base",
+  "stage": "direction",
+  "medium": "web",
+  "canvas": "phone",
+  "aesthetic": "neutral-base",
+  "register": "functional",
+  "seed": 3
+}

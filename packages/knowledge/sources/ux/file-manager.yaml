@@ -1,0 +1,25 @@
+sources:
+  - id: mslearn-breadcrumbbar
+    url: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/breadcrumbbar
+    title: BreadcrumbBar
+    licence: quote
+    read: 2026-12-11
+    informed: collapsing an overflowing breadcrumb path into a menu at its root end
+  - id: mslearn-selection-modes
+    url: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/selection-modes
+    title: Selection mode
+    licence: quote
+    read: 2026-12-11
+    informed: Shift range selection and Ctrl toggle selection in lists and grids
+  - id: nng-drag-drop
+    url: https://www.nngroup.com/articles/drag-drop/
+    title: 'Drag-and-Drop: How to Design for Ease of Use'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'dropping onto a target versus between items, and distinct drop indicators while dragging'
+  - id: nng-breadcrumbs
+    url: https://www.nngroup.com/articles/breadcrumbs/
+    title: 'Breadcrumbs: 11 Design Guidelines for Desktop and Mobile'
+    licence: facts-only
+    read: 2026-12-11
+    informed: breadcrumb trails as hierarchy navigation for deep folder paths

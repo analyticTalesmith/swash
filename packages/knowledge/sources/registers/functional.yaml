@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-form-follows-function
+    url: https://en.wikipedia.org/wiki/Form_follows_function
+    title: Form follows function
+    licence: quote
+    read: 2026-12-11
+    informed: 'the look as a result of purpose rather than a goal of its own'
+  - id: nng-aesthetic-minimalist-design
+    url: https://www.nngroup.com/articles/aesthetic-minimalist-design/
+    title: 'Aesthetic and Minimalist Design (Usability Heuristic #8)'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'removing elements that do not support the task'
+  - id: nng-consistency-and-standards
+    url: https://www.nngroup.com/articles/consistency-and-standards/
+    title: 'Maintain Consistency and Adhere to Standards (Usability Heuristic #4)'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'inconsistency between screens that makes people relearn'
+  - id: nng-ten-usability-heuristics
+    url: https://www.nngroup.com/articles/ten-usability-heuristics/
+    title: 10 Usability Heuristics for User Interface Design
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'feedback that confirms an action, plain words and recovering from errors'

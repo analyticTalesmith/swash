@@ -1,0 +1,4 @@
+{
+  "media": ["app"],
+  "pages": [{ "id": "settings", "title": "Settings", "file": "settings.html" }]
+}

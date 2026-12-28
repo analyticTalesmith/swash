@@ -1,0 +1,11 @@
+id: slider-level-holds
+tier: guard
+statement: No level of a page's sliders, and no combination offered with them, breaks the page.
+guidance: Look at both ends of every slider and at every combination; where text loses contrast, runs into other text or no longer fits, change that level's values or set what goes with them, such as the text color on a darker ground.
+why: A person plays by trying the ends, and one they like must be one they can keep.
+params:
+  overlapShare: 0.3333
+  minimumOverlapPx: 4
+detectors:
+  - { id: rendered-slider-level-holds, kind: rendered, formats: [] }
+exceptions: with-reason

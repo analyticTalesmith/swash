@@ -1,0 +1,19 @@
+sources:
+  - id: wikipedia-chromatic-aberration
+    url: https://en.wikipedia.org/wiki/Chromatic_aberration
+    title: Chromatic aberration
+    licence: quote
+    read: 2026-12-11
+    informed: colour fringes along edges from channels failing to align
+  - id: wikipedia-glitch-art
+    url: https://en.wikipedia.org/wiki/Glitch_art
+    title: Glitch art
+    licence: quote
+    read: 2026-12-11
+    informed: 'digital glitch aesthetics, including channel shifts'
+  - id: csstricks-glitch-effect-text-images-svg
+    url: https://css-tricks.com/glitch-effect-text-images-svg/
+    title: Glitch Effect on Text / Images / SVG
+    licence: facts-only
+    read: 2026-12-11
+    informed: building a channel-offset glitch on text and images in CSS

@@ -1,0 +1,12 @@
+id: content-fits
+tier: guard
+statement: Text and controls fit their boxes at every width.
+guidance: Size boxes to their content; let text wrap, let long words break (overflow-wrap), and use logical properties such as margin-inline so right-to-left text lays out too.
+why: Real names, addresses and translations run longer than sample text; when a box cuts them off or pushes the page sideways, people lose information or have to scroll to read it.
+params:
+  longFactor: 2
+  longWordCharacters: 24
+  translationFactor: 1.4
+detectors:
+  - { id: rendered-content-overflow, kind: rendered, formats: [] }
+exceptions: with-reason

@@ -1,0 +1,126 @@
+{
+  "color": {
+    "$type": "color",
+    "teal": {
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.5176, 0.5176],
+          "hex": "#008484"
+        },
+        "$description": "The teal 600 palette colour, inside the sRGB gamut; use the colour role tokens in code."
+      }
+    },
+    "ink": {
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.22, 0.02, 250]
+        },
+        "$description": "The ink 900 palette colour; use the colour role tokens in code."
+      }
+    },
+    "charcoal": {
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1922, 0.1804, 0.1608],
+          "hex": "#312e29"
+        },
+        "$description": "The warm charcoal palette colour; use the colour role tokens in code."
+      }
+    },
+    "stone": {
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3529, 0.3216, 0.2863],
+          "hex": "#5a5249"
+        },
+        "$description": "The warm stone palette colour; use the colour role tokens in code."
+      }
+    },
+    "timber": {
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4196, 0.3529, 0.2706],
+          "hex": "#6b5a45"
+        },
+        "$description": "The timber brown palette colour; use the colour role tokens in code."
+      }
+    },
+    "sand": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.949, 0.9255, 0.8824],
+          "hex": "#f2ece1"
+        },
+        "$description": "The pale sand palette colour; use the colour role tokens in code."
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9216, 0.8902, 0.8353],
+          "hex": "#ebe3d5"
+        },
+        "$description": "The sand panel palette colour; use the colour role tokens in code."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7961, 0.749, 0.6706],
+          "hex": "#cbbfab"
+        },
+        "$description": "The sand rule palette colour; use the colour role tokens in code."
+      }
+    },
+    "primary": {
+      "$value": "{color.teal.600}",
+      "$description": "The filled call to action, paired with on-primary at 4.53:1 contrast."
+    },
+    "foreground": {
+      "$value": "{color.charcoal.800}",
+      "$description": "Body text and headings on the page background at 11.50:1 and on surface at 10.61:1 contrast; also the shelf rail under the devices."
+    },
+    "muted": {
+      "$value": "{color.stone.600}",
+      "$description": "Secondary text such as the problem line, the proof line and the fine print, on the background at 6.52:1 and on surface at 6.02:1. Not for headings or the call to action."
+    },
+    "detail": {
+      "$value": "{color.timber.600}",
+      "$description": "Device icons and step numerals on the background at 5.63:1 and on surface at 5.19:1. Not for running text."
+    },
+    "background": {
+      "$value": "{color.sand.100}",
+      "$description": "The page background, paired with foreground at 11.50:1 contrast."
+    },
+    "surface": {
+      "$value": "{color.sand.200}",
+      "$description": "Flat panels on the page background, such as the steps panels."
+    },
+    "border": {
+      "$value": "{color.sand.400}",
+      "$description": "Thin rules between sections and around panels; decoration only, never the only edge of a control."
+    },
+    "link": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.452, 0.156, 256.5]
+      },
+      "$description": "Links on the page background at 6.39:1 contrast and surface at 5.90:1."
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [1, 0, 0]
+      },
+      "$description": "The call to action label on primary at 4.53:1 contrast."
+    },
+    "focus": {
+      "$value": "{color.link}",
+      "$description": "The focus outline on the page background at 6.39:1 contrast."
+    }
+  }
+}

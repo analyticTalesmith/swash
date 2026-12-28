@@ -1,0 +1,56 @@
+id: layout-rows-with-preview
+goal: A team's admin changes how the workspace works and leaves sure what was saved, with no one on the team surprised.
+order: ordered
+children:
+  - id: nav
+    goal: Let the admin move between Tally's main places and see they are in Settings.
+    weight: frame
+  - id: orient
+    goal: Say in one line which settings change Tally for everyone and which only for the admin.
+    for: new
+  - id: changes
+    goal: Let the admin make the changes they came for, each saved in the way its reach calls for.
+    weight: lead
+    order: unordered
+    form: rows that show each current value, opened to edit one at a time
+    why: a returning admin reads every setting at a glance and opens only the one they came to change
+    rejected: [every field open at once, a table of contents]
+    children:
+      - id: workspace
+        goal: Let the admin change what every member sees, see it as members will, and save it on purpose.
+        weight: lead
+        order: unordered
+        children:
+          - id: workspace-name
+            goal: Change the name every member and every invite shows.
+            form: a row with its value and Edit, opening to the field in place
+          - id: web-address
+            goal: Change the address other people use.
+            form: a row with its value and Edit, opening to the field in place
+          - id: save-bar
+            goal: Show that the open field is not yet saved, and hold Save and Cancel under it.
+            weight: frame
+          - id: preview
+            goal: Show how members will see the name and address before the change is saved.
+            aside: true
+            weight: detail
+            form: a preview card beside the rows on a wide screen, under them on a phone
+            why: the shipped settings guidance asks for a live preview of what other people will see
+      - id: personal
+        goal: Let the admin change what only they see, saved the moment it is flipped.
+        order: unordered
+        children:
+          - id: email-digests
+            goal: Turn email digests on or off.
+          - id: compact-display
+            goal: Turn compact display on or off.
+  - id: danger
+    goal: Keep what cannot be undone apart, at the end, so it is never pressed by mistake.
+    order: unordered
+    children:
+      - id: remove-members
+        goal: Remove every member, knowing it cannot be undone.
+      - id: delete-workspace
+        goal: Delete the workspace only after typing its name.
+        form: a dialog that asks for the typed name
+        why: the dialog stops everything else until the admin confirms or cancels

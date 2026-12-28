@@ -1,0 +1,19 @@
+sources:
+  - id: litmus-dark-mode-email-guide
+    url: https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers/
+    title: The Ultimate Guide to Dark Mode for Email Marketers
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'clients darken only light grounds, invert light and dark alike, or leave images alone; a transparent PNG with dark text needs an outline or a flattened ground'
+  - id: caniemail-image-svg
+    url: https://www.caniemail.com/features/image-svg/
+    title: Can I email - SVG image
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'SVG support is partial across clients; some rasterize it to a still bitmap'
+  - id: caniemail-css-at-font-face
+    url: https://www.caniemail.com/features/css-at-font-face/
+    title: Can I email - @font-face
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'web fonts reach only a minority of email clients; Outlook for Windows falls back'

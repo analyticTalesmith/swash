@@ -1,0 +1,11 @@
+{
+  "title": "Where the town's household waste went, one year",
+  "unit": "percent of tonnes",
+  "illustrative": true,
+  "rows": [
+    { "id": "recycled", "value": 42 },
+    { "id": "composted", "value": 18 },
+    { "id": "burned", "value": 27 },
+    { "id": "landfill", "value": 13 }
+  ]
+}

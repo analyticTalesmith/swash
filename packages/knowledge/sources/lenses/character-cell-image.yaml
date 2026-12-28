@@ -1,0 +1,25 @@
+sources:
+  - id: wikipedia-ascii-art
+    url: https://en.wikipedia.org/wiki/ASCII_art
+    title: ASCII art
+    licence: quote
+    read: 2026-12-11
+    informed: pictures built from text characters and tone from character density
+  - id: wikipedia-dot-matrix
+    url: https://en.wikipedia.org/wiki/Dot_matrix
+    title: Dot matrix
+    licence: quote
+    read: 2026-12-11
+    informed: 'images made from dots on a fixed grid, as on dot-matrix printers and displays'
+  - id: wikipedia-pixel-art
+    url: https://en.wikipedia.org/wiki/Pixel_art
+    title: Pixel art
+    licence: quote
+    read: 2026-12-11
+    informed: images built from visible square pixels
+  - id: smashing-8-inspiring-highlights-of-ascii-art
+    url: https://www.smashingmagazine.com/2009/01/8-inspiring-highlights-of-ascii-art/
+    title: Eight Inspiring Stories Of ASCII Art
+    licence: facts-only
+    read: 2026-12-11
+    informed: history and examples of images rendered as text characters

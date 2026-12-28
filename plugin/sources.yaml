@@ -1,0 +1,179 @@
+# The plugin's skills, their templates and its README. Written fresh as goals and reasons, from our own design and
+# the owner's direction; these are the outside works the guidance leans on, so its wording is compared with them.
+# Books and papers that cannot be fetched are listed too and are not compared: the judgment review covers them.
+# The library entries the skills point to carry their own registers.
+sources:
+  - id: wcag-dragging-movements
+    url: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
+    title: 'Understanding Success Criterion 2.5.7: Dragging Movements'
+    licence: quote
+    read: 2026-12-19
+    informed: 'design-start thinking core and design-system: a drag needs another way to do the same thing'
+  - id: wcag-target-size-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+    title: 'Understanding Success Criterion 2.5.8: Target Size (Minimum)'
+    licence: quote
+    read: 2026-12-19
+    informed: touch target sizes in the skills and the checks they run
+  - id: wcag-contrast-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+    title: 'Understanding Success Criterion 1.4.3: Contrast (Minimum)'
+    licence: quote
+    read: 2026-12-19
+    informed: text contrast in the skills and the checks they run
+  - id: wcag-non-text-contrast
+    url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+    title: 'Understanding Success Criterion 1.4.11: Non-text Contrast'
+    licence: quote
+    read: 2026-12-19
+    informed: figure marks, keys and interface boundaries
+  - id: google-design-md-spec
+    url: https://raw.githubusercontent.com/google-labs-code/design.md/main/docs/spec.md
+    title: DESIGN.md specification
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-system: the DESIGN.md sections and token groups the project file follows'
+  - id: nng-progressive-disclosure
+    url: https://www.nngroup.com/articles/progressive-disclosure/
+    title: Progressive Disclosure
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: order of reveal'
+  - id: nng-recognition-and-recall
+    url: https://www.nngroup.com/articles/recognition-and-recall/
+    title: Memory Recognition and Recall in User Interfaces
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: recognition over recall'
+  - id: nng-ten-usability-heuristics
+    url: https://www.nngroup.com/articles/ten-usability-heuristics/
+    title: 10 Usability Heuristics for User Interface Design
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core and revise: what a reviewer looks for'
+  - id: nng-minimize-cognitive-load
+    url: https://www.nngroup.com/articles/minimize-cognitive-load/
+    title: Minimize Cognitive Load to Maximize Usability
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: one beat or moment per unit'
+  - id: nng-inverted-pyramid
+    url: https://www.nngroup.com/articles/inverted-pyramid/
+    title: 'Inverted Pyramid: Writing for Comprehension'
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-document and design-publication: conclusion first'
+  - id: nng-how-users-read-on-the-web
+    url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+    title: How Users Read on the Web
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-document and design-publication: descriptive headings, scannable text'
+  - id: nng-icon-usability
+    url: https://www.nngroup.com/articles/icon-usability/
+    title: Icon Usability
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-figures and the picture steps: an icon needs a label'
+  - id: wikipedia-pictogram
+    url: https://en.wikipedia.org/wiki/Pictogram
+    title: Pictogram
+    licence: facts-only
+    read: 2026-12-19
+    informed: the picture steps in design-social-image, design-deck and design-explainer
+  - id: wikipedia-book-design
+    url: https://en.wikipedia.org/wiki/Book_design
+    title: Book design
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-publication: the parts of a book'
+  - id: wikipedia-imposition
+    url: https://en.wikipedia.org/wiki/Imposition
+    title: Imposition
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-publication: printing imposition'
+  - id: wikipedia-index-publishing
+    url: https://en.wikipedia.org/wiki/Index_(publishing)
+    title: Index (publishing)
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-publication: an index by subject against a contents list'
+  - id: sproutsocial-social-media-image-sizes-guide
+    url: https://sproutsocial.com/insights/social-media-image-sizes-guide/
+    title: The Ultimate Social Media Image Sizes Guide
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-social-image: canvas sizes and story safe areas'
+  - id: hootsuite-social-media-image-sizes-guide
+    url: https://blog.hootsuite.com/social-media-image-sizes-guide/
+    title: Social media image sizes for all networks
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-social-image: canvas sizes'
+  - id: wikipedia-cognitive-load
+    url: https://en.wikipedia.org/wiki/Cognitive_load
+    title: Cognitive load
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: the idea behind one beat or moment (Sweller, 1988; the paper itself is not fetched)'
+  - id: wikipedia-outcome-driven-innovation
+    url: https://en.wikipedia.org/wiki/Outcome-driven_innovation
+    title: Outcome-driven innovation
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: the job a person is doing (Christensen and others, 2016; Moesta, 2020; the books are not fetched)'
+  - id: wikipedia-eugene-schwartz
+    url: https://en.wikipedia.org/wiki/Eugene_Schwartz
+    title: Eugene Schwartz
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: stages of awareness (Schwartz, 1966; the book is not fetched)'
+  - id: deceptive-design-types
+    url: https://www.deceptive.design/types
+    title: Deceptive pattern types
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core and design-guards: the deceptive patterns the business goal rules out (Brignull, 2010 onward)'
+  - id: ftc-bringing-dark-patterns-to-light
+    url: https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf
+    title: Bringing Dark Patterns to Light (FTC staff report, 2022)
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: deceptive patterns (a PDF: save its text by hand to compare)'
+  - id: eu-digital-services-act
+    url: https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng
+    title: Digital Services Act, Regulation (EU) 2022/2065
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'design-start thinking core: article 25 on deceptive interface design'
+  - id: claude-prompting-best-practices
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    title: Prompting best practices for Claude
+    licence: facts-only
+    read: 2026-12-19
+    informed: 'how the skills are written: goals, reasons and examples rather than emphatic rules'
+  - id: microsoft-font-redistribution-faq
+    url: https://learn.microsoft.com/en-us/typography/fonts/font-faq
+    title: Microsoft Typography, Font redistribution FAQ
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'design-logo: logos may be made with the fonts Windows supplies, unless the application used is licensed for home, student or non-commercial use'
+  - id: sil-ofl-faq
+    url: https://openfontlicense.org/ofl-faq/
+    title: SIL Open Font License FAQ
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'design-logo: fonts under the OFL may be used in logos'
+  - id: nextjs-app-icons
+    url: https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons
+    title: Next.js, favicon, icon and apple-icon
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'design-build: the icon files a Next.js project turns into tags by itself'
+  - id: nextjs-generate-metadata
+    url: https://nextjs.org/docs/app/api-reference/functions/generate-metadata
+    title: Next.js, generateMetadata
+    licence: facts-only
+    read: 2026-12-25
+    informed: 'design-build: metadataBase makes a relative picture address a full one'

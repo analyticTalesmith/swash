@@ -1,0 +1,19 @@
+sources:
+  - id: nng-aesthetic-minimalist-design
+    url: https://www.nngroup.com/articles/aesthetic-minimalist-design/
+    title: 'Aesthetic and Minimalist Design (Usability Heuristic #8)'
+    licence: facts-only
+    read: 2026-12-11
+    informed: "removing elements that do not support the user's goals"
+  - id: nng-signal-noise-ratio
+    url: https://www.nngroup.com/articles/signal-noise-ratio/
+    title: Signal-to-Noise Ratio
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'raising signal and cutting noise, including repeated information'
+  - id: wikipedia-chartjunk
+    url: https://en.wikipedia.org/wiki/Chartjunk
+    title: Chartjunk
+    licence: quote
+    read: 2026-12-11
+    informed: decoration that adds nothing to the information

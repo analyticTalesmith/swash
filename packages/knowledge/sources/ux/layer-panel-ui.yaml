@@ -1,0 +1,19 @@
+sources:
+  - id: adobe-work-with-the-layers-panel
+    url: https://helpx.adobe.com/photoshop/desktop/create-manage-layers/get-started-layers/work-with-the-layers-panel.html
+    title: Use the Layers panel in Photoshop
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'visibility and lock toggles, layer order as stacking order, groups and selecting layers'
+  - id: wikipedia-layers-digital-image-editing
+    url: https://en.wikipedia.org/wiki/Layers_(digital_image_editing)
+    title: Layers (digital image editing)
+    licence: quote
+    read: 2026-12-11
+    informed: layers as a stack where list order sets what paints on top
+  - id: nng-drag-drop
+    url: https://www.nngroup.com/articles/drag-drop/
+    title: 'Drag-and-Drop: How to Design for Ease of Use'
+    licence: facts-only
+    read: 2026-12-11
+    informed: 'dropping into a target versus between items, used for nesting versus reordering'

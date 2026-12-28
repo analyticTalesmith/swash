@@ -1,0 +1,31 @@
+sources:
+  - id: webdev-sign-in-form-best-practices
+    url: https://web.dev/articles/sign-in-form-best-practices?hl=en
+    title: Sign-in form best practices
+    licence: quote
+    read: 2026-12-11
+    informed: single-page sign-in with email and password fields that keeps password-manager autofill working
+  - id: webdev-sign-up-form-best-practices
+    url: https://web.dev/articles/sign-up-form-best-practices?hl=en
+    title: Sign-up form best practices
+    licence: quote
+    read: 2026-12-11
+    informed: 'sign-up structure, federated login offered beside a password, and verification'
+  - id: webdev-passkey-form-autofill
+    url: https://web.dev/articles/passkey-form-autofill?hl=en
+    title: Sign in with a passkey through form autofill
+    licence: quote
+    read: 2026-12-11
+    informed: passkey sign-in offered through form autofill
+  - id: wcag-accessible-authentication-minimum
+    url: https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html
+    title: 'Understanding Success Criterion 3.3.8: Accessible Authentication (Minimum)'
+    licence: quote
+    read: 2026-12-11
+    informed: letting password managers fill and paste work, and codes that can be copied rather than retyped
+  - id: nist-sp800-63b
+    url: https://pages.nist.gov/800-63-4/sp800-63b.html
+    title: 'NIST SP 800-63B: Authentication and Authenticator Management'
+    licence: facts-only
+    read: 2026-12-11
+    informed: relative strength of passkeys, authenticator apps and text-message codes for two-factor setup
