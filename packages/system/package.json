@@ -12,7 +12,7 @@
     "@swash/knowledge": "0.1.0",
     "@swash/registry": "0.1.0",
     "culori": "4.0.2",
-    "postcss": "8.5.33",
+    "postcss": "8.5.35",
     "typescript": "6.0.3",
     "yaml": "2.9.1",
     "zod": "4.6.7"
