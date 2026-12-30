@@ -6,11 +6,11 @@ import { createServer, type AddressInfo } from 'node:net';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, type Browser, type Page } from 'playwright-core';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { verifyTool, type Verdict } from '@swash/checks';
 import { FILM_SCRIPT, filmTimes, VideoPlan } from '@swash/design';
 // @ts-expect-error The plugin's scripts are plain JavaScript with no types; they are read as the plugin ships them.
-import { connect, evaluate, startBrowser } from '../../plugin/scripts/lib/devtools.mjs';
+import { CANDIDATES, connect, evaluate, startBrowser } from '../../plugin/scripts/lib/devtools.mjs';
 import { makeFilm, planOf, removeFilms, withoutFfmpeg, type FilmFrame } from './film';
 
 // Steady, so halfway through the move is halfway there.
@@ -19,6 +19,7 @@ let browser: Browser;
 beforeAll(async () => {
   browser = await chromium.launch({ channel: 'msedge' });
 });
+afterEach(() => vi.unstubAllEnvs());
 afterAll(async () => {
   await browser.close();
   removeFilms();
@@ -224,6 +225,42 @@ it('gives a reason when the browser stops answering, or the page dies', async ()
     dying('Page.navigate', { url: 'chrome://crash' }).catch(() => {});
     await expect(waiting).rejects.toThrow('page crashed');
     await expect(evaluate(dying, '1', 4)).rejects.toThrow('page crashed');
+  } finally {
+    await browser.close();
+  }
+});
+
+it('says at once why a browser would not start', async () => {
+  // Node given a browser's options stops with "bad option", as a browser stops that cannot start.
+  const started = Date.now();
+  await expect(startBrowser(process.execPath)).rejects.toThrow(/could not start: .*bad option/);
+  expect(Date.now() - started).toBeLessThan(4000);
+});
+
+it('goes on to the next installed browser when one will not start', async () => {
+  // A browser named in the environment would be used instead of the list.
+  vi.stubEnv('SWASH_BROWSER', '');
+  const browser = await startBrowser(undefined, [], [process.execPath, ...CANDIDATES]);
+  try {
+    expect(await evaluate(await browser.openPage(), '1 + 1')).toBe(2);
+  } finally {
+    await browser.close();
+  }
+});
+
+it('gives the reason of every browser when none will start', async () => {
+  vi.stubEnv('SWASH_BROWSER', '');
+  const twice = [process.execPath, process.execPath];
+  const outcome = startBrowser(undefined, [], twice).catch((error: Error) => error.message);
+  expect(String(await outcome).match(/could not start: .*bad option/g)).toHaveLength(2);
+});
+
+it('keeps every open page on show, since a hidden one can wait many seconds for its picture', async () => {
+  const browser = await startBrowser();
+  try {
+    const pages = [await browser.openPage(), await browser.openPage(), await browser.openPage()];
+    const shown = pages.map((page) => evaluate(page, 'document.visibilityState'));
+    expect(await Promise.all(shown)).toEqual(['visible', 'visible', 'visible']);
   } finally {
     await browser.close();
   }

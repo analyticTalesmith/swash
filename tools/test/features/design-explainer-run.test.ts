@@ -21,7 +21,8 @@ const FIXTURES = path.join(REPO, 'plugin/test/fixtures/design-explainer');
 const SCALE = 2;
 
 // The output of two real runs of the design-explainer skill (2026-12-13): a
-// one-image infographic from a small data set, and a system diagram, each a page of one SVG per canvas.
+// one-image infographic from a small data set, and a system diagram, each a page of one SVG per canvas. Their tightest
+// labels were given room on 2026-12-28, so they also fit in Arial on a computer without their first fonts.
 const medium = shippedCorpus().find((e) => e.kind === 'medium' && e.id === 'explainer-image');
 const CANVASES = medium?.canvases ?? [];
 

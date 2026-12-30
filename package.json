@@ -26,7 +26,8 @@
     "pinned": "node tools/check-pinned-actions.mjs",
     "lint:workflows": "node tools/lint-workflows.mjs",
     "scan:history": "node tools/history-scan.mjs",
-    "check": "npm run pinned && npm run lint:workflows && npm run typecheck && npm run format:check && npm run secrets && npm run scan && npm run plugin:check && npm run local:check && npm run library:check && npm run test",
+    "check:static": "npm run pinned && npm run lint:workflows && npm run typecheck && npm run format:check && npm run secrets && npm run scan && npm run plugin:check && npm run local:check && npm run library:check",
+    "check": "npm run check:static && npm run test",
     "plugin:check": "node tools/plugin-check.mjs",
     "local:check": "node apps/local/scripts/build.mjs --check",
     "library:check": "node tools/originality-check.mjs --changed"

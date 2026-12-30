@@ -1,7 +1,6 @@
 // Prints an HTML file to a PDF with the browser the plugin already finds (an installed Edge, Chrome or Chromium;
 // SWASH_BROWSER or a path given names another), over its DevTools protocol (devtools.mjs), so the page's own print CSS
-// sets the page size and its fonts have loaded before it prints. export-publication.mjs uses it; export-deck.mjs
-// carries its own copy of the same steps.
+// sets the page size and its fonts have loaded before it prints. export-publication.mjs uses it.
 
 import { renameSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,7 +10,7 @@ import { evaluate, openAddress, startBrowser } from './devtools.mjs';
 export { findBrowser } from './devtools.mjs';
 
 // Seconds: a long book is one print, and takes far longer than any other step.
-const LONGEST_PRINT = 600;
+export const LONGEST_PRINT = 600;
 
 /**
  * Prints the page, at its `#fragment` when one is named, to `pdf`, written beside it under a temporary name and moved into place only when the print

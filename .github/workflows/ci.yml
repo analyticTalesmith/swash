@@ -26,8 +26,38 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --no-fund --no-audit
-      - run: npm run check
+      - run: npm run check:static
       - run: npm run build
+
+  # The rest of `npm run check`, in parts: this computer has two or four cores, and the browser tests run one at a time.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Browser steps that take 1 to 3 s elsewhere took up to 10 s on two cores (2026-12-29), so they get 30 s here only.
+        part:
+          - --project node
+          - --project browser --shard 1/2 --testTimeout=30000
+          - --project browser --shard 2/2 --testTimeout=30000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      # The first start of a browser on a new computer took 12 s on 2026-12-28, and later ones under 1 s.
+      - name: Start each installed browser once
+        run: |
+          for browser in microsoft-edge google-chrome; do
+            timeout 60 "$browser" --headless=new --no-sandbox --disable-gpu --screenshot="$RUNNER_TEMP/$browser.png" about:blank || true
+          done
+      # This computer holds a crashed browser page open while it saves a crash file, so nobody hears that it died.
+      - run: ulimit -c 0 && npx vitest run ${{ matrix.part }}
 
   terraform:
     runs-on: ubuntu-latest

@@ -764,6 +764,8 @@ describe('a place with ways, at a phone’s width and in the list', () => {
     const manifest = 'design/work/price-c/manifest.json';
     files[manifest] = (files[manifest] ?? '').replace('C · One line', 'C · What you pay today');
     await open(files);
+    // The name just fits, so it is set in a font as wide on every computer.
+    await page.addStyleTag({ content: 'body { font-family: Arial, sans-serif; }' });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole('tab', { name: 'C · What you pay today' }).click();
     await page.locator('#go').click();

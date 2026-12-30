@@ -121,6 +121,9 @@ const verify = async (): Promise<Verdict> => {
 async function sent(): Promise<Record<string, unknown>[]> {
   await page.waitForTimeout(600);
   await page.locator('#save').click();
+  // Words too long to stand beside the button, as they are in a wide font, are shown whole in a list first.
+  const list = page.locator('#send-box');
+  if (await list.isVisible()) await list.locator('button[value="send"]').click();
   await expect.poll(() => files(root)).toHaveLength(1);
   return files(root)[0]?.notes ?? [];
 }

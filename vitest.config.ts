@@ -27,6 +27,9 @@ const browser = [
   'tools/test/film.test.ts',
   'tools/test/features/site-icons-and-link-previews.test.ts',
   'tools/test/features/printed-brand-pieces.test.ts',
+  'tools/test/features/design-seen-in-passing.test.ts',
+  'tools/test/features/present-and-export-a-deck.test.ts',
+  'packages/surfaces/test/features/variations-on-a-part.test.ts',
 ];
 
 export default defineConfig({

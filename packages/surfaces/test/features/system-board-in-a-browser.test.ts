@@ -67,15 +67,17 @@ describeFeature(feature, ({ Rule }) => {
                     const a = nodes[i];
                     const b = nodes[j];
                     if (!a || !b) continue;
-                    const x = a.getBoundingClientRect();
-                    const y = b.getBoundingClientRect();
-                    if (
-                      x.left < y.right &&
-                      x.right > y.left &&
-                      x.top < y.bottom &&
-                      x.bottom > y.top
-                    )
-                      overlaps.push(`${a.textContent.trim()} / ${b.textContent.trim()}`);
+                    // Line by line: the box round a wrapped name also covers the words before it.
+                    const covers = [...a.getClientRects()].some((x) =>
+                      [...b.getClientRects()].some(
+                        (y) =>
+                          x.left < y.right &&
+                          x.right > y.left &&
+                          x.top < y.bottom &&
+                          x.bottom > y.top,
+                      ),
+                    );
+                    if (covers) overlaps.push(`${a.textContent.trim()} / ${b.textContent.trim()}`);
                   }
                 return {
                   scroll: document.documentElement.scrollWidth,
