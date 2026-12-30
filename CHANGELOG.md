@@ -20,4 +20,4 @@ What you can do with it:
   guards in your own lint, tests and CI.
 
 Needs Node 24 or later, and Microsoft Edge or Google Chrome for rendered checks and
-exports. Tried on Windows with Microsoft Edge only. The [README](README.md#limits-in-01) lists the other limits.
+exports. Used on Windows with Microsoft Edge; its tests also pass on Linux with Google Chrome. The [README](README.md#limits-in-01) lists the other limits.

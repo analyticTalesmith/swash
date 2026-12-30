@@ -32,7 +32,7 @@ clean the history.
 | No contents, prompts or tokens in logs                                  | Field allowlist in `apps/api/src/trace.ts`, with a test                              |
 | Request size limit (64 KiB)                                             | `apps/api/src/app.ts`                                                                |
 | Spend ceiling                                                           | Cloud Run max instances, a budget with alerts, and a spend-cap handler (in progress) |
-| Dependency updates                                                      | Dependabot for npm, Actions, Terraform and Docker                                    |
+| Dependency updates                                                      | Made with each release; npm versions are locked in `package-lock.json`               |
 
 ## Why the infrastructure code is public
 
