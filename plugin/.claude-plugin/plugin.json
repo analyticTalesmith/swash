@@ -1,6 +1,6 @@
 {
   "name": "swash",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Swash design tools for Claude, all on your machine: skills that design in your repo, and a local server with the checks, generators and pattern library.",
   "author": { "name": "Swash" },
   "license": "MIT"

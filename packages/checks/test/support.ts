@@ -23,6 +23,7 @@ import {
 import { shippedCorpus, type Canvas } from '@swash/knowledge';
 import { afterAll } from 'vitest';
 import { checkTool, verifyTool } from '../src';
+import { NoBrowserError } from '../src/render/playwright';
 import type { Evidence } from '../src/schemas/evidence';
 import type { RenderPlan } from '../src/schemas/renderPlan';
 import type { Verdict } from '../src/schemas/verdict';
@@ -64,6 +65,9 @@ interface Collaborators {
   media: readonly Medium[];
   render?: (plan: RenderPlan) => Promise<Evidence[]>;
 }
+
+/** A computer where no browser starts, so `verify` judges the evidence a test gives it. */
+export const noBrowser = (): Promise<Evidence[]> => Promise.reject(new NoBrowserError());
 
 /** The shipped knowledge, with `media` (when any) in place of its media, as Prism's tests gave them. */
 function knowledgeWith(media: readonly Medium[]): () => Knowledge {

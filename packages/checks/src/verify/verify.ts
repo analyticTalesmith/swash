@@ -9,6 +9,7 @@ import type { Verdict } from '../schemas/verdict';
 import { checkWithRules, compareFindings, type CheckCollaborators } from '../checks/check';
 import { askForSource } from '../checks/namedDefaults';
 import { RENDER_CAP } from '../render/cap';
+import { NoBrowserError } from '../render/playwright';
 import { decideResult } from './verdict';
 
 type Input = CheckInput & { evidence?: EvidenceItem[] };
@@ -16,13 +17,35 @@ type Collaborators = CheckCollaborators & {
   render?: (plan: ScriptedPlan) => Promise<EvidenceItem[]>;
 };
 
-/** A verdict that also says when nothing was rendered, so "no findings" is never read as a page that passed. */
+/** A verdict that also says when Swash rendered nothing, so "no findings" is never read as a page that passed. */
 export type Verified = Verdict & { notRendered?: string };
 
 const SLIDER_RULES = ['slider-does-something', 'slider-level-holds'];
 
 const NOT_RENDERED =
   'No page was rendered, so the rules in needsRender were not judged: there is no HTML file among the files checked and no address was given. For an HTML page, include its file in `paths`. For a page a framework serves, start its dev server and pass the address of the page in `pages`, such as http://localhost:5173/pricing.';
+
+const NOT_RENDERED_BY_SWASH =
+  'Swash did not render the page: this verdict rests on the evidence you gave, which is never enough for clean. To have Swash render it, install Microsoft Edge or Google Chrome and run verify again; the project needs nothing added.';
+
+/**
+ * The evidence to judge: Swash's own render whenever it can make one, whatever the caller gave. The caller's
+ * stands in only when there is nothing to render with, and is then marked as from elsewhere.
+ */
+async function gatherEvidence(
+  scripted: ScriptedPlan | undefined,
+  given: EvidenceItem[] | undefined,
+  render: Collaborators['render'],
+): Promise<{ supplied: EvidenceItem[] | undefined; fromElsewhere: boolean }> {
+  if (scripted && render) {
+    try {
+      return { supplied: await render(scripted), fromElsewhere: false };
+    } catch (error) {
+      if (!(error instanceof NoBrowserError) || !given?.length) throw error;
+    }
+  }
+  return { supplied: given, fromElsewhere: true };
+}
 
 export async function verify(input: Input, collaborators: Collaborators): Promise<Verified> {
   const {
@@ -34,9 +57,11 @@ export async function verify(input: Input, collaborators: Collaborators): Promis
     hasFilms,
   } = await checkWithRules(input, collaborators);
   const plan = verdict.renderPlan;
-  const supplied =
-    input.evidence ??
-    (scripted && collaborators.render ? await collaborators.render(scripted) : undefined);
+  const { supplied, fromElsewhere } = await gatherEvidence(
+    scripted,
+    input.evidence,
+    collaborators.render,
+  );
   if (!plan && !supplied?.length && verdict.coverage.needsRender.length > 0)
     return { ...verdict, notRendered: NOT_RENDERED };
   if (supplied === undefined) return verdict;
@@ -200,6 +225,11 @@ export async function verify(input: Input, collaborators: Collaborators): Promis
     .sort((a, b) => compareText(a.page, b.page) || compareText(a.ruleId, b.ruleId));
   verdict.findings.sort(compareFindings);
   if (!coverage.needsRender.length) delete verdict.renderPlan;
-  verdict.result = decideResult(verdict.findings, coverage);
-  return verdict;
+  const result = decideResult(verdict.findings, coverage);
+  if (!fromElsewhere) return { ...verdict, result };
+  return {
+    ...verdict,
+    result: result === 'clean' ? 'incomplete' : result,
+    notRendered: NOT_RENDERED_BY_SWASH,
+  };
 }

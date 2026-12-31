@@ -164,6 +164,7 @@ Later sessions build from the recipe. Swapping one facet shows what changes and 
 - The composed recipe met domain norms on 26 of 26 checks, against 20 of 26 for plain documents, using about
   43% fewer tokens.
 - It was inconclusive on taste.
+- It was one small spike, and its records are kept in the private repo.
 
 So the facet model goes ahead **for correctness**: domain norms, constraints and the recipe as the record of
 why. Its claim on looks stays open. Prism's old opinion engine, which blended aesthetics as numbers, tied plain

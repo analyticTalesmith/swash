@@ -89,7 +89,7 @@ Feature: Render and verify
     @integration @G.3
     Scenario: turns-incomplete-into-clean-when-every-page-and-width-is-rendered-clean
       Given a project with "index.html" and the shipped rules, and a stylesheet with no findings
-      When it is verified with clean evidence for every planned width
+      When it is verified and every planned width renders clean
       Then the verdict is "clean" with no render plan
       And coverage lists "index.html" as rendered at 390, 768 and 1440 with nothing missing
 
@@ -116,7 +116,7 @@ Feature: Render and verify
     @integration @G.3
     Scenario: refuses-evidence-from-a-changed-page
       Given a project with "index.html" and the shipped rules
-      When "index.html" changes after the plan and the old evidence is passed to verify
+      When "index.html" changes after the plan and the old evidence is passed to verify where no browser can start
       Then verify fails with an error saying the page changed since its render plan
 
     @integration @G.3
@@ -124,6 +124,18 @@ Feature: Render and verify
       Given a project with "index.html" and the shipped rules
       When it is verified with evidence holding 25 different elements failing "text-size-relative"
       Then 20 findings are kept for that rule and coverage counts 5 omitted
+
+    @integration @G.3
+    Scenario: evidence-from-elsewhere-is-never-clean
+      Given a page and no browser that can start
+      When it is verified with evidence for every planned width that says nothing was found
+      Then the result is "incomplete" and says Swash did not render the page
+
+    @integration @G.3
+    Scenario: keeps-a-failed-render-an-error-despite-evidence
+      Given a page and a browser that starts but cannot open it
+      When it is verified with evidence for every planned width that says nothing was found
+      Then verify fails with the render's own error
 
   Rule: The script runs in a real browser
 
@@ -144,6 +156,12 @@ Feature: Render and verify
       Given a page served at a local dev-server address
       When verify is called with that address as a page
       Then it renders the served page and returns its rendered findings
+
+    @integration @G.3
+    Scenario: made-up-evidence-cannot-make-a-page-clean
+      Given a page with text too pale to read, and a browser that can start
+      When it is verified with evidence that says nothing was found
+      Then the page is rendered and the pale text is a finding
 
   Rule: A fixed canvas is held at its exact size and must contain its content
 

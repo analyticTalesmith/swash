@@ -3,6 +3,8 @@
 // history that will be public. Findings name the kind and the place, never the matched text, so the
 // scan's own output is safe to paste anywhere.
 
+import { createHash } from 'node:crypto';
+
 const SHAPES = [
   ['user folder path', /\b[A-Za-z]:[\\/]{1,2}Users[\\/]{1,2}[A-Za-z0-9._-]+/i],
   ['user folder path', /(?:^|[\s"'(=`])\/(?:home|Users)\/[A-Za-z0-9._-]+/],
@@ -52,6 +54,23 @@ export function makeScanner(options = {}) {
   };
 }
 
+// The one line that may hold an email address: the copyright line of the test font's license, which has to
+// travel with the font. It is known by its hash, so no scanned file has to hold the address. Any other kind of
+// finding on it is still refused.
+const ALLOWED_LINE = {
+  path: 'packages/surfaces/test/fixtures/seedkeep/design/fonts/alfa-latin-LICENSE.txt',
+  kind: 'email address',
+  sha256: 'e3f8f4be9cbd8ab9022f52923e94ca39e13ef0f59fce342c626cc4856e343a96',
+};
+
+/** The kinds refused on one line of one file: everything the scanner finds, less the allowed line's address. */
+function refusedKinds(scan, path, line) {
+  const kinds = scan(line);
+  if (path !== ALLOWED_LINE.path || !kinds.includes(ALLOWED_LINE.kind)) return kinds;
+  if (createHash('sha256').update(line).digest('hex') !== ALLOWED_LINE.sha256) return kinds;
+  return kinds.filter((kind) => kind !== ALLOWED_LINE.kind);
+}
+
 /** The added lines of a unified diff, with file and line number. */
 export function* addedLines(diff) {
   let path = null;
@@ -73,7 +92,7 @@ export function* addedLines(diff) {
 export function scanDiff(diff, scan) {
   const findings = [];
   for (const { path, line, text } of addedLines(diff)) {
-    for (const kind of scan(text)) findings.push({ kind, where: path, line });
+    for (const kind of refusedKinds(scan, path, text)) findings.push({ kind, where: path, line });
   }
   return findings;
 }
@@ -81,7 +100,9 @@ export function scanDiff(diff, scan) {
 export function scanText(text, where, scan) {
   return text
     .split(/\r?\n/)
-    .flatMap((row, index) => scan(row).map((kind) => ({ kind, where, line: index + 1 })));
+    .flatMap((row, index) =>
+      refusedKinds(scan, where, row).map((kind) => ({ kind, where, line: index + 1 })),
+    );
 }
 
 export function parseTerms(text) {

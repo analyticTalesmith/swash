@@ -29,8 +29,9 @@ export const ApplyInput = z.strictObject({
 
 /**
  * Moves an accepted proposal from design/work/ into design/ with a decision note dated by `clock`, then
- * projects the tokens. All or nothing: the result is validated and projected in memory first, and nothing is
- * written if any step fails. The proposal folder is left as it is.
+ * projects the tokens. The result is validated and projected in memory first, so everything is checked before
+ * anything is written, and a failed write is undone; a process stopped partway can leave some files written.
+ * The proposal folder is left as it is.
  */
 export async function apply(
   { proposal, note }: z.output<typeof ApplyInput>,

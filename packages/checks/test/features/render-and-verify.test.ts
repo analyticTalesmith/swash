@@ -5,12 +5,12 @@ import { describeFeature, loadFeatureFromText } from '@amiceli/vitest-cucumber';
 import { expect, test } from 'vitest';
 import { shippedCorpus } from '@swash/knowledge';
 import { openProject } from '../support';
-import { loadShippedRules } from '@swash/design';
+import { loadShippedRules, openProject as openStore } from '@swash/design';
 import { check } from '../support';
 import { verify } from '../support';
 import type { Evidence } from '../../src/schemas/evidence';
 import type { Verdict } from '../../src/schemas/verdict';
-import type { Verified } from '../../src/verify/verify';
+import { verify as verifyWith, type Verified } from '../../src/verify/verify';
 import { runDetectors } from '../../src/render/detectors/run';
 import { textSize } from '../../src/render/detectors/textSize';
 import { textContrast } from '../../src/render/detectors/textContrast';
@@ -19,7 +19,8 @@ import { targetSize } from '../../src/render/detectors/targetSize';
 import { lineLength } from '../../src/render/detectors/lineLength';
 import type { Snapshot, SnapshotElement } from '../../src/schemas/snapshot';
 import type { Detection } from '../../src/render/detectors/shared';
-import { makeProject, REPO } from '../support';
+import { makeProject, noBrowser, REPO, writeFiles } from '../support';
+import { verifyTool } from '../../src';
 
 const featureText = readFileSync(
   path.join(REPO, 'specs/features/render-and-verify.feature'),
@@ -33,6 +34,25 @@ const knowledge = shippedCorpus();
 const media = knowledge
   .filter((entry) => entry.kind === 'medium')
   .map((entry) => ({ id: entry.id, canvases: entry.canvases ?? [] }));
+
+/** A project's own `playwright` standing in for the browser: none starts, or one starts and cannot open a page. */
+const standInPlaywright = (launch: string) => ({
+  'node_modules/playwright/package.json': '{ "name": "playwright", "main": "index.js" }',
+  'node_modules/playwright/index.js': `exports.chromium = { launch: async () => ${launch} };`,
+});
+const NO_BROWSER = standInPlaywright("{ throw new Error('no executable') }");
+const PAGE_DOES_NOT_OPEN = standInPlaywright(`({
+  newPage: async () => ({
+    goto: async () => { throw new Error('the page did not open'); },
+    close: async () => {},
+  }),
+  close: async () => {},
+})`);
+/** The verify tool as the local server runs it, with the browser it finds from the project. */
+const verifyHere = async (input: object, root: string) => {
+  const tool = verifyTool();
+  return (await tool.run(tool.input.parse(input), root)) as Verified;
+};
 
 type Plan = {
   pages: {
@@ -442,8 +462,10 @@ describeFeature(feature, ({ Rule }) => {
         })),
       );
     };
+    // A stand-in renders the evidence, as Swash's own browser would.
     const run = async () => {
-      verdict = await verify({ evidence }, { files: await openProject(root), rules, media });
+      const render = () => Promise.resolve(evidence);
+      verdict = await verify({}, { files: await openProject(root), rules, media, render });
     };
     RuleScenario(
       'turns-incomplete-into-clean-when-every-page-and-width-is-rendered-clean',
@@ -452,7 +474,7 @@ describeFeature(feature, ({ Rule }) => {
           'a project with "index.html" and the shipped rules, and a stylesheet with no findings',
           setup,
         );
-        When('it is verified with clean evidence for every planned width', run);
+        When('it is verified and every planned width renders clean', run);
         Then('the verdict is "clean" with no render plan', () => {
           expect(verdict.result).toBe('clean');
           expect(verdict.renderPlan).toBeUndefined();
@@ -531,10 +553,13 @@ describeFeature(feature, ({ Rule }) => {
     RuleScenario('refuses-evidence-from-a-changed-page', ({ Given, When, Then }) => {
       Given('a project with "index.html" and the shipped rules', setup);
       When(
-        '"index.html" changes after the plan and the old evidence is passed to verify',
+        '"index.html" changes after the plan and the old evidence is passed to verify where no browser can start',
         async () => {
           writeFileSync(path.join(root, 'index.html'), '<p>Changed</p>');
-          error = await run().catch((caught: unknown) => caught);
+          error = await verify(
+            { evidence },
+            { files: await openProject(root), rules, media, render: noBrowser },
+          ).catch((caught: unknown) => caught);
         },
       );
       Then('verify fails with an error saying the page changed since its render plan', () => {
@@ -559,9 +584,10 @@ describeFeature(feature, ({ Rule }) => {
                 message: 'Text is small.',
               });
             // Every finding on its own: the cap is counted before grouping (check-results-grouped.feature).
+            const render = () => Promise.resolve(evidence);
             verdict = await verify(
-              { evidence, detail: 'all' },
-              { files: await openProject(root), rules, media },
+              { detail: 'all' },
+              { files: await openProject(root), rules, media, render },
             );
           },
         );
@@ -575,6 +601,45 @@ describeFeature(feature, ({ Rule }) => {
         });
       },
     );
+    RuleScenario('evidence-from-elsewhere-is-never-clean', ({ Given, When, Then }) => {
+      let answers: Verified[];
+      Given('a page and no browser that can start', async () => {
+        await setup();
+        writeFiles(root, NO_BROWSER);
+      });
+      When(
+        'it is verified with evidence for every planned width that says nothing was found',
+        async () => {
+          answers = [
+            await verifyHere({ evidence }, root),
+            await verifyHere({ evidence, detail: 'all' }, root),
+          ];
+        },
+      );
+      Then('the result is "incomplete" and says Swash did not render the page', () => {
+        for (const answer of answers) {
+          expect(answer.result).toBe('incomplete');
+          expect(answer.notRendered).toMatch(
+            /Swash did not render the page.*Edge or Google Chrome/,
+          );
+        }
+      });
+    });
+    RuleScenario('keeps-a-failed-render-an-error-despite-evidence', ({ Given, When, Then }) => {
+      Given('a page and a browser that starts but cannot open it', async () => {
+        await setup();
+        writeFiles(root, PAGE_DOES_NOT_OPEN);
+      });
+      When(
+        'it is verified with evidence for every planned width that says nothing was found',
+        async () => {
+          error = await verifyHere({ evidence }, root).catch((caught: unknown) => caught);
+        },
+      );
+      Then("verify fails with the render's own error", () => {
+        expect(String(error)).toContain('the page did not open');
+      });
+    });
   });
 });
 
@@ -593,7 +658,7 @@ test('runs only configured detectors with their resolved rule parameters', () =>
   expect(evidence.findings).toMatchObject([{ ruleId: 'text-size-relative', selector: '#p' }]);
 });
 
-test('joins per rule and uses the renderer only when evidence is absent', async () => {
+test('joins per rule and renders whatever evidence is given', async () => {
   const root = makeProject({ 'index.html': '<p>Hello</p>', 'site.css': 'p { color: black; }' });
   const files = await openProject(root);
   let called = 0;
@@ -619,7 +684,7 @@ test('joins per rule and uses the renderer only when evidence is absent', async 
   expect(partial.coverage.rendered[0]?.missing).toEqual([]);
   expect(partial.coverage.needsRender).toContain('text-size-relative');
   await verify({ evidence: [] }, { files, rules, media, render });
-  expect(called).toBe(1);
+  expect(called).toBe(2);
 });
 
 test('says which rules ran on the rendered pages, and the slider ones only where a page has sliders', async () => {
@@ -701,14 +766,17 @@ test('rejects malformed evidence, unknown pages and unplanned widths', async () 
   await expect(
     verify(
       { evidence: [{ ...item, width: 'bad' } as unknown as Evidence] },
-      { files, rules, media },
+      { files, rules, media, render: noBrowser },
     ),
   ).rejects.toThrow('width');
   await expect(
-    verify({ evidence: [{ ...item, page: 'other.html' }] }, { files, rules, media }),
+    verify(
+      { evidence: [{ ...item, page: 'other.html' }] },
+      { files, rules, media, render: noBrowser },
+    ),
   ).rejects.toThrow('not in the render plan');
   await expect(
-    verify({ evidence: [{ ...item, width: 999 }] }, { files, rules, media }),
+    verify({ evidence: [{ ...item, width: 999 }] }, { files, rules, media, render: noBrowser }),
   ).rejects.toThrow('not a planned width');
 });
 
@@ -742,9 +810,52 @@ test('uses the resolved project rule layer for rendered findings', async () => {
   }));
   const verdict = await verify(
     { rules: ['text-size-relative'], evidence },
-    { files, rules, media },
+    { files, rules, media, render: noBrowser },
   );
   expect(verdict.findings).toMatchObject([
     { layer: 'project', tier: 'floor', widths: page.widths },
   ]);
+});
+
+test('with no browser and no evidence, or an empty list, verify fails saying to install one', async () => {
+  const root = makeProject({ 'index.html': '<p>Hello</p>', ...NO_BROWSER });
+  for (const input of [{}, { evidence: [] }])
+    await expect(verifyHere(input, root)).rejects.toThrow('No browser could be started');
+});
+
+test('with no renderer or no browser, evidence is from elsewhere: its findings count and the answer says so', async () => {
+  const root = makeProject({ 'index.html': '<p>Hello</p>' });
+  const plan = (await check({}, { files: await openProject(root), rules, media })).renderPlan;
+  const page = plan?.pages[0];
+  if (!plan || !page) throw new Error('Expected a render plan.');
+  const evidence: Evidence[] = page.widths.map((width) => ({
+    version: plan.version,
+    page: page.page,
+    planId: page.planId,
+    width,
+    rulesRun: plan.rules,
+    findings: [],
+    omitted: [],
+    unverified: [],
+  }));
+  const noRenderer = async () =>
+    verifyWith(
+      { evidence },
+      { files: await openStore(root), rules, media, script: '', knowledge: () => knowledge },
+    );
+  const nothing = await noRenderer();
+  expect(nothing.result).toBe('incomplete');
+  expect(nothing.notRendered).toMatch(/Swash did not render the page/);
+  evidence[0]?.findings.push({
+    ruleId: 'text-size-relative',
+    detector: 'computed-font-size',
+    selector: '#p',
+    observed: '11px',
+    message: 'Text is small.',
+  });
+  writeFiles(root, NO_BROWSER);
+  for (const found of [await noRenderer(), await verifyHere({ evidence }, root)]) {
+    expect(found.result).toBe('findings');
+    expect(found.notRendered).toMatch(/Swash did not render the page/);
+  }
 });

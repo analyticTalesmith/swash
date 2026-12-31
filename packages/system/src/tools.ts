@@ -56,7 +56,7 @@ export function applyTool(clock: () => Date = () => new Date()): LocalTool {
     kind: 'generator',
     runs: 'local',
     description:
-      'Moves an accepted proposal from design/work/<proposal>/ into design/ with a decision note saying why, then projects the tokens, all or nothing. Call it only when the person has accepted the proposal in their own words; the proposal folder is left as it is.',
+      'Moves an accepted proposal from design/work/<proposal>/ into design/ with a decision note saying why, then projects the tokens. Everything is checked before anything is written, and a failed write is undone; a process stopped partway can leave some files written. Call it only when the person has accepted the proposal in their own words; the proposal folder is left as it is.',
     input: ApplyInput,
     example: {
       proposal: 'colour-0',

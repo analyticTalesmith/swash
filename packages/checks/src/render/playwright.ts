@@ -15,6 +15,16 @@ export type Page = {
   evaluate(expression: string): Promise<unknown>;
 };
 type Playwright = { chromium: { launch(options?: { channel: string }): Promise<Browser> } };
+
+/** No browser on this computer could be started: the one rendering failure `verify` can work around. */
+export class NoBrowserError extends DesignError {
+  constructor() {
+    super(
+      'No browser could be started: install Microsoft Edge or Google Chrome; the project needs nothing added.',
+    );
+  }
+}
+
 export async function renderWithPlaywright(root: string, plan: ScriptedPlan): Promise<Evidence[]> {
   const browser = await openBrowser(root);
   try {
@@ -35,10 +45,7 @@ export async function openBrowser(root: string): Promise<Browser> {
       /* Try the next installed browser. */
     }
   }
-  if (!browser)
-    throw new DesignError(
-      'No browser could be started: install Microsoft Edge or Google Chrome; the project needs nothing added.',
-    );
+  if (!browser) throw new NoBrowserError();
   return browser;
 }
 

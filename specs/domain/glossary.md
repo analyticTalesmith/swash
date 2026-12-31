@@ -87,7 +87,7 @@ Where a common word means something narrower here, the narrower meaning wins.
 
 ## Plugin
 
-- **Plugin:** the local half of Swash, installed in the user's Claude: skills, hooks, scripts, the local server
+- **Plugin:** the local half of Swash, installed in the user's Claude: skills, scripts, the local server
   and the connector to the hosted server (ADR 0011, 0015).
 - **Design package:** the `design/` files Claude writes before a build: product, stories, coverage and done.
 - **Acceptance criterion:** one observable result a story must show, with an id like `S-C2.3` (story `S-C2`).
@@ -186,7 +186,9 @@ The `design/` folder in the user's repo, as the design module (`@swash/design`, 
 - **Render plan:** the pages a check could not judge from source, each with its canvases, a width and a height each
   (from the settings file or its medium's canvases, a fixed canvas at its exact size), its themes and an id that changes when what it renders from changes.
 - **Evidence:** what rendering one planned page at one width (and theme) found, with the rules it ran; **verify**
-  turns evidence into a verdict, and refuses evidence for a plan, width or theme it did not ask for.
+  turns evidence into a verdict, and refuses evidence for a plan, width or theme it did not ask for. It renders
+  its own whenever a browser can start; evidence from elsewhere is judged only when none can, and never gives
+  **clean**.
 - **Off-system value:** a colour, size or space in code that is not one of the tokens; its finding names the
   nearest token, and gives the exact fix when a token holds that value.
 - **Drift:** code and design folder moving apart: code naming a token variable no token gives, a component

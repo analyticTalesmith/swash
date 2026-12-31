@@ -159,8 +159,9 @@ describeFeature(feature, ({ Scenario }) => {
         unverified: [],
       }));
       grouped = (await verify(
-        { rules: ['touch-target-minimum'], evidence, detail: 'grouped' },
-        await collaborators(),
+        { rules: ['touch-target-minimum'], detail: 'grouped' },
+        // A stand-in renders the two themes, as Swash's own browser would.
+        { ...(await collaborators()), render: () => Promise.resolve(evidence) },
       )) as unknown as GroupedVerdict;
     });
     Then('the finding is reported once, marked for both themes', () => {

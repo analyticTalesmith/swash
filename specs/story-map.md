@@ -41,7 +41,8 @@ Draft 5 follows [ADR 0022](../docs/adr/0022-swash-encodes-the-what.md) (Swash en
 - guards in the person's project and a project map (G.12, H.4)
 - the MVP slices, lifted out of the superseded appendix into Part 1 as the living plan
 
-Rows marked _spike-backed_ won a blind owner comparison or a code measure against plain Claude.
+Rows marked _spike-backed_ won a blind owner comparison or a code measure against plain Claude. The spikes were small (B.5 is one
+app; G.9's recall is 16 of 17 edges), and their records are kept in the private repo.
 
 ---
 

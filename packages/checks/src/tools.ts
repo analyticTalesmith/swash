@@ -98,12 +98,14 @@ export function verifyTool(sources: CheckSources = {}): LocalTool {
     kind: 'verifier',
     runs: 'local',
     description:
-      'Runs the check, then renders the pages its render plan names at each width of their medium and joins what the rendered detectors find (contrast, text size, touch targets, line length, content that does not fit, and the named defaults) into the verdict, in the same shape as check (grouped by rule and page, each place with its selector and widths; detail "all" for every finding); grouped, a finding the same in every theme comes once, with its themes in modes, and counts once in total, while detail "all" lists and counts it per theme. Renders with the project\'s own playwright or playwright-core when it has one, else with Swash\'s own playwright-core, in an installed Edge or Chrome (or Chromium), so a project needs nothing added; or give the evidence you rendered from the plan yourself.',
+      'Runs the check, then renders the pages its render plan names at each width of their medium and joins what the rendered detectors find (contrast, text size, touch targets, line length, content that does not fit, and the named defaults) into the verdict, in the same shape as check (grouped by rule and page, each place with its selector and widths; detail "all" for every finding); grouped, a finding the same in every theme comes once, with its themes in modes, and counts once in total, while detail "all" lists and counts it per theme. Renders with the project\'s own playwright or playwright-core when it has one, else with Swash\'s own playwright-core, in an installed Edge or Chrome (or Chromium), so a project needs nothing added. Only when no browser can be started does it judge the evidence you rendered from the plan yourself: that result is never clean, and notRendered says Swash did not render the page.',
     input: CheckInput.extend({
       evidence: z
         .array(Evidence)
         .optional()
-        .describe("Evidence rendered from the check's render plan; default: render it here."),
+        .describe(
+          "Evidence you rendered from the check's render plan, used only when no browser can be started here.",
+        ),
     }),
     example: {},
     run: async (input, root) =>

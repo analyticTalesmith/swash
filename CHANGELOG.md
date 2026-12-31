@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1
+
+- **A page is only called clean when Swash rendered it.** In 0.1.0 the `verify` tool took results handed to it in place of
+  looking at the page, so a page with text too pale to read could come back clean. It now renders the page whenever a
+  browser can start. When none can, the result is never clean, and it says Swash did not render the page.
+- `apply` says what it guarantees: a failed write is undone, but a process stopped partway can leave some files written.
+- The license notice for the color names that ship with the plugin ([color-name-list](https://github.com/meodai/color-names),
+  MIT) was missing and is now in [plugin/THIRD-PARTY-NOTICES.md](plugin/THIRD-PARTY-NOTICES.md). The licenses of the two fonts the
+  tests use are beside them.
+- The docs mark what is planned but not built, and the README says to use Swash in projects you trust.
+
 ## 0.1.0
 
 The first release: the Swash plugin for Claude Code, running on your own computer with no Swash account.

@@ -62,6 +62,8 @@ will come out differently from the one above: it depends on your answers.
 - **Your files stay in your project.** Swash sends nothing anywhere. Claude Code itself works as it always does:
   what Claude reads goes to the model. While the review page is connected, Swash listens on this computer only,
   until the session ends.
+- **Use it in projects you trust.** To look at a page, Swash runs the project's own Playwright when it has one, so code in
+  that project's `node_modules` runs on your computer, as it does when you run its tests.
 - **Packages and browser.** Claude Code fetches the plugin's npm packages when it installs it. The browser is the
   one you already have; Swash downloads none.
 - **Extra programs, only for some things:** [ffmpeg](https://ffmpeg.org/download.html) for GIFs and for your own
@@ -101,7 +103,7 @@ may follow ([roadmap](specs/story-map.md#mvp-slices)).
 | `resolve-color`    | verifier  | Any colour input or name to exact OKLCH, hex, RGB, HSL and P3                                                   |
 | `ramp`             | generator | Keeps the brand colour in a 50–950 ramp of in-gamut shades (or vivid), ends warm or cool; Tailwind, CSS, JSON   |
 | `type-scale`       | generator | A modular type scale with line heights and weights, as tokens and CSS                                           |
-| `knowledge-search` | knowledge | BM25 search or list over about 280 entries (aesthetics, sectors, tone, media, UX); filter by tone, medium       |
+| `knowledge-search` | knowledge | BM25 search or list over the pattern library (aesthetics, sectors, tone, media, UX); filter by tone, medium     |
 | `knowledge-get`    | knowledge | Read one entry in full (a medium with its canvases), or one of its passages or sections                         |
 | `validate-design`  | verifier  | Local only: validates `design/` and its rule layer, naming each problem's file and field; counts the rules      |
 | `check`            | verifier  | Local only: checks your code against your `design/` system and its rules, and plans the rendered checks         |
@@ -117,7 +119,8 @@ may follow ([roadmap](specs/story-map.md#mvp-slices)).
 
 Every tool is deterministic: the same input (and, for a local tool, the same project files) always gives the
 same output. `verify` also depends on the browser it renders in, so a different browser or font can change what
-it finds, and `apply` dates the decision note it writes with the day it runs. `open-review` and `tell-review` act on the page
+it finds, and `apply` dates the decision note it writes with the day it runs. `board` records the time of each round it keeps in
+a page's history. `open-review` and `tell-review` act on the page
 this session has open, so what they answer depends on the session.
 
 "Local only" marks the tools that read or write your project, so a hosted service could not serve them.
@@ -149,4 +152,5 @@ our own words from the sources their registers name ([ADR 0012](docs/adr/0012-li
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The plugin also contains work by others: see
+[third-party notices](plugin/THIRD-PARTY-NOTICES.md).

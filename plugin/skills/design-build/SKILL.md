@@ -407,7 +407,9 @@ code's own CSS. A `component-code-present` finding means the component entry poi
 the developer rather than editing the entry. Fix what either tool finds and run it again. When
 `verify` can't start a browser of its own, render the plan yourself: run the `check` tool with the same `pages`, open
 each page its plan lists, read the file at the plan's `scriptFile`, run its whole text in each page, then its `run`
-expression at each width, and call the `verify` tool with the same `pages` and every result as `evidence`. Never
+expression at each width, and call the `verify` tool with the same `pages` and every result as `evidence`. That
+verdict is never `clean`, since Swash did not render the page: its findings count, and you tell the developer what
+was not rendered by Swash. Never
 switch a rule off or except a finding to clear it: a style or guard rule goes off (`off: <reason>` in
 `design/rules/<id>.yaml`) only when the developer asks, with their reason, and a floor finding is never
 excepted. A named default's finding is answered by another choice, or by a reason the brand, aesthetic, sector or

@@ -7,7 +7,16 @@ import { loadShippedRules } from '@swash/design';
 import { expect } from 'vitest';
 import { verifyTool } from '../../src';
 import type { Verdict } from '../../src/schemas/verdict';
-import { check, makeProject, openProject, projectInto, REPO, verify, writeFiles } from '../support';
+import {
+  check,
+  makeProject,
+  noBrowser,
+  openProject,
+  projectInto,
+  REPO,
+  verify,
+  writeFiles,
+} from '../support';
 
 const feature = await loadFeature(path.join(REPO, 'specs/features/check-themes.feature'));
 const rules = await loadShippedRules();
@@ -78,6 +87,8 @@ describeFeature(feature, ({ Scenario }) => {
     const collaborators = async () => ({
       files: await openProject(root),
       rules,
+      // The scenario gives its own evidence, as from a computer where no browser starts.
+      render: noBrowser,
       media: [
         {
           id: 'web',
@@ -105,7 +116,7 @@ describeFeature(feature, ({ Scenario }) => {
       );
     });
     And(
-      'evidence for the page at each width in each theme is accepted, and evidence naming a theme the project does not have is refused',
+      'where no browser can start, evidence for the page at each width in each theme is accepted, and evidence naming a theme the project does not have is refused',
       async () => {
         const plan = verdict.renderPlan;
         const page = plan?.pages[0];

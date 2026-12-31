@@ -2,7 +2,7 @@
 
 Swash's first release, all on your machine ([ADR 0011](../docs/adr/0011-the-plugin-lives-in-this-repo.md),
 [ADR 0015](../docs/adr/0015-local-first-modular-monolith.md),
-[ADR 0021](../docs/adr/0021-the-first-release-is-the-local-plugin.md)): skills, hooks and scripts that read and
+[ADR 0021](../docs/adr/0021-the-first-release-is-the-local-plugin.md)): skills and scripts that read and
 write your repo (`design/`), and the `swash-local` MCP server, which serves every Swash tool, the checks, the
 generators and the pattern library, over standard input and output, and listens on this computer only while a session has
 the review page open. It needs no account and no network to design,

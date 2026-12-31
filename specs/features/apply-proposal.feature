@@ -1,7 +1,8 @@
 Feature: Apply a proposal
   As a person who has accepted a proposal, I want it moved into the living design/ folder with a note saying
-  why, all or nothing, so that the accepted system is the truth and a later session can answer "why did we
-  choose this". Serves Evolve and Start a system.
+  why, checked whole before anything is written and undone if a write fails, so that the accepted system is the
+  truth and a later session can answer "why did we choose this". A process stopped partway can leave some files
+  written. Serves Evolve and Start a system.
   From Prism's apply-proposal.feature at e84c223. Swash's project tool writes the token projection only, so the
   background projects the tokens where Prism's projected the board.
 

@@ -144,6 +144,34 @@ describeFeature(feature, ({ Rule }) => {
         expect(contrast?.location).toMatchObject({ page: address });
       });
     });
+    RuleScenario('made-up-evidence-cannot-make-a-page-clean', ({ Given, When, Then }) => {
+      let root: string;
+      let evidence: object[];
+      let verdict: Verdict;
+      Given('a page with text too pale to read, and a browser that can start', () => {
+        root = makeProject({ 'index.html': html });
+      });
+      When('it is verified with evidence that says nothing was found', async () => {
+        const plan = (await check({}, { files: await openProject(root), rules, media })).renderPlan;
+        const page = plan?.pages[0];
+        if (!plan || !page) throw new Error('Expected a plan.');
+        evidence = page.widths.map((width) => ({
+          version: plan.version,
+          page: page.page,
+          planId: page.planId,
+          width,
+          rulesRun: plan.rules,
+          findings: [],
+          omitted: [],
+          unverified: [],
+        }));
+        verdict = await verify({ evidence }, { files: await openProject(root), rules, media });
+      });
+      Then('the page is rendered and the pale text is a finding', () => {
+        expect(verdict.findings.map((f) => f.ruleId)).toContain('text-contrast-minimum');
+        expect(verdict.result).toBe('findings');
+      });
+    });
   });
 
   Rule(

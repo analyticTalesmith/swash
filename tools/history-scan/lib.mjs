@@ -20,7 +20,7 @@ const git = (cwd, args) =>
     encoding: 'utf8',
   });
 
-/** Each distinct blob with the oldest commit that added or changed it, and its path there. */
+/** Each distinct blob at each path it has had, with the oldest commit that added or changed it there. */
 export function listBlobs(repo) {
   const log = git(repo, [
     'log',
@@ -40,10 +40,12 @@ export function listBlobs(repo) {
     else if (row.startsWith(':')) {
       // ":<old mode> <new mode> <old sha> <new sha> <status>\t<path>"; newest commit first, so the last wins.
       const [meta, path] = row.split('\t');
-      blobs.set(meta.split(' ')[3], { commit, path });
+      // Keyed by path too: a line can be allowed in one file and not in a copy of it.
+      const sha = meta.split(' ')[3];
+      blobs.set(`${sha} ${path}`, { sha, commit, path });
     }
   }
-  return [...blobs].map(([sha, where]) => ({ sha, ...where }));
+  return [...blobs.values()];
 }
 
 // A UTF-16 file (PowerShell's `>` writes one) or any file with a stray NUL must still be read, or its secret

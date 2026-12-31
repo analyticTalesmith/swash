@@ -112,7 +112,7 @@ flowchart TB
     end
 
     subgraph pluginisland["plugin/ (Plugin context, runs on the user's machine)"]
-        plugin["skills, hooks, scripts<br/>Node built-ins only"]
+        plugin["skills, scripts<br/>Node built-ins only"]
         dcheck["scripts/design-check.js<br/>(built: the quick check,<br/>pasted into Claude's browser)"]
         dist["dist/swash-local.js<br/>(built: apps/local and Swash's<br/>packages, corpus, rules, assets)"]
         tune["dist/swash-tune.js<br/>(built: the tune panel's<br/>page script)"]

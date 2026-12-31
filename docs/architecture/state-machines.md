@@ -1,13 +1,15 @@
 # Behaviour: state machines and activities
 
-Status: draft 2, revised 2026-12-10 for ADRs 0009 to 0012 (draft 1, 2026-12-09). UML state machines for
+Status: draft 3, 2026-12-31 (users and access tokens marked planned); draft 2 2026-12-10 for ADRs 0009 to 0012, draft 1 2026-12-09. UML state machines for
 everything in Swash that has a lifecycle, and activity diagrams for the two flows whose order is the design.
 Draft 2 marks the export job superseded ([ADR 0009](../adr/0009-swash-and-prism-are-one-product.md)). The done
 gate it added was rejected by the owner 2026-12-11: evals found a clear definition of done and small tasks enough. **Each transition is a test:** a scenario per allowed
 transition, and a refusal test for each forbidden one that a caller could attempt (for example, approving a
 revoked user).
 
-## User and access (Access context)
+## User and access (planned, R2: Access context)
+
+Nothing here is built. There are no users yet: the hosted API's sign-in mode refuses every request.
 
 ```mermaid
 stateDiagram-v2
@@ -30,7 +32,9 @@ stateDiagram-v2
 Forbidden, with refusal tests: any token issued outside `Approved`; a `Revoked` user's old token accepted; a
 non-admin moving any user.
 
-## Access token (per grant)
+## Access token (planned, R2: per grant)
+
+Nothing here is built. No tokens are issued or accepted yet.
 
 ```mermaid
 stateDiagram-v2

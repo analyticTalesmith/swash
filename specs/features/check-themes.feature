@@ -14,7 +14,7 @@ Feature: Check each theme
     Given a project whose main theme is light, with a dark theme, and one HTML page
     When the project is checked
     Then the render plan lists the themes "light" and "dark", in that order
-    And evidence for the page at each width in each theme is accepted, and evidence naming a theme the project does not have is refused
+    And where no browser can start, evidence for the page at each width in each theme is accepted, and evidence naming a theme the project does not have is refused
 
   @system @G.3
   Scenario: reports-low-contrast-in-the-dark-theme-as-a-finding-of-its-own
