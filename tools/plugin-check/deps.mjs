@@ -55,6 +55,11 @@ export function repoVersions(lock) {
  */
 export function checkDeclared(compiled, manifest, resolved) {
   const problems = [];
+  // Claude Code installs none of a plugin's packages when its package.json sets overrides, so the server can't start.
+  if (manifest.overrides)
+    problems.push(
+      `plugin/package.json: sets overrides (${Object.keys(manifest.overrides).join(', ')}), so Claude Code would install none of the plugin's packages; remove them`,
+    );
   const declared = manifest.dependencies ?? {};
   const imported = new Set();
   for (const [file, text] of Object.entries(compiled)) {

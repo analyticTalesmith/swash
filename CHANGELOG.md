@@ -12,7 +12,6 @@
   as out of date and replaced the next time Swash writes them.
 - `validate-design` says so when it found nothing to validate.
 - `apply` takes a new component together with its sample.
-- The PowerPoint export's `image-size` package moves to a version without a known security warning.
 
 ## 0.1.1
 
