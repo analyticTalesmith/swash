@@ -44,6 +44,17 @@ export const SnapshotElement = z.object({
   /** An SVG element's computed paint; the stroke carries its width and dashes, which tell series apart (Swash's own, for the figure rules). */
   fill: z.string().optional(),
   stroke: z.string().optional(),
+  /**
+   * For words drawn in an SVG: their fill, the color of the shape painted under all of them, if any, and the
+   * entry of the SVG itself, whose page background counts otherwise; or why these can't be known (Swash's own,
+   * for the contrast rule).
+   */
+  svgWords: z
+    .union([
+      z.object({ unknown: z.string() }),
+      z.object({ fill: Colour, beneath: Colour.optional(), svg: z.number().int().nullable() }),
+    ])
+    .optional(),
   /** Points along a figure connector's path, in page coordinates (Swash's own, for figure-connectors-clear). */
   points: z.array(z.object({ x: z.number(), y: z.number() })).optional(),
 });

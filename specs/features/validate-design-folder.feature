@@ -24,6 +24,18 @@ Feature: Validate the design folder
     And the coverage lists the work file as skipped with the reason "work in flight is not validated"
     And the coverage lists the stray file as skipped with the reason "not a known design file"
 
+  @integration @H.1
+  Scenario: validating-nothing-says-so
+    Given a project with no design files
+    When its design folder is validated
+    Then the answer says nothing was validated
+
+  @integration @H.1
+  Scenario: says-when-the-paths-match-no-design-file
+    Given a project with a settings file and a source file outside its design folder
+    When only the source file is validated
+    Then the answer says no design file under the paths was validated
+
   Rule: Every problem names the file and the field
 
     @integration @H.1

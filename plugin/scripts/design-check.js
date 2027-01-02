@@ -569,13 +569,13 @@ var __swashDesignCheck = (() => {
     if (chain.some((e) => "data-swash-placeholder" in e.attributes))
       return { reason: "background is a placeholder for a picture still to come" };
     if (chain.some((e) => e.opacity < 1)) return { reason: "element or an ancestor is translucent" };
-    const layers = [];
+    const layers2 = [];
     for (const e of chain) {
       if (e.backgroundImage !== "none") return { reason: "background is an image or gradient" };
-      layers.push(e.backgroundColor);
+      layers2.push(e.backgroundColor);
       if (e.backgroundColor.a >= 1) break;
     }
-    return { colour: layers.reverse().reduce((base, layer) => over(layer, base), WHITE2) };
+    return { colour: layers2.reverse().reduce((base, layer) => over(layer, base), WHITE2) };
   }
 
   // packages/checks/src/render/detectors/contrast.ts
@@ -703,12 +703,18 @@ var __swashDesignCheck = (() => {
     const out = empty(), rule = "text-contrast-minimum";
     for (const e of snapshot) {
       if (!e.text || disabled(e)) continue;
-      const bg = background(snapshot, e);
+      const words = e.svgWords;
+      if (words && "unknown" in words) {
+        out.unverified.push({ ruleId: rule, selector: e.selector, reason: words.unknown });
+        continue;
+      }
+      const behind = words?.svg === void 0 || words.svg === null ? e : snapshot[words.svg] ?? e;
+      const bg = words?.beneath ? { colour: words.beneath } : background(snapshot, behind);
       if ("reason" in bg) {
         out.unverified.push({ ruleId: rule, selector: e.selector, reason: bg.reason });
         continue;
       }
-      const fg = over(e.color, bg.colour), ratio = contrast(fg, bg.colour);
+      const fg = over(words?.fill ?? e.color, bg.colour), ratio = contrast(fg, bg.colour);
       const large = e.fontSize >= params.largeTextPx || e.fontSize >= params.largeBoldTextPx && e.fontWeight >= BOLD_WEIGHT;
       const minimum = large ? params.largeRatio : params.normalRatio;
       if (ratio < minimum)
@@ -1830,6 +1836,85 @@ var __swashDesignCheck = (() => {
       (value) => value.endsWith("%") ? parseFloat(value) / 100 * Math.min(rect.width, rect.height) : parseFloat(value) || 0
     );
   }
+  var ACROSS = [0.02, 0.14, 0.26, 0.38, 0.5, 0.62, 0.74, 0.86, 0.98];
+  var DOWN = [0.3, 0.5, 0.7];
+  var PAINTERS = "rect, circle, ellipse, line, polyline, polygon, path, image, use, foreignObject";
+  var translucent = (element) => {
+    for (let node = element; node; node = node.parentElement)
+      if (Number(getComputedStyle(node).opacity) < 1) return true;
+    return false;
+  };
+  var altered = (element) => {
+    for (let node = element; node instanceof SVGElement; node = node.parentElement) {
+      const { clipPath, maskImage, filter } = getComputedStyle(node);
+      if (clipPath !== "none" || maskImage !== "none" || filter !== "none") return true;
+    }
+    return false;
+  };
+  function layers(shape2, points) {
+    if (!(shape2 instanceof SVGGeometryElement)) {
+      const box = shape2.getBoundingClientRect();
+      const hits = points.filter(
+        ({ x, y }) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+      );
+      return [{ hits: hits.length, paint: void 0, opacity: "1" }];
+    }
+    const matrix = shape2.getScreenCTM()?.inverse();
+    const local = matrix ? points.map((point) => point.matrixTransform(matrix)) : [];
+    const style = getComputedStyle(shape2);
+    return [
+      {
+        hits: parseFloat(style.strokeWidth) ? local.filter((point) => shape2.isPointInStroke(point)).length : 0,
+        paint: style.stroke,
+        opacity: style.strokeOpacity
+      },
+      {
+        hits: local.filter((point) => shape2.isPointInFill(point)).length,
+        paint: style.fill,
+        opacity: style.fillOpacity
+      }
+    ].filter((layer) => layer.paint !== "none");
+  }
+  function svgWords(element, lines, colour) {
+    const { fill, fillOpacity, stroke, strokeWidth, strokeOpacity } = getComputedStyle(element);
+    if (fill === "none") return { unknown: "the words have no fill" };
+    if (fill.startsWith("url("))
+      return { unknown: "the words are filled with a gradient or pattern" };
+    if (!CSS.supports("color", fill)) return { unknown: "the words take their fill from elsewhere" };
+    if (stroke !== "none" && parseFloat(strokeWidth) && Number(strokeOpacity))
+      return { unknown: "the words have an outline" };
+    const own = colour(fill);
+    if (own.a < 1 || Number(fillOpacity) < 1 || translucent(element))
+      return { unknown: "element or an ancestor is translucent" };
+    const points = lines.flatMap(
+      (line) => DOWN.flatMap(
+        (down) => ACROSS.map(
+          (across) => new DOMPoint(line.left + across * line.width, line.top + down * line.height)
+        )
+      )
+    );
+    const words = element.closest("text");
+    let root = element.ownerSVGElement;
+    while (root?.ownerSVGElement) root = root.ownerSVGElement;
+    const beneath = [...root?.querySelectorAll(PAINTERS) ?? []].filter(
+      (shape2) => words && shape2.compareDocumentPosition(words) === Node.DOCUMENT_POSITION_FOLLOWING && !shape2.closest("defs, clipPath, mask, marker, pattern, symbol") && shape2.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+    );
+    for (const shape2 of beneath.reverse())
+      for (const { hits, paint: paint2, opacity } of layers(shape2, points)) {
+        if (!hits || Number(opacity) === 0) continue;
+        if (paint2 === void 0) return { unknown: "background is an image or copied content" };
+        if (altered(shape2)) return { unknown: "background is clipped, masked or filtered" };
+        if (paint2.startsWith("url(")) return { unknown: "background is a gradient or pattern" };
+        if (!CSS.supports("color", paint2)) return { unknown: "background is painted from elsewhere" };
+        const under = colour(paint2);
+        if (under.a === 0) continue;
+        if (under.a < 1 || Number(opacity) < 1 || translucent(shape2))
+          return { unknown: "a shape beneath the words is translucent" };
+        if (hits < points.length) return { unknown: "a shape covers only part of the words" };
+        return { fill: own, beneath: under };
+      }
+    return { fill: own };
+  }
   function collectElements(skip) {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
@@ -1921,6 +2006,12 @@ var __swashDesignCheck = (() => {
       const svg = element instanceof SVGElement;
       const corners = radii(style, rect);
       const points = pathPoints(element);
+      let words;
+      if (element instanceof SVGElement && text && element.closest("text")) {
+        const painted3 = svgWords(element, textRects, colour);
+        const outer = element.closest("svg:not(svg svg)");
+        words = "unknown" in painted3 ? painted3 : { ...painted3, svg: (outer && indices.get(outer)) ?? collectedAncestor(element) };
+      }
       const border2 = (side) => ({
         width: parseFloat(style[`border${side}Width`]) || 0,
         style: style[`border${side}Style`],
@@ -1982,7 +2073,8 @@ var __swashDesignCheck = (() => {
           fill: style.fill,
           stroke: `${style.stroke} ${style.strokeWidth} ${style.strokeDasharray}`
         } : {},
-        ...points ? { points } : {}
+        ...points ? { points } : {},
+        ...words ? { svgWords: words } : {}
       });
     }
     return { snapshot: result, elements };

@@ -1,9 +1,9 @@
 # Behaviour: state machines and activities
 
-Status: draft 3, 2026-12-31 (users and access tokens marked planned); draft 2 2026-12-10 for ADRs 0009 to 0012, draft 1 2026-12-09. UML state machines for
+Status: draft 3, 2026-12-31 (everything of the hosted service that is not built is marked planned); draft 2 2026-12-10 for ADRs 0009 to 0012, draft 1 2026-12-09. UML state machines for
 everything in Swash that has a lifecycle, and activity diagrams for the two flows whose order is the design.
 Draft 2 marks the export job superseded ([ADR 0009](../adr/0009-swash-and-prism-are-one-product.md)). The done
-gate it added was rejected by the owner 2026-12-11: evals found a clear definition of done and small tasks enough. **Each transition is a test:** a scenario per allowed
+gate it added was rejected by the owner 2026-12-11: evals found a clear definition of done and small tasks enough. **Each transition of a built part is a test:** a scenario per allowed
 transition, and a refusal test for each forbidden one that a caller could attempt (for example, approving a
 revoked user).
 
@@ -55,7 +55,11 @@ The export job's lifecycle (queued, running, retrying, dead-lettered, succeeded,
 queue and worker. Kits live in the user's repo and Claude exports tokens locally from generator output, so the
 server has no job to track.
 
-## Release (Operations)
+## Release of the hosted service (planned, MVP1: Operations)
+
+None of these stages exist yet. There is a `Dockerfile` for the API, but no pipeline builds, deploys or releases
+it. The local plugin doesn't go through these stages: it is released as source
+([ADR 0021](../adr/0021-the-first-release-is-the-local-plugin.md)).
 
 ```mermaid
 stateDiagram-v2
@@ -70,7 +74,10 @@ stateDiagram-v2
     Superseded --> [*]
 ```
 
-## Service mode (cost guardrails, ADR 0005)
+## Service mode (planned, MVP1: cost guardrails, ADR 0005)
+
+Nothing here runs. The budget and its alerts are written in `infra/terraform/budget.tf`, but nothing listens to
+them yet, and the API has no paused mode.
 
 ```mermaid
 stateDiagram-v2
@@ -121,7 +128,11 @@ flowchart TB
     fixable -->|no| explain([Claude explains the conflict<br/>and asks the designer])
 ```
 
-## Activity: one request through the Tools API
+## Activity: one request through the Tools API (partly built)
+
+Solid boxes are built; the dashed ones, for the pause and the rate limit, are planned. Sign-in is not built
+either: in its sign-in mode the API answers every tool request with 401, and only the local development mode lets
+one through.
 
 ```mermaid
 flowchart TB
@@ -138,4 +149,7 @@ flowchart TB
     valid -->|no| p400([400 + issues + ref])
     valid -->|yes| run[Run the tool] --> ok([200 + result + ref])
     run -.->|unexpected error| p500([500 + ref, details only in logs])
+
+    classDef planned stroke-dasharray: 5 5
+    class mode,p503,rate,p429 planned
 ```

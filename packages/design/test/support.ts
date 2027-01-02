@@ -32,6 +32,7 @@ export type Problem = { file: string; field: string; message: string };
 export type Validation =
   | {
       valid: true;
+      note?: string;
       read: { file: string; format: string }[];
       skipped: { file: string; reason: string }[];
       rules: { id: string; tier: string; layer: string; off?: string }[];

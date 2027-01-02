@@ -12,6 +12,7 @@ import {
   DesignError,
   FeedbackNote,
   isDesignFile,
+  isEarlierGenerated,
   isGenerated,
   KNOWN_DETECTORS,
   OFF_PARAMS,
@@ -250,6 +251,8 @@ export async function checkWithRules(
       };
       for (const [file, text] of output) {
         const actual = existing.get(file);
+        // Said once, below, whether or not the file is still produced.
+        if (actual !== undefined && isEarlierGenerated(file, actual)) continue;
         if (file === DESIGN_FILE && root !== undefined && actual === undefined) continue;
         if (actual === undefined) report(file, 'is missing; run the project tool');
         else if (actual !== text)
@@ -257,7 +260,13 @@ export async function checkWithRules(
       }
       for (const [file, text] of existing) {
         if (!isGenerated(file, text)) continue;
-        if (page(file)) {
+        if (isEarlierGenerated(file, text)) {
+          const tool = page(file) ? 'board' : 'project';
+          report(
+            file,
+            `is out of date: Swash wrote it under its earlier name; run the ${tool} tool to write it again`,
+          );
+        } else if (page(file)) {
           const problem = await stalePage(files, text);
           if (problem) report(file, problem);
         } else if (!output.has(file)) report(file, 'is no longer produced');

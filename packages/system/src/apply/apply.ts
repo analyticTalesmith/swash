@@ -1,5 +1,6 @@
 // From ../prism src/logic/apply/apply.ts at e84c223, with its input from ../prism src/schemas/apply.ts.
 import {
+  COMPONENT_SAMPLE,
   DecisionNote,
   DesignError,
   KNOWN_DETECTORS,
@@ -58,6 +59,7 @@ export async function apply(
   for (const item of applied) {
     const inner = item.file.slice(folder.length + 1);
     if (
+      !COMPONENT_SAMPLE.test(inner) &&
       !/^(?:tokens\/(?:themes\/[^/]+\/)?[^/]+\.json|(?:components|contracts|flows|playbooks)\/[^/]+\.md|rules\/[^/]+\.yaml|brand\/.+)$/.test(
         inner,
       )

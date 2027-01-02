@@ -415,6 +415,9 @@ export function routeFile(route: string): string | undefined {
   return /\.html?$/i.test(file) ? file : undefined;
 }
 
+/** A component's sample, by its path in design/: the page that shows it, which `apply` takes with its entry. */
+export const COMPONENT_SAMPLE = /^components\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/;
+
 function classify(file: string): Kind {
   const inner = file.slice(FOLDER.length + 1);
   if (inner.startsWith('history/')) return { skip: 'a kept round, which the board tool writes' };
@@ -455,7 +458,7 @@ function classify(file: string): Kind {
   const rule = /^rules\/([^/]+)\.yaml$/.exec(inner);
   if (rule) return { format: 'rule-layer', id: rule[1] ?? '' };
   if (TOKEN_FILE.test(file) || THEME_FILE.test(file)) return { format: 'design-tokens', id: '' };
-  if (/^components\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(inner))
+  if (COMPONENT_SAMPLE.test(inner))
     return { skip: 'a component specimen, shown on the brand kit page' };
   if (inner.startsWith('work/')) return { skip: 'work in flight is not validated' };
   if (NO_FORMAT_YET.some((prefix) => inner === prefix || inner.startsWith(prefix))) {

@@ -6,6 +6,7 @@ import { validateDesignTool } from './tools';
 
 export { DesignError } from './errors';
 export {
+  COMPONENT_SAMPLE,
   DesignFolderError,
   applyProposal,
   coversDesignFolder,

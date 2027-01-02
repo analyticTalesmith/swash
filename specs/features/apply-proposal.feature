@@ -20,6 +20,12 @@ Feature: Apply a proposal
     And the project then checks with no "generated-files-current" finding
 
   @integration @H.2
+  Scenario: an-entry-and-its-sample-are-applied-together
+    Given a proposal with a component's entry and its sample
+    When it is applied
+    Then both are in design/ and the decision note names both
+
+  @integration @H.2
   Scenario Outline: refuses-and-writes-nothing
     Given <situation>
     When "<proposal>" is applied with the note "teal-primary"
@@ -34,6 +40,8 @@ Feature: Apply a proposal
       | a decision note "teal-primary" already                        | colour-0 | design/decisions/teal-primary.md already exists; choose another note id                                                     |
       | a proposal "bad" holding "tokens/color.json" that is not JSON | bad      | design/tokens/color.json                                                                                                    |
       | a proposal "deep" holding "tokens/old/color.json"             | deep     | tokens/old/color.json would not be a known design file                                                                      |
+      | a proposal "css" holding "components/button.css"              | css      | components/button.css would not be a known design file                                                                      |
+      | a proposal "cased" holding "components/Button.html"           | cased    | components/Button.html would not be a known design file                                                                     |
       | a hand-written "design/css/index.css"                         | colour-0 | design/css/index.css is not a generated file                                                                                |
       | a proposal "rules-0" whose rule layer loosens a floor         | rules-0  | loosens the floor                                                                                                           |
 

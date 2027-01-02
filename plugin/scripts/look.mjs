@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { findBrowser, parseShot, valuelessAttribute, writePng } from './export-image.mjs';
+import { parseShot, valuelessAttribute, withBrowser, writePng } from './export-image.mjs';
 
 const GAP = 24;
 const LABEL_HEIGHT = 32;
@@ -181,7 +181,6 @@ export async function look(pictures, sizes, { out, browser, fonts, ground } = {}
   if (ground && !/^[#\w(),.%/ -]+$/.test(ground))
     throw new Error(`--ground reads a CSS color, not "${ground}".`);
   if (fonts && !existsSync(fonts)) throw new Error(`No such stylesheet: ${fonts}`);
-  const executable = findBrowser(browser, usual);
   const png = path.resolve(
     out ??
       path.join(
@@ -195,7 +194,9 @@ export async function look(pictures, sizes, { out, browser, fonts, ground } = {}
   try {
     const page = path.join(folder, 'look.html');
     writeFileSync(page, lookPage(files, sizes, fonts, ground));
-    await writePng(executable, pathToFileURL(page).href, png, pageSize(rows(files, sizes)), 1);
+    const draw = (running) =>
+      writePng(running, pathToFileURL(page).href, png, pageSize(rows(files, sizes)), 1);
+    await withBrowser(browser, draw, usual);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

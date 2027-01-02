@@ -3,8 +3,8 @@
 // placeholder marks, it returns the elements beside the snapshot for detectors that ask the page, and it skips
 // elements clipped to nothing (screen-reader-only text, focus guards). It keeps `data-reading` (a deck marks a talk), `data-headline` (a social
 // image marks its headline) and what the figure rules read of an SVG figure: its data attributes, its data block, an element's paint and the
-// points along a connector, and each corner's radius.
-import type { Snapshot, Colour } from '../schemas/snapshot';
+// points along a connector, and each corner's radius, and what paints SVG words and what is painted beneath them.
+import type { Snapshot, SnapshotElement, Colour } from '../schemas/snapshot';
 const STEPS = 4;
 /** The attributes an SVG figure is tagged with (plugin/skills/design-explainer/figures.md). */
 const FIGURE_ATTRIBUTES = [
@@ -89,6 +89,110 @@ function radii(style: CSSStyleDeclaration, rect: DOMRect): number[] {
       ? (parseFloat(value) / 100) * Math.min(rect.width, rect.height)
       : parseFloat(value) || 0,
   );
+}
+
+/** Where across and down each line of words the paint beneath is sampled, as shares of the line's box. */
+const ACROSS = [0.02, 0.14, 0.26, 0.38, 0.5, 0.62, 0.74, 0.86, 0.98];
+const DOWN = [0.3, 0.5, 0.7];
+/** What an SVG can paint that words can sit on; other words are left to the overlap rule. */
+const PAINTERS = 'rect, circle, ellipse, line, polyline, polygon, path, image, use, foreignObject';
+
+const translucent = (element: Element): boolean => {
+  for (let node: Element | null = element; node; node = node.parentElement)
+    if (Number(getComputedStyle(node).opacity) < 1) return true;
+  return false;
+};
+const altered = (element: Element): boolean => {
+  for (let node: Element | null = element; node instanceof SVGElement; node = node.parentElement) {
+    const { clipPath, maskImage, filter } = getComputedStyle(node);
+    if (clipPath !== 'none' || maskImage !== 'none' || filter !== 'none') return true;
+  }
+  return false;
+};
+
+/** What a shape paints, topmost first, each with how many of the points it reaches. */
+function layers(shape: Element, points: DOMPoint[]) {
+  // A picture, a copy or HTML: where it reaches is known by its box, and what it paints there is not known.
+  if (!(shape instanceof SVGGeometryElement)) {
+    const box = shape.getBoundingClientRect();
+    const hits = points.filter(
+      ({ x, y }) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
+    );
+    return [{ hits: hits.length, paint: undefined, opacity: '1' }];
+  }
+  const matrix = shape.getScreenCTM()?.inverse();
+  const local = matrix ? points.map((point) => point.matrixTransform(matrix)) : [];
+  const style = getComputedStyle(shape);
+  return [
+    {
+      hits: parseFloat(style.strokeWidth)
+        ? local.filter((point) => shape.isPointInStroke(point)).length
+        : 0,
+      paint: style.stroke,
+      opacity: style.strokeOpacity,
+    },
+    {
+      hits: local.filter((point) => shape.isPointInFill(point)).length,
+      paint: style.fill,
+      opacity: style.fillOpacity,
+    },
+  ].filter((layer) => layer.paint !== 'none');
+}
+
+/**
+ * For words drawn in an SVG: their fill, and the color of the shape painted under all of them in that SVG (none
+ * when they sit on the page behind it), or why these can't be known. An SVG paints in document order, so the
+ * shapes beneath the words are those before them, the last one on top.
+ */
+function svgWords(
+  element: SVGElement,
+  lines: DOMRect[],
+  colour: (value: string) => Colour,
+): { fill: Colour; beneath?: Colour } | { unknown: string } {
+  const { fill, fillOpacity, stroke, strokeWidth, strokeOpacity } = getComputedStyle(element);
+  if (fill === 'none') return { unknown: 'the words have no fill' };
+  if (fill.startsWith('url('))
+    return { unknown: 'the words are filled with a gradient or pattern' };
+  if (!CSS.supports('color', fill)) return { unknown: 'the words take their fill from elsewhere' };
+  // An outline or halo sets what the words are read against, more than what is beneath them does.
+  if (stroke !== 'none' && parseFloat(strokeWidth) && Number(strokeOpacity))
+    return { unknown: 'the words have an outline' };
+  const own = colour(fill);
+  if (own.a < 1 || Number(fillOpacity) < 1 || translucent(element))
+    return { unknown: 'element or an ancestor is translucent' };
+  const points = lines.flatMap((line) =>
+    DOWN.flatMap((down) =>
+      ACROSS.map(
+        (across) => new DOMPoint(line.left + across * line.width, line.top + down * line.height),
+      ),
+    ),
+  );
+  const words = element.closest('text');
+  let root = element.ownerSVGElement;
+  while (root?.ownerSVGElement) root = root.ownerSVGElement;
+  const beneath = [...(root?.querySelectorAll(PAINTERS) ?? [])].filter(
+    (shape) =>
+      words &&
+      shape.compareDocumentPosition(words) === Node.DOCUMENT_POSITION_FOLLOWING &&
+      !shape.closest('defs, clipPath, mask, marker, pattern, symbol') &&
+      shape.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+  );
+  for (const shape of beneath.reverse())
+    for (const { hits, paint, opacity } of layers(shape, points)) {
+      if (!hits || Number(opacity) === 0) continue;
+      if (paint === undefined) return { unknown: 'background is an image or copied content' };
+      if (altered(shape)) return { unknown: 'background is clipped, masked or filtered' };
+      if (paint.startsWith('url(')) return { unknown: 'background is a gradient or pattern' };
+      // The canvas that reads a color keeps its last one for a value it can't read, such as context-fill.
+      if (!CSS.supports('color', paint)) return { unknown: 'background is painted from elsewhere' };
+      const under = colour(paint);
+      if (under.a === 0) continue;
+      if (under.a < 1 || Number(opacity) < 1 || translucent(shape))
+        return { unknown: 'a shape beneath the words is translucent' };
+      if (hits < points.length) return { unknown: 'a shape covers only part of the words' };
+      return { fill: own, beneath: under };
+    }
+  return { fill: own };
 }
 
 /** Every shown element of the page, leaving out `skip` and what it holds. */
@@ -209,6 +313,15 @@ export function collectElements(skip?: Element): { snapshot: Snapshot; elements:
     const svg = element instanceof SVGElement;
     const corners = radii(style, rect);
     const points = pathPoints(element);
+    let words: SnapshotElement['svgWords'];
+    if (element instanceof SVGElement && text && element.closest('text')) {
+      const painted = svgWords(element, textRects, colour);
+      const outer = element.closest('svg:not(svg svg)');
+      words =
+        'unknown' in painted
+          ? painted
+          : { ...painted, svg: (outer && indices.get(outer)) ?? collectedAncestor(element) };
+    }
     const border = (side: 'Top' | 'Right' | 'Bottom' | 'Left') => ({
       width: parseFloat(style[`border${side}Width`]) || 0,
       style: style[`border${side}Style`],
@@ -279,6 +392,7 @@ export function collectElements(skip?: Element): { snapshot: Snapshot; elements:
           }
         : {}),
       ...(points ? { points } : {}),
+      ...(words ? { svgWords: words } : {}),
     });
   }
   return { snapshot: result, elements };

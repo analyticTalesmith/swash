@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.2
+
+- **Words in an SVG are checked for contrast properly.** They are judged by the color they are drawn in and the shape beneath
+  them, or marked "not judged" with a reason when that can't be known, such as over a gradient. A design that passed before
+  may now show real contrast problems.
+- Image exports no longer hang with a browser that does not answer, such as an unpacked developer build of Chromium on
+  Linux. They try the next browser or stop with a reason. **Changed:** they no longer read `$BROWSER`; name a browser with
+  `SWASH_BROWSER` or `--browser`, as for decks and films.
+- `check`, `verify` and `board` work in a project whose generated files have Swash's earlier CSS names. The files are reported
+  as out of date and replaced the next time Swash writes them.
+- `validate-design` says so when it found nothing to validate.
+- `apply` takes a new component together with its sample.
+- The PowerPoint export's `image-size` package moves to a version without a known security warning.
+
 ## 0.1.1
 
 - **A page is only called clean when Swash rendered it.** In 0.1.0 the `verify` tool took results handed to it in place of

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { afterAll, describe, expect, it } from 'vitest';
 // @ts-expect-error The plugin's scripts are plain JavaScript with no types; they are read as the plugin ships them.
-import { findBrowser } from '../../plugin/scripts/export-image.mjs';
+import { findBrowser } from '../../plugin/scripts/lib/devtools.mjs';
 // @ts-expect-error As above.
 import { lookPage } from '../../plugin/scripts/look.mjs';
 

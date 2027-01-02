@@ -24,7 +24,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { findBrowser, writePng } from './export-image.mjs';
+import { writePng } from './export-image.mjs';
+import { startBrowser } from './lib/devtools.mjs';
 import { findOnPath } from './export-publication.mjs';
 
 const run = promisify(execFile);
@@ -125,9 +126,9 @@ export async function renderPdfPages(pdf, { out, dpi = 110, browser } = {}) {
       (name) => /^page-\d+\.png$|^sheet\.png$/.test(name) && !written.has(name),
     ))
       rmSync(path.join(folder, file));
-    let executable;
+    let running;
     try {
-      executable = findBrowser(browser);
+      running = await startBrowser(browser, ['--hide-scrollbars']);
     } catch (error) {
       console.error(`${error.message} The pages are written; the sheet of thumbnails is not.`);
       return { pages };
@@ -135,8 +136,12 @@ export async function renderPdfPages(pdf, { out, dpi = 110, browser } = {}) {
     const sheet = path.join(folder, 'sheet.png');
     const { html, width, height } = sheetPage(pages);
     const page = path.join(work, 'sheet.html');
-    writeFileSync(page, html);
-    await writePng(executable, pathToFileURL(page).href, sheet, { width, height }, 1);
+    try {
+      writeFileSync(page, html);
+      await writePng(running, pathToFileURL(page).href, sheet, { width, height }, 1);
+    } finally {
+      await running.close();
+    }
     return { pages, sheet };
   } finally {
     rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });

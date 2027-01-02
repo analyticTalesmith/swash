@@ -68,6 +68,73 @@ describe('private-data scan', () => {
   });
 });
 
+// Card known-bugs-after-0-1-1: a hunk's line counts say what is content, so content is never taken for a header.
+describe('the added lines of a diff', () => {
+  const scan = makeScanner({});
+  const address = mail('person', 'company.io');
+  const found = (where: string, line: number) => ({ kind: 'email address', where, line });
+
+  it('are read whatever they start with, and the next file is still found', () => {
+    const { dir } = repoWith([{ 'a.txt': '-- old\nkeep\n', 'b.txt': 'b\n' }]);
+    writeFileSync(path.join(dir, 'a.txt'), `++ ${address}\n-- ${address}\nkeep\n++ b/other.txt\n`);
+    writeFileSync(path.join(dir, 'b.txt'), `b\n${address}`);
+    const diff = execFileSync('git', ['diff', '--no-color', '-U0'], { cwd: dir, encoding: 'utf8' });
+    expect(scanDiff(diff, scan)).toEqual([found('a.txt', 1), found('a.txt', 2), found('b.txt', 2)]);
+  });
+
+  // Git can print a hunk count that has wrapped below zero on a merge that deletes a file (seen in git 2.55).
+  it('are read from a merge that deletes a file, whatever its hunk counts say', () => {
+    const { dir } = repoWith([{ 'a.txt': 'e\nb\nd\n', 'b.txt': 'k\n' }]);
+    const git = (...args: string[]) =>
+      execFileSync(
+        'git',
+        [
+          '-c',
+          'user.name=t',
+          '-c',
+          'user.email=t@example.com',
+          '-c',
+          'core.autocrlf=false',
+          ...args,
+        ],
+        { cwd: dir, encoding: 'utf8', stdio: 'pipe' },
+      );
+    const commit = (files: Record<string, string>) => {
+      for (const [name, text] of Object.entries(files)) writeFileSync(path.join(dir, name), text);
+      git('add', '.');
+      git('commit', '-q', '--no-gpg-sign', '-m', 'step');
+    };
+    git('checkout', '-q', '-b', 'first');
+    git('checkout', '-q', '-b', 'other');
+    commit({ 'a.txt': 'e\ne\nb\nd\n', 'b.txt': 'k\no\n' });
+    git('checkout', '-q', 'first');
+    commit({ 'a.txt': 'e\ne1\nb\nc1\nd\n', 'b.txt': 'm\nk\n' });
+    // The two sides conflict, which the next lines settle, so the merge command itself fails.
+    spawnSync('git', ['merge', '-q', '--no-commit', 'other'], { cwd: dir });
+    git('rm', '-qf', 'a.txt');
+    commit({ 'b.txt': `m\nk\no\n${address}\n` });
+    const diff = git('show', '--format=', '--no-color', '-U0', 'HEAD');
+    expect(scanDiff(diff, scan)).toEqual([found('b.txt', 4)]);
+  });
+
+  it('are read from a merge, whichever parent they are new to', () => {
+    const diff = [
+      'diff --cc a.txt',
+      '--- a/a.txt',
+      '+++ b/a.txt',
+      '@@@ -1,1 -1,1 +1,3 @@@',
+      '- ours',
+      ' -theirs',
+      `++++ ${address}`,
+      ` +${address}`,
+      `+ ${address}`,
+      '@@@ -9,0 -9,0 +11 @@@',
+      `++${address}`,
+    ].join('\n');
+    expect(scanDiff(diff, scan)).toEqual([1, 2, 3, 11].map((line) => found('a.txt', line)));
+  });
+});
+
 // The one allowed line: the copyright line of the test font's license, beside the font.
 const LICENSE = 'packages/surfaces/test/fixtures/seedkeep/design/fonts/alfa-latin-LICENSE.txt';
 const NOTICE = `Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | ${mail('info', 'jmsole.cl')}), with Reserved Font Name "Alfa Slab".`;

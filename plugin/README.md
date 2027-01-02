@@ -57,7 +57,8 @@ claude plugin install swash@swash
   mode at `#present` (one slide full screen, builds by key, the slide number) and a speaker view with the notes
   and the next slide.
 - `scripts/export-image.mjs`: exports the inline `<svg>` images of a page as SVG and PNG, the PNG drawn by an
-  installed Chrome or Edge (run by Node; the `design-explainer` skill uses it, and any later image skill can). With
+  installed Chrome or Edge, driven by `scripts/lib/devtools.mjs` (`--browser` or `SWASH_BROWSER` names one; run by
+  Node; the `design-explainer` skill uses it, and any later image skill can). With
   `--shot name=WxH[#fragment]` it instead draws the page itself at a window size into a PNG each, which the
   `design-social-image` skill uses for each canvas and carousel frame. With `--icons` and `--home` it writes a site's
   icon files (`scripts/lib/icon-files.mjs`) from two square SVGs: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`,
@@ -70,7 +71,7 @@ claude plugin install swash@swash
   installs it (`specs/features/designs-that-move.feature`).
 - `scripts/look.mjs`: the look step for a picture Claude draws: checks an SVG is well formed XML, then draws it with
   the installed Chrome or Edge at each `--size label=WxH`, side by side and labeled on one PNG (several pictures in a row for each size, on white or `--ground`), and prints its path
-  (run by Node, reusing `export-image.mjs`'s browser finding and drawing; the skills that make a picture use it, as
+  (run by Node, drawing as `export-image.mjs` does; the skills that make a picture use it, as
   the `pictures` entry says). `--fonts <fonts.css>` sets the picture inline under a stylesheet of `@font-face`
   rules, so its text is drawn in the faces the work uses.
 - `scripts/outline.mjs`: turns a logo's live SVG text into path shapes with the installed Chrome or Edge, so it needs

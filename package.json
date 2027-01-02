@@ -1,6 +1,6 @@
 {
   "name": "swash",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Hosted, approval-only design tools for people designing with Claude: generators, checks and design knowledge on the web and over MCP.",
   "license": "MIT",

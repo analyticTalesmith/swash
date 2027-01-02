@@ -163,6 +163,18 @@ Feature: Render and verify
       When it is verified with evidence that says nothing was found
       Then the page is rendered and the pale text is a finding
 
+    @system @G.3
+    Scenario: svg-words-are-judged-by-their-paint
+      Given an SVG with pale words on a dark band, and dark words on the same band
+      When the page is checked
+      Then only the dark words are a contrast finding
+
+    @system @G.3
+    Scenario: svg-words-over-a-gradient-are-not-judged
+      Given an SVG with words over a gradient
+      When the page is checked
+      Then the words are not judged, with the reason, and are not a finding
+
   Rule: A fixed canvas is held at its exact size and must contain its content
 
     @integration @G.5

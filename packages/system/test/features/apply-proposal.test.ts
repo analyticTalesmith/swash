@@ -145,6 +145,10 @@ describeFeature(feature, ({ Background, Scenario, ScenarioOutline }) => {
         writeFiles(root, { 'design/work/bad/tokens/color.json': 'bad' });
       if (s === 'a proposal "deep" holding "tokens/old/color.json"')
         writeFiles(root, { 'design/work/deep/tokens/old/color.json': '{}' });
+      if (s === 'a proposal "css" holding "components/button.css"')
+        writeFiles(root, { 'design/work/css/components/button.css': 'button {}' });
+      if (s === 'a proposal "cased" holding "components/Button.html"')
+        writeFiles(root, { 'design/work/cased/components/Button.html': '<button></button>' });
       if (s === 'a hand-written "design/css/index.css"')
         writeFiles(root, { 'design/css/index.css': 'hand made' });
       if (s === 'a proposal "rules-0" whose rule layer loosens a floor')
@@ -165,6 +169,30 @@ describeFeature(feature, ({ Background, Scenario, ScenarioOutline }) => {
       expect(await snapshot(root)).toEqual(before);
     });
   });
+  Scenario('an-entry-and-its-sample-are-applied-together', ({ Given, When, Then }) => {
+    const entry = '---\nid: button\n---\n\nActions.\n';
+    const sample = '<button>Save</button>\n';
+    Given("a proposal with a component's entry and its sample", () => {
+      writeFiles(root, {
+        'design/work/parts/components/button.md': entry,
+        'design/work/parts/components/button.html': sample,
+      });
+    });
+    When('it is applied', async () => {
+      await attempt('parts');
+      expect(error).toBeUndefined();
+    });
+    Then('both are in design/ and the decision note names both', () => {
+      const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
+      expect(read('design/components/button.md')).toBe(entry);
+      expect(read('design/components/button.html')).toBe(sample);
+      const both = ['design/components/button.html', 'design/components/button.md'];
+      expect(answer.written).toEqual(both);
+      const parsed = parseFrontMatter(read(answer.note), 'teal-primary');
+      expect('data' in parsed && DecisionNote.parse(parsed.data).files).toEqual(both);
+    });
+  });
+
   Scenario('names-a-wrong-note-field', ({ When, Then, And }) => {
     When('"colour-0" is applied with a note whose reasonType is "hunch"', async () => {
       before = await snapshot(root);

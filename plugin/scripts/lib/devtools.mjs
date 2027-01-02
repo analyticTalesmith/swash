@@ -1,5 +1,6 @@
 // Runs an installed Edge, Chrome or Chromium without a window and drives it over its DevTools protocol, with nothing
-// but Node: browser-pdf.mjs and export-deck.mjs print with it, and export-video.mjs draws a film's pictures with it. Nothing is sent
+// but Node: browser-pdf.mjs and export-deck.mjs print with it, export-image.mjs (and look.mjs and pdf-pages.mjs through
+// it) draws pictures with it, and export-video.mjs a film's. Nothing is sent
 // anywhere: the browser listens on this machine only.
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -27,7 +28,7 @@ function browsersToTry(named, usual = CANDIDATES) {
   const found = chosen ? [chosen] : usual.filter((path) => existsSync(path));
   if (found.length === 0)
     throw new Error(
-      'No browser found: install Microsoft Edge or Google Chrome, or set SWASH_BROWSER.',
+      'No browser found: install Microsoft Edge or Google Chrome, or set SWASH_BROWSER (or give --browser, where the script takes it).',
     );
   return found;
 }

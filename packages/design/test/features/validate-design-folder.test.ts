@@ -187,6 +187,41 @@ describeFeature(feature, ({ Scenario, Rule }) => {
     });
   });
 
+  Scenario('validating-nothing-says-so', ({ Given, When, Then }) => {
+    let root = '';
+    let result: Validation;
+    Given('a project with no design files', () => {
+      root = makeProject({ 'src/site.css': 'p { color: red }\n' });
+    });
+    When('its design folder is validated', async () => {
+      result = await validate(root);
+    });
+    Then('the answer says nothing was validated', () => {
+      expect(result).toMatchObject({
+        valid: true,
+        read: [],
+        note: 'Nothing was validated: no design file was read.',
+      });
+    });
+  });
+
+  Scenario('says-when-the-paths-match-no-design-file', ({ Given, When, Then }) => {
+    let root = '';
+    let result: Validation;
+    Given('a project with a settings file and a source file outside its design folder', () => {
+      root = makeProject({ ...SETTINGS, 'src/site.css': 'p { color: red }\n' });
+    });
+    When('only the source file is validated', async () => {
+      result = await validate(root, ['src/site.css']);
+    });
+    Then('the answer says no design file under the paths was validated', () => {
+      expect(result).toMatchObject({
+        valid: true,
+        note: 'No design file under the paths given was validated. Only the files that are always read (the settings, tokens and rules) were.',
+      });
+    });
+  });
+
   Scenario('accepts-a-valid-design-folder', ({ Given, When, Then, And }) => {
     let root = '';
     let result: Validation;

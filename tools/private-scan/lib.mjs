@@ -71,20 +71,41 @@ function refusedKinds(scan, path, line) {
   return kinds.filter((kind) => kind !== ALLOWED_LINE.kind);
 }
 
-/** The added lines of a unified diff, with file and line number. */
+/**
+ * The added lines of a unified or combined (merge) diff, with file and line number. A hunk's line counts say where
+ * its content ends, so a content line that looks like a file header is still read as content.
+ */
 export function* addedLines(diff) {
   let path = null;
+  // Inside a hunk: how many lines are still to come of the new file and of each old one, one per parent.
   let line = 0;
+  let news = 0;
+  let olds = [];
   for (const row of diff.split('\n')) {
-    if (row.startsWith('+++ ')) {
+    // No content row starts with these (each starts with its marks), so they end a hunk whatever its counts say:
+    // git prints a wrapped, far too large count on some merges.
+    if (row.startsWith('diff ') || row.startsWith('@@')) [news, olds] = [0, []];
+    if (news > 0 || olds.some((count) => count > 0)) {
+      if (row.startsWith('\\')) continue; // "\ No newline at end of file"
+      // One column per parent: "-" is a line of that parent that the new file lacks.
+      const marks = row.slice(0, olds.length);
+      const removed = marks.includes('-');
+      olds = olds.map((count, i) => (marks[i] === (removed ? '-' : ' ') ? count - 1 : count));
+      if (removed) continue;
+      if (marks.includes('+') && path !== null)
+        yield { path, line, text: row.slice(olds.length).replace(/\r$/, '') };
+      line++;
+      news--;
+    } else if (row.startsWith('+++ ')) {
       const named = row.slice(4).replace(/\r$/, '').replace(/^"|"$/g, '');
       path = named === '/dev/null' ? null : named.replace(/^b\//, '');
     } else if (row.startsWith('@@')) {
-      const start = /\+(\d+)/.exec(row);
-      line = start ? Number(start[1]) : 0;
-    } else if (row.startsWith('+') && path !== null) {
-      yield { path, line, text: row.slice(1).replace(/\r$/, '') };
-      line++;
+      // "@@ -a,b +c,d @@", or for a merge "@@@ -a,b -c,d +e,f @@@"; a count of 1 is left out.
+      const ranges = /^(@@+) (.*?) \1/.exec(row)?.[2]?.split(' ') ?? [];
+      const counts = ranges.map((range) => Number(range.split(',')[1] ?? 1));
+      news = counts.pop() ?? 0;
+      olds = counts;
+      line = Number(/\+(\d+)/.exec(row)?.[1] ?? 0);
     }
   }
 }

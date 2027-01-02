@@ -6,11 +6,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { describeFeature, loadFeature } from '@amiceli/vitest-cucumber';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { checkTool, type Verdict } from '@swash/checks';
 import { knowledgeTools, shippedCorpus } from '@swash/knowledge';
 // @ts-expect-error The plugin's scripts are plain JavaScript with no types; they are read as the plugin ships them.
-import { findBrowser } from '../../../plugin/scripts/export-image.mjs';
+import { CANDIDATES, findBrowser } from '../../../plugin/scripts/lib/devtools.mjs';
+// @ts-expect-error As above.
+import { look } from '../../../plugin/scripts/look.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '../../..');
 const feature = await loadFeature(
@@ -292,5 +294,75 @@ describe('the tags a page shares with', () => {
       const found = await share({}, { rules: [RULE], pages: [address] });
       expect(found.map((f) => f.where)).toEqual([address, address, address, address]);
     });
+  });
+});
+
+// Card known-bugs-after-0-1-1, point 5: image exports draw through lib/devtools.mjs, with its one browser list.
+describe('how image exports choose and drive a browser', () => {
+  const drawn = hasBrowser ? it : it.skip;
+  const EXPORT = path.join(REPO, 'plugin/scripts/export-image.mjs');
+  const run = (args: string[], env: Record<string, string> = {}) =>
+    spawnSync(process.execPath, [EXPORT, ...args], {
+      encoding: 'utf8',
+      timeout: 120_000,
+      env: { ...process.env, SWASH_BROWSER: '', ...env },
+    });
+  const FRAMES =
+    '<!doctype html><style>body{margin:0;background:#fff}div{display:none;width:100px;height:60px;background:#00f}div:target{display:block}</style><div id="two"></div>';
+
+  drawn('draws a fragment at its size and scale, whatever $BROWSER names', () => {
+    const root = project({ 'post.html': FRAMES });
+    const done = run(
+      [path.join(root, 'post.html'), '--shot', 'two=100x60#two', '--scale', '2'],
+      // A file that is there and is no browser.
+      { BROWSER: process.execPath },
+    );
+    expect(done.status, done.stderr).toBe(0);
+    expect(readPng(readFileSync(path.join(root, 'post-two.png')))).toMatchObject({
+      width: 200,
+      height: 120,
+      pixel: expect.arrayContaining([0, 0, 255]),
+    });
+  });
+
+  drawn('leaves what an icon does not cover see-through', () => {
+    const dot =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="16"/></svg>';
+    const root = project({ 'dot.svg': dot });
+    const drawing = path.join(root, 'dot.svg');
+    const done = run(['--icons', drawing, '--home', drawing, '--out', path.join(root, 'out')]);
+    expect(done.status, done.stderr).toBe(0);
+    const corner = readPng(readFileSync(path.join(root, 'out/icon-192.png')));
+    expect(corner).toEqual({ width: 192, height: 192, pixel: [0, 0, 0, 0] });
+  });
+
+  drawn('stops with the reason when the browser named will not start', () => {
+    const root = project({ 'post.html': FRAMES });
+    const done = run([
+      path.join(root, 'post.html'),
+      '--shot',
+      'two=100x60',
+      '--browser',
+      process.execPath,
+    ]);
+    expect(done.status).toBe(1);
+    expect(done.stderr).toMatch(/could not start: .*bad option/);
+  });
+
+  drawn('tries the next installed browser when one will not start', async () => {
+    const root = project({
+      'dot.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>',
+    });
+    const out = path.join(root, 'look.png');
+    vi.stubEnv('SWASH_BROWSER', '');
+    try {
+      await look(path.join(root, 'dot.svg'), [{ label: 'small', width: 10, height: 10 }], { out }, [
+        process.execPath,
+        ...CANDIDATES,
+      ]);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect(readPng(readFileSync(out)).height).toBeGreaterThan(10);
   });
 });

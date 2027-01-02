@@ -5,7 +5,7 @@ import path from 'node:path';
 import { describeFeature, loadFeature } from '@amiceli/vitest-cucumber';
 import { afterAll, expect, it } from 'vitest';
 // @ts-expect-error The plugin's scripts are plain JavaScript with no types; they are read as the plugin ships them.
-import { findBrowser } from '../../../plugin/scripts/export-image.mjs';
+import { findBrowser } from '../../../plugin/scripts/lib/devtools.mjs';
 // @ts-expect-error As above.
 import { look, xmlProblem } from '../../../plugin/scripts/look.mjs';
 
@@ -28,15 +28,15 @@ function installedBrowser(): string | undefined {
 const browser = installedBrowser();
 
 const scratch: string[] = [];
-const savedBrowser = process.env.BROWSER;
+const savedBrowser = process.env.SWASH_BROWSER;
 const folder = () => {
   const made = mkdtempSync(path.join(tmpdir(), 'swash-look-test-'));
   scratch.push(made);
   return made;
 };
 afterAll(() => {
-  if (savedBrowser === undefined) delete process.env.BROWSER;
-  else process.env.BROWSER = savedBrowser;
+  if (savedBrowser === undefined) delete process.env.SWASH_BROWSER;
+  else process.env.SWASH_BROWSER = savedBrowser;
   for (const made of scratch) rmSync(made, { recursive: true, force: true });
 });
 
@@ -111,7 +111,7 @@ describeFeature(
       let message = '';
       Given('a machine with no Chrome or Edge in a usual place and none named', () => {
         out = path.join(folder(), 'hero-look.png');
-        delete process.env.BROWSER;
+        delete process.env.SWASH_BROWSER;
       });
       When('Claude runs the look step', async () => {
         message = await look(
@@ -127,7 +127,7 @@ describeFeature(
       Then(
         'it stops with a message that names what to install or how to name a browser, and writes no PNG',
         () => {
-          expect(message).toMatch(/install Chrome or Edge/);
+          expect(message).toMatch(/install Microsoft Edge or Google Chrome/);
           expect(message).toMatch(/--browser/);
           expect(existsSync(out)).toBe(false);
         },

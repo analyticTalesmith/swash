@@ -13,6 +13,7 @@ import { afterAll, beforeAll, expect, test } from 'vitest';
 import { loadShippedRules } from '@swash/design';
 import { shippedCorpus } from '@swash/knowledge';
 import type { Verdict } from '../../src/schemas/verdict';
+import { designCheckScript } from '../../../../tools/test/design-check-script';
 import { check, makeProject, openProject, REPO, verify } from '../support';
 
 const text = readFileSync(path.join(REPO, 'specs/features/render-and-verify.feature'), 'utf8');
@@ -26,6 +27,49 @@ const media = shippedCorpus()
 const BUNDLE = path.join(REPO, 'plugin/dist/swash-local.js');
 const html =
   '<style>p { color: #aaa } button { width: 18px; height: 20px; padding: 0 } </style><p>Faint text</p><button>A</button><button>B</button>';
+
+const svg = (inside: string) =>
+  `<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="400" height="120">${inside}</svg></body>`;
+const GRADIENT =
+  '<defs><linearGradient id="g"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>';
+
+interface Contrast {
+  findings: string[];
+  unverified: string[][];
+}
+interface Judged {
+  findings: { ruleId: string; selector: string }[];
+  unverified: { ruleId?: string; selector: string; reason: string }[];
+}
+
+/**
+ * What the contrast rule says of a page, by the script verify injects; the quick check runs on the same page and
+ * must say the same.
+ */
+async function contrastOf(html: string): Promise<Contrast> {
+  const root = makeProject({ 'index.html': html });
+  const plan = (await check({}, { files: await openProject(root), rules, media: [] })).renderPlan;
+  const entry = plan?.pages[0];
+  if (!plan || !entry) throw new Error('Expected a plan.');
+  const page = await browser.newPage();
+  try {
+    await page.setContent(html);
+    const quick = await page.evaluate<Judged>(designCheckScript());
+    await page.addScriptTag({ content: readFileSync(plan.scriptFile, 'utf8') });
+    const evidence = await page.evaluate<Judged>(entry.run ?? '');
+    const of = ({ findings, unverified }: Judged): Contrast => ({
+      findings: findings.filter((f) => f.ruleId === CONTRAST).map((f) => f.selector),
+      unverified: unverified
+        .filter((u) => u.ruleId === CONTRAST)
+        .map((u) => [u.selector, u.reason]),
+    });
+    expect(of(quick)).toEqual(of(evidence));
+    return of(evidence);
+  } finally {
+    await page.close();
+  }
+}
+const CONTRAST = 'text-contrast-minimum';
 
 async function launch(): Promise<Browser> {
   for (const channel of [undefined, 'msedge', 'chrome']) {
@@ -170,6 +214,45 @@ describeFeature(feature, ({ Rule }) => {
       Then('the page is rendered and the pale text is a finding', () => {
         expect(verdict.findings.map((f) => f.ruleId)).toContain('text-contrast-minimum');
         expect(verdict.result).toBe('findings');
+      });
+    });
+
+    RuleScenario('svg-words-are-judged-by-their-paint', ({ Given, When, Then }) => {
+      let page = '';
+      let contrast: Contrast;
+      Given('an SVG with pale words on a dark band, and dark words on the same band', () => {
+        page = svg(
+          '<rect width="400" height="120" fill="#222"/>' +
+            '<text x="20" y="40" fill="#eee" id="pale">Pale words</text>' +
+            '<text x="20" y="90" fill="#333" id="dark">Dark words</text>',
+        );
+      });
+      When('the page is checked', async () => {
+        contrast = await contrastOf(page);
+      });
+      Then('only the dark words are a contrast finding', () => {
+        expect(contrast).toEqual({ findings: ['#dark'], unverified: [] });
+      });
+    });
+
+    RuleScenario('svg-words-over-a-gradient-are-not-judged', ({ Given, When, Then }) => {
+      let page = '';
+      let contrast: Contrast;
+      Given('an SVG with words over a gradient', () => {
+        page = svg(
+          GRADIENT +
+            '<rect width="400" height="120" fill="url(#g)"/>' +
+            '<text x="20" y="40" fill="#777" id="words">Over a gradient</text>',
+        );
+      });
+      When('the page is checked', async () => {
+        contrast = await contrastOf(page);
+      });
+      Then('the words are not judged, with the reason, and are not a finding', () => {
+        expect(contrast).toEqual({
+          findings: [],
+          unverified: [['#words', 'background is a gradient or pattern']],
+        });
       });
     });
   });
@@ -447,4 +530,125 @@ test('collector records dimensions and overflow for clipped text', async () => {
   } finally {
     await page.close();
   }
+});
+
+// Card known-bugs-after-0-1-1, point 1: the other ways paint beneath SVG words can or can't be known.
+const dark = '<rect width="400" height="120" fill="#222"/>';
+const words = (attributes: string) =>
+  `<text x="20" y="40" id="words" ${attributes}>Some words</text>`;
+const JUDGED: Contrast = { findings: ['#words'], unverified: [] };
+const CLEAN: Contrast = { findings: [], unverified: [] };
+const unknown = (reason: string): Contrast => ({ findings: [], unverified: [['#words', reason]] });
+
+test.each<[string, string, Contrast]>([
+  ['pale words with no shape, against the page', words('fill="#ddd"'), JUDGED],
+  [
+    'a shape drawn after the words is not beneath them',
+    words('fill="#222"') + dark.replace('#222', 'none'),
+    CLEAN,
+  ],
+  [
+    'the topmost covering shape counts',
+    dark + '<rect width="400" height="120" fill="#fff"/>' + words('fill="#222"'),
+    CLEAN,
+  ],
+  [
+    'a circle whose box, not its paint, holds the words',
+    '<circle cx="300" cy="300" r="300" fill="#222"/>' + words('fill="#222"'),
+    CLEAN,
+  ],
+  [
+    'a shape in defs is not painted',
+    '<defs><rect width="400" height="120" fill="#222"/></defs>' + words('fill="#222"'),
+    CLEAN,
+  ],
+  [
+    'a shape under part of the words',
+    '<rect width="50" height="120" fill="#222"/>' + words('fill="#222"'),
+    unknown('a shape covers only part of the words'),
+  ],
+  [
+    'a stroke across the words',
+    '<line x1="0" y1="35" x2="400" y2="35" stroke="#222" stroke-width="6"/>' + words('fill="#222"'),
+    unknown('a shape covers only part of the words'),
+  ],
+  [
+    'a thick stroke under all of the words',
+    '<line x1="0" y1="35" x2="400" y2="35" stroke="#222" stroke-width="60"/>' +
+      words('fill="#333"'),
+    JUDGED,
+  ],
+  [
+    'a pattern beneath',
+    '<defs><pattern id="p" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2"/></pattern></defs><rect width="400" height="120" fill="url(#p)"/>' +
+      words('fill="#222"'),
+    unknown('background is a gradient or pattern'),
+  ],
+  [
+    'an image beneath',
+    '<image width="400" height="120" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E"/>' +
+      words('fill="#222"'),
+    unknown('background is an image or copied content'),
+  ],
+  [
+    'a clipped shape beneath',
+    '<clipPath id="c"><rect width="10" height="10"/></clipPath><rect width="400" height="120" fill="#222" clip-path="url(#c)"/>' +
+      words('fill="#222"'),
+    unknown('background is clipped, masked or filtered'),
+  ],
+  [
+    'a translucent shape beneath',
+    '<rect width="400" height="120" fill="#222" fill-opacity="0.5"/>' + words('fill="#222"'),
+    unknown('a shape beneath the words is translucent'),
+  ],
+  [
+    'a translucent group beneath',
+    `<g opacity="0.5">${dark}</g>` + words('fill="#222"'),
+    unknown('a shape beneath the words is translucent'),
+  ],
+  [
+    'words in a translucent group',
+    `<g opacity="0.5">${words('fill="#ddd"')}</g>`,
+    unknown('element or an ancestor is translucent'),
+  ],
+  [
+    'words with translucent fill',
+    words('fill="#222" fill-opacity="0.5"'),
+    unknown('element or an ancestor is translucent'),
+  ],
+  [
+    'words with an outline',
+    words('fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke"'),
+    unknown('the words have an outline'),
+  ],
+  [
+    'a see-through shape beneath paints nothing',
+    '<rect width="400" height="120" fill="transparent"/><rect width="400" height="120" fill="#000" fill-opacity="0"/>' +
+      words('fill="#ddd"'),
+    JUDGED,
+  ],
+  [
+    'a shape painted from where it is used',
+    '<rect width="400" height="120" fill="context-fill"/>' + words('fill="#ddd"'),
+    unknown('background is painted from elsewhere'),
+  ],
+  ['words with no fill', words('fill="none" stroke="#222"'), unknown('the words have no fill')],
+  [
+    'words filled with a gradient',
+    GRADIENT + words('fill="url(#g)"'),
+    unknown('the words are filled with a gradient or pattern'),
+  ],
+  [
+    'a tspan with its own fill',
+    dark + '<text x="20" y="40" fill="#eee"><tspan id="words" fill="#333">Dim</tspan></text>',
+    JUDGED,
+  ],
+])('judges SVG words: %s', async (_name, inside, expected) => {
+  expect(await contrastOf(svg(inside))).toEqual(expected);
+});
+
+test('judges HTML text in a page with an SVG as before', async () => {
+  const html =
+    '<body style="color:#ddd"><svg width="10" height="10"></svg><p id="words" style="fill:#000">Pale</p></body>';
+  expect(await contrastOf(html)).toEqual(JUDGED);
 });

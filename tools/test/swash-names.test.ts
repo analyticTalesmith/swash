@@ -18,6 +18,8 @@ const ALLOWED: Record<string, string> = {
   'packages/design/sources.yaml': "provenance: where the design module's wording came from",
   'packages/design/src/data/earlierNames.ts':
     'finds the earlier names to say what to rename (ADR 0024)',
+  'packages/design/src/data/generatedFiles.ts':
+    'knows the headers Swash wrote under the earlier name, to replace those files (ADR 0024)',
   'packages/knowledge/corpus/README.md': 'provenance: the corpus was copied from Prism',
   'packages/knowledge/corpus/aesthetics/glassmorphism.md': 'the English word "prismatic"',
   'packages/knowledge/corpus/aesthetics/italian-futurism.md': 'the English word "prisms"',

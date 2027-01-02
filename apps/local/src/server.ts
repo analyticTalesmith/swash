@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import type { ToolDefinition } from '@swash/registry';
 import { runTool } from './tools';
 
-export const SERVER_INFO = { name: 'swash-local', version: '0.1.1' };
+export const SERVER_INFO = { name: 'swash-local', version: '0.1.2' };
 
 /** A fresh server per connection; it keeps no state between calls. Local tools work in `root`. */
 export function createServer(tools: ToolDefinition[], root: string): McpServer {

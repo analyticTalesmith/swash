@@ -1,6 +1,6 @@
 {
   "name": "swash-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "The outside packages the Swash plugin's compiled files import. Claude Code installs them from npm when it installs the plugin (ADR 0021).",
   "license": "MIT",
@@ -17,5 +17,8 @@
     "typescript": "6.0.3",
     "yaml": "2.9.1",
     "zod": "4.6.7"
+  },
+  "overrides": {
+    "image-size": "2.0.4"
   }
 }

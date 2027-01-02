@@ -75,7 +75,6 @@ will come out differently from the one above: it depends on your answers.
 - Used for real on Windows 11 with Microsoft Edge. On Linux its tests pass on GitHub's Ubuntu with Google Chrome, but
   nobody has used it inside Claude there, and MP4 and LaTeX exports have not been tried. **Not tried on macOS**, or in
   claude.ai chat.
-- Image exports hang with an unpacked developer build of Chromium on Linux. Use an installed Google Chrome.
 - The code check reads CSS, HTML, JSX and TSX, not SCSS, Vue, Svelte or Astro files. Rendered checks still see the page.
 - The editable PowerPoint export has not been checked by opening it in PowerPoint, Keynote or Google Slides.
 - A logo comes with **no trademark search**. Search before you rely on one.

@@ -12,12 +12,19 @@ export function textContrast(
     rule = 'text-contrast-minimum';
   for (const e of snapshot) {
     if (!e.text || disabled(e)) continue;
-    const bg = background(snapshot, e);
+    const words = e.svgWords;
+    if (words && 'unknown' in words) {
+      out.unverified.push({ ruleId: rule, selector: e.selector, reason: words.unknown });
+      continue;
+    }
+    // Words in an SVG sit on the shape under them; with none, on the page behind the whole SVG.
+    const behind = words?.svg === undefined || words.svg === null ? e : (snapshot[words.svg] ?? e);
+    const bg = words?.beneath ? { colour: words.beneath } : background(snapshot, behind);
     if ('reason' in bg) {
       out.unverified.push({ ruleId: rule, selector: e.selector, reason: bg.reason });
       continue;
     }
-    const fg = over(e.color, bg.colour),
+    const fg = over(words?.fill ?? e.color, bg.colour),
       ratio = contrast(fg, bg.colour);
     const large =
       e.fontSize >= params.largeTextPx ||
