@@ -36,9 +36,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Browser steps that take 1 to 3 s elsewhere took up to 10 s on two cores (2026-12-29), so they get 30 s here only.
+        # Browser steps that take 1 to 3 s elsewhere took up to 10 s on two cores (2026-12-29), and a 2 s test of the others
+        # passed 5 s (2027-01-02), so each test gets 30 s here only.
         part:
-          - --project node
+          - --project node --testTimeout=30000
           - --project browser --shard 1/2 --testTimeout=30000
           - --project browser --shard 2/2 --testTimeout=30000
     steps:
